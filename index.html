@@ -130,6 +130,57 @@ footer a{color:#6d807c}
 #gate button{width:100%;margin-top:10px;padding:12px;border:0;border-radius:10px;background:#fff;color:#083b3d;font-weight:700;font-size:15px;cursor:pointer}
 #pwerr{color:#ffd5c7;font-size:13px;margin:10px 0 0;min-height:18px}
 body.locked{overflow:hidden}
+
+/* --- mobile --- */
+@media (max-width:719px){
+  .wrap{padding:0 16px}
+  nav .wrap{padding:8px 16px;gap:8px}
+  nav a{padding:9px 14px;font-size:13px;min-height:40px;display:inline-flex;align-items:center}
+  .hero{padding:40px 0 54px}
+  .hero .kicker{font-size:10px}
+  .hero h1{font-size:30px}
+  .hero p.sub{font-size:15px}
+  .stats{grid-template-columns:1fr 1fr;gap:8px;margin-top:24px}
+  .stat{padding:10px 8px;border-radius:12px}
+  .stat b{font-size:19px}
+  .stat span{font-size:10px;letter-spacing:.06em}
+  section{padding:30px 0 4px}
+  h2{font-size:25px}
+  .lead{font-size:15px;margin-bottom:16px}
+  .day{padding:15px;border-radius:14px}
+  .day-head{gap:10px;padding-bottom:10px;margin-bottom:10px}
+  .day-num{flex:0 0 38px;height:38px;font-size:14px;border-radius:10px}
+  .day h3{font-size:18px}
+  .date{font-size:11.5px}
+  .timeline li{grid-template-columns:1fr;gap:1px;padding:8px 0}
+  .timeline .t{font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+  .timeline .x{font-size:15px}
+  .filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-right:-16px;padding-right:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .filters::-webkit-scrollbar{display:none}
+  .filters button{flex:0 0 auto;padding:9px 14px}
+  .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-right:-16px;padding-right:16px}
+  table{min-width:540px;font-size:13px}
+  .chk{padding:13px 12px;gap:10px;flex-wrap:wrap}
+  .chk .box{flex:0 0 24px;width:24px;height:24px;border-radius:8px;margin-top:0}
+  .chk input:checked+.box:after{left:7px;top:3px}
+  .chk .txt b{font-size:15.5px;line-height:1.35}
+  .chk .txt em{font-size:13px;line-height:1.4}
+  .chk .amt{order:3;margin-left:34px;font-size:11.5px;padding:2px 8px}
+  .chk-when{font-size:16px;gap:6px}
+  .chk-when span{font-size:10px}
+  .progress{position:sticky;top:56px;z-index:20;background:linear-gradient(#f7f3ea 70%,rgba(247,243,234,0));padding:8px 0 12px;margin:0 0 10px}
+  .prac,.igrid,.keypoints{gap:10px}
+  .pcard{padding:14px 16px;border-radius:14px}
+  .todo{padding:18px;border-radius:16px}
+  .todo li{font-size:13.5px}
+  footer{padding:28px 0 40px;font-size:11.5px}
+  #gate{padding:16px}
+  #gate .gatebox{padding:24px 18px}
+}
+@media (max-width:380px){
+  .hero h1{font-size:26px}
+  .chk .txt b{font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -158,16 +209,66 @@ body.locked{overflow:hidden}
   </div>
 </div>
 <nav><div class="wrap">
+  <a href="#reserver">À réserver</a>
   <a href="#essentiel">L'essentiel</a>
   <a href="#programme">Jour par jour</a>
   <a href="#iles">Les îles</a>
   <a href="#budget">Budget</a>
   <a href="#pratique">Pratique</a>
-  <a href="#reserver">À réserver</a>
   <a href="#valider">À valider</a>
 </div></nav>
 
 <div class="wrap">
+
+<section id="reserver">
+  <div class="eyebrow">Avant le départ</div>
+  <h2>À réserver</h2>
+  <p class="lead">Dans l'ordre, du plus urgent au dernier moment. Cochez au fur et à mesure : votre avancement reste enregistré dans ce navigateur, sur cet appareil.</p>
+  <div class="progress"><div class="bar"><span id="chkbar"></span></div><b id="chkcount">0 / 20</b></div>
+
+  <div class="chk-group">
+    <h3 class="chk-when">Avant le 31 décembre 2026 <span>tarifs bloqués</span></h3>
+    <label class="chk"><input type="checkbox" data-k="pass-plongee"><span class="box"></span><span class="txt"><b>Pass plongée Te Moana</b><em>10 plongées partageables à deux. Le prix 2026 est garanti jusqu'au 31/12.</em></span><span class="amt">746 €</span></label>
+    <label class="chk"><input type="checkbox" data-k="edivingpass"><span class="box"></span><span class="txt"><b>eDivingPass, 6 plongées</b><em>Pour compléter l'option B, soit 8 plongées par personne. Même échéance.</em></span><span class="amt">~427 €</span></label>
+  </div>
+
+  <div class="chk-group">
+    <h3 class="chk-when">Janvier 2027 <span>les nuits, en premier</span></h3>
+    <label class="chk"><input type="checkbox" data-k="nuits"><span class="box"></span><span class="txt"><b>Les 20 nuits</b><em>Tahiti 1+2, Moorea 4, Huahine 3, Raiatea 3, Maupiti 3, Bora Bora 4. Juin est en haute saison, donc tôt.</em></span></label>
+    <label class="chk"><input type="checkbox" data-k="pilotis-moorea"><span class="box"></span><span class="txt"><b>Pilotis de Moorea, 2 nuits</b><em>Ce qui part en premier, avant tout le reste.</em></span></label>
+    <label class="chk"><input type="checkbox" data-k="pilotis-bora"><span class="box"></span><span class="txt"><b>Pilotis de Bora Bora, 4 nuits</b><em>Deuxième priorité sur les pilotis.</em></span></label>
+    <label class="chk"><input type="checkbox" data-k="maupiti-pension"><span class="box"></span><span class="txt"><b>Pension à Maupiti, en demi-pension</b><em>Les restaurants indépendants ferment le soir.</em></span></label>
+    <label class="chk"><input type="checkbox" data-k="lune-de-miel"><span class="box"></span><span class="txt"><b>Demander l'offre lune de miel</b><em>À chaque devis d'hôtel, systématiquement.</em></span></label>
+  </div>
+
+  <div class="chk-group">
+    <h3 class="chk-when">Février – mars 2027 <span>excursions et logistique</span></h3>
+    <label class="chk"><input type="checkbox" data-k="tahaa"><span class="box"></span><span class="txt"><b>Journée à Taha'a</b><em>Excursion depuis Raiatea.</em></span><span class="amt">230–250 €</span></label>
+    <label class="chk"><input type="checkbox" data-k="temehani"><span class="box"></span><span class="txt"><b>Guide du Mont Temehani</b><em>Départ à 4 h, à réserver à l'avance.</em></span><span class="amt">101–113 €/pers</span></label>
+    <label class="chk"><input type="checkbox" data-k="mantas"><span class="box"></span><span class="txt"><b>Sortie lagon et mantas à Maupiti</b><em>Le point fort de l'étape.</em></span></label>
+    <label class="chk"><input type="checkbox" data-k="plongee-creneaux"><span class="box"></span><span class="txt"><b>Créneaux en centre de plongée</b><em>Tiki à Moorea, Teavapiti à Raiatea, Anau à Bora Bora. Le pass est accepté dans 17 centres.</em></span></label>
+    <label class="chk"><input type="checkbox" data-k="voitures"><span class="box"></span><span class="txt"><b>Voitures de location</b><em>Moorea, Huahine, Raiatea, Bora Bora, Tahiti.</em></span><span class="amt">~800 €</span></label>
+    <label class="chk"><input type="checkbox" data-k="niveau1"><span class="box"></span><span class="txt"><b>Niveau 1 et certificat médical</b><em>Brevet à repasser en mars, avant le départ.</em></span></label>
+    <label class="chk"><input type="checkbox" data-k="esta"><span class="box"></span><span class="txt"><b>Vérifier l'ESTA</b><em>Valable jusqu'en février 2028 d'après le dossier, à reconfirmer.</em></span></label>
+    <label class="chk"><input type="checkbox" data-k="dan"><span class="box"></span><span class="txt"><b>Assurance plongée type DAN</b><em>À souscrire avant les premières bulles.</em></span></label>
+  </div>
+
+  <div class="chk-group">
+    <h3 class="chk-when">Avril 2027 <span>le pass, une fois le planning figé</span></h3>
+    <label class="chk"><input type="checkbox" data-k="pass-air-tahiti"><span class="box"></span><span class="txt"><b>Pass Maupiti Air Tahiti</b><em>Non modifiable, non remboursable, vols confirmés à l'émission. Premier vol le 26 mai, donc tarif basse saison acquis.</em></span><span class="amt">1 168 €</span></label>
+  </div>
+
+  <div class="chk-group">
+    <h3 class="chk-when">Mai 2027 <span>deux à trois semaines avant</span></h3>
+    <label class="chk"><input type="checkbox" data-k="helico"><span class="box"></span><span class="txt"><b>Hélicoptère Bora Bora, 30 min avec Tupai</b><em>Minimum 4 passagers, à confirmer : la météo peut décaler.</em></span><span class="amt">1 056–1 080 €</span></label>
+    <label class="chk"><input type="checkbox" data-k="tetiaroa"><span class="box"></span><span class="txt"><b>Croisière Tetiaroa</b><em>Journée complète au départ de Tahiti.</em></span><span class="amt">418–442 €</span></label>
+    <label class="chk"><input type="checkbox" data-k="tables"><span class="box"></span><span class="txt"><b>Tables et dîners romantiques</b><em>Le Mahana à Huahine notamment.</em></span></label>
+    <label class="chk"><input type="checkbox" data-k="navette"><span class="box"></span><span class="txt"><b>Navette bateau de la pension à Maupiti</b><em>3 500 XPF aller-retour par personne.</em></span><span class="amt">3 500 XPF</span></label>
+  </div>
+
+  <p class="chk-hint">Rien à réserver pour le ferry Tahiti–Moorea : une vingtaine de départs par jour, billets sur place.</p>
+  <button class="chk-reset" id="chkreset">Réinitialiser les cases</button>
+</section>
 
 <section id="essentiel">
   <div class="eyebrow">Avant de partir</div>
@@ -597,56 +698,6 @@ body.locked{overflow:hidden}
       </ul>
     </div>
   </div>
-</section>
-
-<section id="reserver">
-  <div class="eyebrow">Avant le départ</div>
-  <h2>À réserver</h2>
-  <p class="lead">Dans l'ordre, du plus urgent au dernier moment. Cochez au fur et à mesure : votre avancement reste enregistré dans ce navigateur, sur cet appareil.</p>
-  <div class="progress"><div class="bar"><span id="chkbar"></span></div><b id="chkcount">0 / 20</b></div>
-
-  <div class="chk-group">
-    <h3 class="chk-when">Avant le 31 décembre 2026 <span>tarifs bloqués</span></h3>
-    <label class="chk"><input type="checkbox" data-k="pass-plongee"><span class="box"></span><span class="txt"><b>Pass plongée Te Moana</b><em>10 plongées partageables à deux. Le prix 2026 est garanti jusqu'au 31/12.</em></span><span class="amt">746 €</span></label>
-    <label class="chk"><input type="checkbox" data-k="edivingpass"><span class="box"></span><span class="txt"><b>eDivingPass, 6 plongées</b><em>Pour compléter l'option B, soit 8 plongées par personne. Même échéance.</em></span><span class="amt">~427 €</span></label>
-  </div>
-
-  <div class="chk-group">
-    <h3 class="chk-when">Janvier 2027 <span>les nuits, en premier</span></h3>
-    <label class="chk"><input type="checkbox" data-k="nuits"><span class="box"></span><span class="txt"><b>Les 20 nuits</b><em>Tahiti 1+2, Moorea 4, Huahine 3, Raiatea 3, Maupiti 3, Bora Bora 4. Juin est en haute saison, donc tôt.</em></span></label>
-    <label class="chk"><input type="checkbox" data-k="pilotis-moorea"><span class="box"></span><span class="txt"><b>Pilotis de Moorea, 2 nuits</b><em>Ce qui part en premier, avant tout le reste.</em></span></label>
-    <label class="chk"><input type="checkbox" data-k="pilotis-bora"><span class="box"></span><span class="txt"><b>Pilotis de Bora Bora, 4 nuits</b><em>Deuxième priorité sur les pilotis.</em></span></label>
-    <label class="chk"><input type="checkbox" data-k="maupiti-pension"><span class="box"></span><span class="txt"><b>Pension à Maupiti, en demi-pension</b><em>Les restaurants indépendants ferment le soir.</em></span></label>
-    <label class="chk"><input type="checkbox" data-k="lune-de-miel"><span class="box"></span><span class="txt"><b>Demander l'offre lune de miel</b><em>À chaque devis d'hôtel, systématiquement.</em></span></label>
-  </div>
-
-  <div class="chk-group">
-    <h3 class="chk-when">Février – mars 2027 <span>excursions et logistique</span></h3>
-    <label class="chk"><input type="checkbox" data-k="tahaa"><span class="box"></span><span class="txt"><b>Journée à Taha'a</b><em>Excursion depuis Raiatea.</em></span><span class="amt">230–250 €</span></label>
-    <label class="chk"><input type="checkbox" data-k="temehani"><span class="box"></span><span class="txt"><b>Guide du Mont Temehani</b><em>Départ à 4 h, à réserver à l'avance.</em></span><span class="amt">101–113 €/pers</span></label>
-    <label class="chk"><input type="checkbox" data-k="mantas"><span class="box"></span><span class="txt"><b>Sortie lagon et mantas à Maupiti</b><em>Le point fort de l'étape.</em></span></label>
-    <label class="chk"><input type="checkbox" data-k="plongee-creneaux"><span class="box"></span><span class="txt"><b>Créneaux en centre de plongée</b><em>Tiki à Moorea, Teavapiti à Raiatea, Anau à Bora Bora. Le pass est accepté dans 17 centres.</em></span></label>
-    <label class="chk"><input type="checkbox" data-k="voitures"><span class="box"></span><span class="txt"><b>Voitures de location</b><em>Moorea, Huahine, Raiatea, Bora Bora, Tahiti.</em></span><span class="amt">~800 €</span></label>
-    <label class="chk"><input type="checkbox" data-k="niveau1"><span class="box"></span><span class="txt"><b>Niveau 1 et certificat médical</b><em>Brevet à repasser en mars, avant le départ.</em></span></label>
-    <label class="chk"><input type="checkbox" data-k="esta"><span class="box"></span><span class="txt"><b>Vérifier l'ESTA</b><em>Valable jusqu'en février 2028 d'après le dossier, à reconfirmer.</em></span></label>
-    <label class="chk"><input type="checkbox" data-k="dan"><span class="box"></span><span class="txt"><b>Assurance plongée type DAN</b><em>À souscrire avant les premières bulles.</em></span></label>
-  </div>
-
-  <div class="chk-group">
-    <h3 class="chk-when">Avril 2027 <span>le pass, une fois le planning figé</span></h3>
-    <label class="chk"><input type="checkbox" data-k="pass-air-tahiti"><span class="box"></span><span class="txt"><b>Pass Maupiti Air Tahiti</b><em>Non modifiable, non remboursable, vols confirmés à l'émission. Premier vol le 26 mai, donc tarif basse saison acquis.</em></span><span class="amt">1 168 €</span></label>
-  </div>
-
-  <div class="chk-group">
-    <h3 class="chk-when">Mai 2027 <span>deux à trois semaines avant</span></h3>
-    <label class="chk"><input type="checkbox" data-k="helico"><span class="box"></span><span class="txt"><b>Hélicoptère Bora Bora, 30 min avec Tupai</b><em>Minimum 4 passagers, à confirmer : la météo peut décaler.</em></span><span class="amt">1 056–1 080 €</span></label>
-    <label class="chk"><input type="checkbox" data-k="tetiaroa"><span class="box"></span><span class="txt"><b>Croisière Tetiaroa</b><em>Journée complète au départ de Tahiti.</em></span><span class="amt">418–442 €</span></label>
-    <label class="chk"><input type="checkbox" data-k="tables"><span class="box"></span><span class="txt"><b>Tables et dîners romantiques</b><em>Le Mahana à Huahine notamment.</em></span></label>
-    <label class="chk"><input type="checkbox" data-k="navette"><span class="box"></span><span class="txt"><b>Navette bateau de la pension à Maupiti</b><em>3 500 XPF aller-retour par personne.</em></span><span class="amt">3 500 XPF</span></label>
-  </div>
-
-  <p class="chk-hint">Rien à réserver pour le ferry Tahiti–Moorea : une vingtaine de départs par jour, billets sur place.</p>
-  <button class="chk-reset" id="chkreset">Réinitialiser les cases</button>
 </section>
 
 <section id="valider">
