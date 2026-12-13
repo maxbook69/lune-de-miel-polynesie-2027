@@ -180,6 +180,12 @@ body.locked{overflow:hidden}
   .hero h1{font-size:26px}
   .chk .txt b{font-size:15px}
 }
+
+.mapbox{height:380px;border-radius:16px;border:1px solid #e8e0d0;overflow:hidden;background:#e8efee;margin:0 0 10px}
+.map-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 18px;font-size:12.5px;color:#4d635f}
+.map-legend span{display:inline-flex;align-items:center;gap:6px}
+.map-legend i{width:8px;height:8px;border-radius:50%;background:#0b6f72;display:inline-block}
+@media (max-width:719px){.mapbox{height:320px}}
 </style>
 
 <style>
@@ -190,6 +196,7 @@ nav a.active{background:#083b3d;color:#fff;border-color:#083b3d}
 .pagenav a span{display:block;font-size:12.5px;color:#6d807c;margin-top:2px}
 .pagenav a:hover{border-color:#0b6f72}
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
 <div id="gate">
@@ -215,6 +222,14 @@ nav a.active{background:#083b3d;color:#fff;border-color:#083b3d}
 </div></nav>
 
 <div class="wrap">
+<section id="carte">
+  <div class="eyebrow">Le parcours</div>
+  <h2>La carte</h2>
+  <p class="lead">Les six escales et l'ordre du circuit. Touchez un point pour le détail.</p>
+  <div id="map" class="mapbox"></div>
+  <div class="map-legend"><span><i></i>1 Tahiti</span><span><i></i>2 Moorea</span><span><i></i>3 Huahine</span><span><i></i>4 Raiatea et Taha'a</span><span><i></i>5 Maupiti</span><span><i></i>6 Bora Bora</span></div>
+</section>
+
 <section id="programme">
   <div class="eyebrow">Le parcours</div>
   <h2>Jour par jour</h2>
@@ -644,6 +659,35 @@ btns.forEach(b=>b.addEventListener('click',()=>{
     paint();
   });
   paint();
+})();
+</script>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  var el = document.getElementById('map');
+  if(!el || !window.L) return;
+  var pts = [
+    {n:'1 · Tahiti', s:'Papeete, arrivée le 21 mai et départ le 10 juin', lat:-17.5373, lng:-149.5665},
+    {n:'2 · Moorea', s:'4 nuits, ferry depuis Papeete', lat:-17.5333, lng:-149.8333},
+    {n:'3 · Huahine', s:'3 nuits, Fare', lat:-16.7047, lng:-151.0333},
+    {n:'4 · Raiatea et Taha’a', s:'3 nuits, Uturoa et la journée Taha’a', lat:-16.7333, lng:-151.4333},
+    {n:'5 · Maupiti', s:'3 nuits, lagon et mantas', lat:-16.4500, lng:-152.2500},
+    {n:'6 · Bora Bora', s:'4 nuits, pilotis et Mont Otemanu', lat:-16.5033, lng:-151.7417}
+  ];
+  var map = L.map(el, {scrollWheelZoom:false, zoomControl:true}).setView([-17.05,-150.6], 7);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 12,
+    attribution: '© OpenStreetMap'
+  }).addTo(map);
+  var line = pts.concat([pts[0]]).map(function(p){ return [p.lat, p.lng]; });
+  L.polyline(line, {color:'#0b6f72', weight:2, opacity:.55, dashArray:'6 6'}).addTo(map);
+  pts.forEach(function(p, i){
+    L.circleMarker([p.lat, p.lng], {radius:8, color:'#fff', weight:2, fillColor:'#0b6f72', fillOpacity:1})
+      .addTo(map)
+      .bindPopup('<b>'+p.n+'</b><br>'+p.s);
+  });
+  setTimeout(function(){ map.invalidateSize(); }, 400);
 })();
 </script>
 </body>
