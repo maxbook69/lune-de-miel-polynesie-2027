@@ -180,6 +180,9 @@ body.locked{overflow:hidden}
   .hero h1{font-size:26px}
   .chk .txt b{font-size:15px}
 }
+
+.progress.small{margin:0 0 18px}
+.chk .amt.warn{background:#fbeee7;color:#b45b3e}
 </style>
 
 <style>
@@ -281,6 +284,92 @@ nav a.active{background:#083b3d;color:#fff;border-color:#083b3d}
     </div>
   </div>
 </section>
+
+<section id="acheter">
+  <div class="eyebrow">Avant de partir</div>
+  <h2>À acheter</h2>
+  <p class="lead">Le matériel qui coûte cher ou qui manque sur place. Cochez au fur et à mesure : l'avancement reste enregistré sur cet appareil.</p>
+  <div class="progress"><div class="bar"><span id="buybar"></span></div><b id="buycount">0 / 17</b></div>
+
+  <div class="chk-group">
+    <h3 class="chk-when">Soleil et coraux</h3>
+    <label class="chk"><input type="checkbox" data-buy="solaire-creme"><span class="box"></span><span class="txt"><b>Crème SPF 50+ minérale, récif-safe</b><em>250 à 300 ml pour deux, sans oxybenzone ni octinoxate. Alga Maris, Avène Minéral, Anthelios, Jeewin. Boots, pharmacies ou Decathlon Ballymun.</em></span></label>
+    <label class="chk"><input type="checkbox" data-buy="solaire-stick"><span class="box"></span><span class="txt"><b>Stick visage et lèvres SPF 50</b><em>Pour les journées bateau, plus simple à remettre sur peau mouillée.</em></span></label>
+  </div>
+
+  <div class="chk-group">
+    <h3 class="chk-when">Eau</h3>
+    <label class="chk"><input type="checkbox" data-buy="gourde-1"><span class="box"></span><span class="txt"><b>Gourde filtrante 1 L, pour deux</b><em>LifeStraw Go inox, Katadyn BeFree ou Water-to-Go. Filtre bactéries, parasites et microplastiques.</em></span></label>
+    <label class="chk"><input type="checkbox" data-buy="gourde-2"><span class="box"></span><span class="txt"><b>Deuxième gourde, souple, pour les randonnées</b><em>BeFree ou Forclaz MT500, à glisser dans le sac.</em></span></label>
+    <label class="chk"><input type="checkbox" data-buy="micropur"><span class="box"></span><span class="txt"><b>Pastilles purifiantes Micropur Forte</b><em>En secours, si le filtre est saturé ou perdu.</em></span></label>
+  </div>
+
+  <div class="chk-group">
+    <h3 class="chk-when">Moustiques et nonos</h3>
+    <label class="chk"><input type="checkbox" data-buy="repulsif"><span class="box"></span><span class="txt"><b>Répulsif tropical</b><em>Icaridine 20–25 %, IR3535 35 % ou DEET 30–50 %. Cinq sur Cinq Tropic, NaoNao, Jungle Formula Maximum, Smidge.</em></span></label>
+    <label class="chk"><input type="checkbox" data-buy="repulsif-visage"><span class="box"></span><span class="txt"><b>Répulsif visage ou lingettes</b><em>Nonos au lever et au coucher du soleil, surtout sur les motus.</em></span></label>
+  </div>
+
+  <div class="chk-group">
+    <h3 class="chk-when">Lagon et bateau</h3>
+    <label class="chk"><input type="checkbox" data-buy="drybag"><span class="box"></span><span class="txt"><b>Sac étanche 10 à 20 L</b><em>Sea to Summit, OverBoard, Itiwit. Téléphone, papiers et serviette au sec en bateau.</em></span></label>
+    <label class="chk"><input type="checkbox" data-buy="chaussures-eau"><span class="box"></span><span class="txt"><b>Chaussures d'eau à semelle épaisse</b><em>Subea, Cressi ou Arena : corail et poissons-pierre en eau peu profonde.</em></span></label>
+    <label class="chk"><input type="checkbox" data-buy="lycra"><span class="box"></span><span class="txt"><b>Lycra anti-UV UPF 50+</b><em>Deux par personne si possible, pour enchaîner masque et tuba sans brûler.</em></span></label>
+    <label class="chk"><input type="checkbox" data-buy="masque"><span class="box"></span><span class="txt"><b>Masque et tuba personnels</b><em>Un masque bien ajusté évite les entrées d'eau. Les palmes se louent sur place.</em></span></label>
+    <label class="chk"><input type="checkbox" data-buy="pochette"><span class="box"></span><span class="txt"><b>Pochette étanche téléphone IPX8</b><em>Pour les sorties lagon et les photos sous l'eau.</em></span></label>
+  </div>
+
+  <div class="chk-group">
+    <h3 class="chk-when">Pharmacie</h3>
+    <label class="chk"><input type="checkbox" data-buy="pansements"><span class="box"></span><span class="txt"><b>Pansements waterproof et antiseptique</b><em>Chlorhexidine : une éraflure de corail s'infecte vite sous ce climat.</em></span></label>
+    <label class="chk"><input type="checkbox" data-buy="antinauseeux"><span class="box"></span><span class="txt"><b>Antinauséeux</b><em>Stugeron ou Kwells en Irlande, Mercalm ou Nautamine en France : ferry et sorties en passe.</em></span></label>
+    <label class="chk"><input type="checkbox" data-buy="oreilles"><span class="box"></span><span class="txt"><b>Gouttes auriculaires asséchantes</b><em>Audispray ou alcool boriqué, si plongée et snorkeling tous les jours.</em></span></label>
+    <label class="chk"><input type="checkbox" data-buy="cheveux"><span class="box"></span><span class="txt"><b>Masque cheveux nourrissant</b><em>Le sel et le soleil dessèchent dès les premiers jours.</em></span></label>
+  </div>
+
+  <div class="chk-group">
+    <h3 class="chk-when">Accessoires</h3>
+    <label class="chk"><input type="checkbox" data-buy="adaptateurs"><span class="box"></span><span class="txt"><b>Adaptateurs UK vers Europe</b><em>Prises françaises types C et E en Polynésie. Un ou deux suffisent.</em></span></label>
+    <label class="chk"><input type="checkbox" data-buy="serviette"><span class="box"></span><span class="txt"><b>Serviettes microfibre</b><em>Deux, compactes et séchage rapide.</em></span></label>
+    <label class="chk"><input type="checkbox" data-buy="cordelette"><span class="box"></span><span class="txt"><b>Cordelette et pinces à linge</b><em>Pour sécher maillots et lycras sur la terrasse des pensions.</em></span></label>
+    <label class="chk"><input type="checkbox" data-buy="lampe"><span class="box"></span><span class="txt"><b>Lampe frontale</b><em>Départ à 4 h pour le Mont Temehani, et coupures rares mais réelles.</em></span></label>
+  </div>
+</section>
+
+<section id="bagage">
+  <div class="eyebrow">Départ</div>
+  <h2>Check-list bagage</h2>
+  <p class="lead">Trois semaines et deux vols intérieurs : Air Tahiti limite en général à 23 kg en soute et 5 kg en cabine par personne, à confirmer à l'émission du pass.</p>
+  <div class="progress"><div class="bar"><span id="bagbar"></span></div><b id="bagcount">0 / 15</b></div>
+
+  <div class="chk-group">
+    <h3 class="chk-when">Cabine <span>5 kg, l'essentiel avec soi</span></h3>
+    <label class="chk"><input type="checkbox" data-bag="c-masque"><span class="box"></span><span class="txt"><b>Masque, tuba, ordinateur de plongée</b><em>Le matériel qu'on ne veut pas voir arriver en retard.</em></span></label>
+    <label class="chk"><input type="checkbox" data-bag="c-medic"><span class="box"></span><span class="txt"><b>Médicaments et ordonnance</b><em>Avec le certificat médical de plongée.</em></span></label>
+    <label class="chk"><input type="checkbox" data-bag="c-papiers"><span class="box"></span><span class="txt"><b>Passeports, réservations, carte bancaire</b><em>Et le numéro du pass Air Tahiti.</em></span></label>
+    <label class="chk"><input type="checkbox" data-bag="c-tenue"><span class="box"></span><span class="txt"><b>Une tenue et un maillot de rechange</b><em>Au cas où la valise arrive plus tard.</em></span></label>
+    <label class="chk"><input type="checkbox" data-bag="c-chargeurs"><span class="box"></span><span class="txt"><b>Chargeurs, batteries, adaptateurs</b><em>Liquides limités à 100 ml en cabine.</em></span></label>
+  </div>
+
+  <div class="chk-group">
+    <h3 class="chk-when">Soute <span>23 kg</span></h3>
+    <label class="chk"><input type="checkbox" data-bag="s-maillots"><span class="box"></span><span class="txt"><b>Deux maillots par personne</b><em>Un qui sèche pendant que l'autre sert.</em></span></label>
+    <label class="chk"><input type="checkbox" data-bag="s-lycras"><span class="box"></span><span class="txt"><b>Trois lycras anti-UV et deux shorts</b><em>Le gros du vestiaire de journée.</em></span></label>
+    <label class="chk"><input type="checkbox" data-bag="s-soir"><span class="box"></span><span class="txt"><b>Une tenue correcte pour les dîners</b><em>Le Mahana à Huahine, dîners romantiques.</em></span></label>
+    <label class="chk"><input type="checkbox" data-bag="s-marche"><span class="box"></span><span class="txt"><b>Chaussures de marche</b><em>Mont Temehani et sentiers de Moorea.</em></span></label>
+    <label class="chk"><input type="checkbox" data-bag="s-pharma"><span class="box"></span><span class="txt"><b>Pharmacie et crème solaire</b><em>Tout en soute, sauf l'indispensable de cabine.</em></span></label>
+    <label class="chk"><input type="checkbox" data-bag="s-serviette"><span class="box"></span><span class="txt"><b>Serviettes microfibre et sac étanche</b><em>Ils prennent peu de place et servent tous les jours.</em></span></label>
+    <label class="chk"><input type="checkbox" data-bag="s-anti"><span class="box"></span><span class="txt"><b>Répulsif et anti-moustiques</b><em>En soute, dans un sac fermé.</em></span></label>
+  </div>
+
+  <div class="chk-group">
+    <h3 class="chk-when">Sac plongée <span>si matériel personnel</span></h3>
+    <label class="chk"><input type="checkbox" data-bag="p-combi"><span class="box"></span><span class="txt"><b>Combinaison 3 mm</b><em>L'eau est à 26–28 °C : une shorty suffit souvent, à louer sinon.</em></span></label>
+    <label class="chk"><input type="checkbox" data-bag="p-detendeur"><span class="box"></span><span class="txt"><b>Détendeur et ordinateur</b><em>Révisés avant le départ, carnet de plongée avec.</em></span></label>
+    <label class="chk"><input type="checkbox" data-bag="p-carnet"><span class="box"></span><span class="txt"><b>Carnet et niveaux, assurance DAN</b><em>Le pass Te Moana est accepté dans 17 centres.</em></span></label>
+  </div>
+</section>
+
 <div class="pagenav">
   <a href="index.html"><b>À réserver</b><span>La liste des réservations</span></a>
   <a href="programme.html"><b>Le programme</b><span>21 journées, île par île</span></a>
@@ -351,6 +440,41 @@ btns.forEach(b=>b.addEventListener('click',()=>{
     paint();
   });
   paint();
+})();
+</script>
+
+<script>
+(function(){
+  function bind(sectionId, attr, key, barId, countId){
+    var sec = document.getElementById(sectionId);
+    if(!sec) return;
+    var boxes = Array.prototype.slice.call(sec.querySelectorAll('input['+attr+']'));
+    var state = {};
+    try{ state = JSON.parse(localStorage.getItem(key)||'{}')||{}; }catch(e){ state = {}; }
+    function paint(){
+      var n = 0;
+      boxes.forEach(function(b){
+        var on = !!state[b.getAttribute(attr)];
+        b.checked = on;
+        var row = b.closest('.chk');
+        if(row) row.classList.toggle('done', on);
+        if(on) n++;
+      });
+      var c = document.getElementById(countId), bar = document.getElementById(barId);
+      if(c) c.textContent = n + ' / ' + boxes.length;
+      if(bar) bar.style.width = (boxes.length ? (n/boxes.length*100) : 0) + '%';
+    }
+    boxes.forEach(function(b){
+      b.addEventListener('change', function(){
+        state[b.getAttribute(attr)] = b.checked;
+        try{ localStorage.setItem(key, JSON.stringify(state)); }catch(e){}
+        paint();
+      });
+    });
+    paint();
+  }
+  bind('acheter','data-buy','ldm-achats-v1','buybar','buycount');
+  bind('bagage','data-bag','ldm-bagage-v1','bagbar','bagcount');
 })();
 </script>
 </body>
