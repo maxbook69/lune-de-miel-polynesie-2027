@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lune de miel en Polynésie · 21 mai – 10 juin 2027</title>
+<meta name="description" content="Programme jour par jour de notre lune de miel dans les îles de la Société : Tahiti, Moorea, Huahine, Raiatea, Maupiti, Bora Bora.">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f7f3ea;color:#12302e;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.01em;margin:0}
+a{color:#0b6f72}
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#052f33 0%,#0a5f63 45%,#12a0a0 100%);color:#fff;padding:64px 0 76px}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:70px;background:radial-gradient(120% 100% at 50% 0%,transparent 55%,#f7f3ea 56%)}
+.hero .kicker{text-transform:uppercase;letter-spacing:.24em;font-size:11px;opacity:.85}
+.hero h1{font-size:clamp(30px,6.4vw,54px);margin:14px 0 10px;line-height:1.1}
+.hero p.sub{margin:0;max-width:640px;font-size:16px;opacity:.93}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:34px}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 10px;text-align:center;backdrop-filter:blur(4px)}
+.stat b{display:block;font-family:Georgia,serif;font-size:22px}
+.stat span{font-size:11px;text-transform:uppercase;letter-spacing:.1em;opacity:.85}
+nav{position:sticky;top:0;z-index:50;background:rgba(247,243,234,.92);backdrop-filter:blur(10px);border-bottom:1px solid #e4dccb}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 20px;scrollbar-width:none}
+nav a{flex:0 0 auto;text-decoration:none;color:#12302e;font-size:13px;padding:7px 13px;border-radius:999px;border:1px solid #ddd3bf;background:#fff}
+nav a:hover{background:#0b6f72;color:#fff;border-color:#0b6f72}
+section{padding:44px 0 8px}
+.eyebrow{text-transform:uppercase;letter-spacing:.2em;font-size:11px;color:#0b6f72;font-weight:700}
+h2{font-size:clamp(24px,4.4vw,34px);margin:6px 0 8px}
+.lead{color:#4d635f;max-width:720px;margin:0 0 22px}
+.keypoints{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:10px}
+.kp{background:#fff;border:1px solid #e8e0d0;border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.kp .dot{flex:0 0 8px;height:8px;border-radius:50%;background:#e07a5f;margin-top:8px}
+.kp p{margin:0;font-size:15px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.filters button{cursor:pointer;border:1px solid #ddd3bf;background:#fff;color:#12302e;padding:8px 14px;border-radius:999px;font-size:13px}
+.filters button.on{background:#083b3d;color:#fff;border-color:#083b3d}
+.day{background:#fff;border:1px solid #e8e0d0;border-radius:18px;padding:20px;margin:0 0 16px;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.day-head{display:flex;gap:14px;align-items:flex-start;border-bottom:1px solid #f0e9da;padding-bottom:12px;margin-bottom:12px}
+.day-num{flex:0 0 46px;height:46px;border-radius:12px;background:#083b3d;color:#fff;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:16px}
+.day-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{font-size:11px;text-transform:uppercase;letter-spacing:.1em;padding:3px 9px;border-radius:999px;background:#eef3f1;color:#0b6f72;font-weight:600}
+.pill.tahiti{background:#e6f2f1;color:#0b6f72}
+.pill.moorea{background:#e9f5ec;color:#2f7d4f}
+.pill.huahine{background:#f1f4e3;color:#6b7a25}
+.pill.raiatea{background:#e9eff7;color:#3d6392}
+.pill.maupiti{background:#fbeee7;color:#b45b3e}
+.pill.bora{background:#fdf0e3;color:#b07a2c}
+.pill.retour{background:#eee9f3;color:#6a5086}
+.date{font-size:12px;color:#6d807c}
+.day h3{font-size:20px;margin-top:4px}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{display:grid;grid-template-columns:58px 1fr;gap:12px;padding:7px 0;border-bottom:1px dashed #f1ebdd}
+.timeline li:last-child{border-bottom:0}
+.timeline .t{font-size:12px;font-weight:700;color:#0b6f72;padding-top:2px}
+.timeline .x{font-size:15px}
+.sleep{margin:12px 0 0;font-size:13px;color:#6d807c}
+.note{margin:10px 0 0;font-size:14px;background:#fbf3ec;border-left:3px solid #e07a5f;padding:9px 12px;border-radius:0 8px 8px 0}
+.igrid{display:grid;grid-template-columns:1fr;gap:12px}
+.icard{background:#fff;border:1px solid #e8e0d0;border-radius:16px;padding:16px 18px}
+.icard-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.icard h3{font-size:20px}
+.icard span{font-size:12px;color:#0b6f72;font-weight:700;white-space:nowrap}
+.icard p{margin:6px 0 0;font-size:14px;color:#4d635f}
+.tablewrap{overflow-x:auto;background:#fff;border:1px solid #e8e0d0;border-radius:16px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #f0e9da}
+thead th{background:#083b3d;color:#fff;font-weight:600;font-size:12px;letter-spacing:.04em}
+tbody tr:last-child td{border-bottom:0}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.budget-note{font-size:13px;color:#6d807c;margin-top:10px}
+.prac{display:grid;grid-template-columns:1fr;gap:12px}
+.pcard{background:#fff;border:1px solid #e8e0d0;border-radius:16px;padding:16px 18px}
+.pcard h3{font-size:17px;margin-bottom:6px}
+.pcard p,.pcard li{font-size:14px;color:#3c5652}
+.pcard ul{margin:6px 0 0;padding-left:18px}
+.pcard li{margin-bottom:4px}
+.todo{background:#083b3d;color:#fff;border-radius:20px;padding:24px;margin-top:16px}
+.todo h3{color:#fff;font-size:20px;margin-bottom:10px}
+.todo ol{margin:0;padding-left:20px}
+.todo li{margin-bottom:8px;font-size:14px;opacity:.95}
+.todo b{color:#ffd8a8}
+footer{padding:36px 0 48px;font-size:12px;color:#7d8f8b;text-align:center}
+footer a{color:#6d807c}
+@media(min-width:720px){
+ .stats{gap:14px}
+ .keypoints{grid-template-columns:1fr 1fr}
+ .igrid{grid-template-columns:1fr 1fr}
+ .prac{grid-template-columns:1fr 1fr}
+}
+@media print{
+ nav,.filters{display:none}
+ .hero{padding:28px 0 34px}
+ body{background:#fff}
+ .day,.icard,.pcard{break-inside:avoid;box-shadow:none}
+}
+
+/* --- checklist --- */
+.chk-group{margin:0 0 22px}
+.chk-when{font-family:Georgia,serif;font-size:17px;margin:0 0 4px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.chk-when span{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#8a7b62;font-weight:600}
+.chk{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #e8e0d0;border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer;transition:background .15s,border-color .15s}
+.chk:hover{border-color:#cbbfa8}
+.chk input{position:absolute;opacity:0;width:0;height:0}
+.chk .box{flex:0 0 22px;width:22px;height:22px;border:1.5px solid #cbbfa8;border-radius:7px;background:#fff;position:relative;margin-top:1px;transition:.15s}
+.chk input:checked+.box{background:#0b6f72;border-color:#0b6f72}
+.chk input:checked+.box:after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:2px solid #fff;border-top:0;border-left:0;transform:rotate(42deg)}
+.chk input:focus-visible+.box{box-shadow:0 0 0 3px rgba(11,111,114,.25)}
+.chk .txt{flex:1;min-width:0}
+.chk .txt b{display:block;font-size:15px;font-weight:600}
+.chk .txt em{display:block;font-style:normal;font-size:13px;color:#6d807c;margin-top:2px}
+.chk .amt{flex:0 0 auto;font-size:12px;font-weight:700;color:#0b6f72;background:#eef3f1;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.chk.done{background:#f6f8f7;border-color:#dfe8e5}
+.chk.done .txt b{text-decoration:line-through;color:#8a9a96}
+.progress{display:flex;align-items:center;gap:12px;margin:0 0 26px}
+.progress .bar{flex:1;height:8px;border-radius:999px;background:#e8e0d0;overflow:hidden}
+.progress .bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#0b6f72,#12a0a0);transition:width .3s}
+.progress b{font-size:13px;color:#0b6f72;white-space:nowrap}
+.chk-reset{background:none;border:0;color:#8a7b62;font-size:12px;text-decoration:underline;cursor:pointer;padding:0;margin:2px 0 0}
+.chk-hint{font-size:13px;color:#6d807c;margin:14px 0 0;padding:12px 14px;background:#f1f6f4;border-radius:10px}
+/* --- gate --- */
+#gate{position:fixed;inset:0;z-index:999;background:linear-gradient(160deg,#052f33 0%,#0a5f63 55%,#12a0a0 100%);display:flex;align-items:center;justify-content:center;padding:24px;color:#fff}
+#gate .gatebox{max-width:380px;width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:28px 22px;backdrop-filter:blur(8px);text-align:center}
+#gate .eyebrow{color:#a9e6e6}
+#gate h2{color:#fff;font-size:25px;margin:8px 0 10px}
+#gate p.gtxt{font-size:14px;opacity:.9;margin:0 0 16px}
+#gate input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.12);color:#fff;font-size:15px;outline:none}
+#gate input::placeholder{color:rgba(255,255,255,.55)}
+#gate button{width:100%;margin-top:10px;padding:12px;border:0;border-radius:10px;background:#fff;color:#083b3d;font-weight:700;font-size:15px;cursor:pointer}
+#pwerr{color:#ffd5c7;font-size:13px;margin:10px 0 0;min-height:18px}
+body.locked{overflow:hidden}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Carnet de voyage · Polynésie française</div>
+    <h1>Notre lune de miel<br>dans les îles de la Société</h1>
+    <p class="sub">Six îles, vingt nuits, du 21 mai au 10 juin 2027. Un programme jour par jour construit à partir du dossier préparatoire : vols, pass Air Tahiti, plongées, randonnées et tables.</p>
+    <div class="stats">
+      <div class="stat"><b>20</b><span>nuits sur place</span></div>
+      <div class="stat"><b>6</b><span>îles</span></div>
+      <div class="stat"><b>2</b><span>voyageurs</span></div>
+      <div class="stat"><b>10 800 €</b><span>budget terrain</span></div>
+    </div>
+  </div>
+</header>
+
+<div id="gate">
+  <div class="gatebox">
+    <div class="eyebrow">Carnet privé</div>
+    <h2>Lune de miel en Polynésie</h2>
+    <p class="gtxt">Ce carnet est protégé par un mot de passe.</p>
+    <input id="pw" type="password" placeholder="Mot de passe" autocomplete="current-password">
+    <button id="pwgo">Ouvrir le carnet</button>
+    <p id="pwerr"></p>
+  </div>
+</div>
+<nav><div class="wrap">
+  <a href="#essentiel">L'essentiel</a>
+  <a href="#programme">Jour par jour</a>
+  <a href="#iles">Les îles</a>
+  <a href="#budget">Budget</a>
+  <a href="#pratique">Pratique</a>
+  <a href="#reserver">À réserver</a>
+  <a href="#valider">À valider</a>
+</div></nav>
+
+<div class="wrap">
+
+<section id="essentiel">
+  <div class="eyebrow">Avant de partir</div>
+  <h2>L'essentiel en cinq points</h2>
+  <p class="lead">Le séjour réel ne correspond pas à la période des billets : les vols donnent 20 nuits sur place, du vendredi 21 mai 05h30 au jeudi 10 juin 07h40. Tout le circuit est calé là-dessus.</p>
+  <div class="keypoints">
+    <div class="kp"><div class="dot"></div><p><strong>Boucle des six îles</strong> : Tahiti, Moorea, Huahine, Raiatea et Taha'a, Maupiti, Bora Bora, puis retour à Tahiti. Deux nuits à Tahiti à la fin, dont la veille du départ.</p></div>
+    <div class="kp"><div class="dot"></div><p><strong>Pass Maupiti Air Tahiti</strong> : 584 € par personne en basse saison, soit 1 168 € pour deux, hors budget terrain. Émis avant le 1er juin, il verrouille tout le circuit au tarif bas.</p></div>
+    <div class="kp"><div class="dot"></div><p><strong>Baleines : hors saison</strong> : les sorties d'observation sont interdites du 21 mai au 19 juillet. On remplace par le lagon et les plongées.</p></div>
+    <div class="kp"><div class="dot"></div><p><strong>Niveau 1, 29 mètres</strong> : le brevet repassé en mars 2027 ouvre Tiki, Teavapiti, Anau et les mantas de Maupiti, sans plongée de réadaptation.</p></div>
+    <div class="kp"><div class="dot"></div><p><strong>Délais avant les vols</strong> : 18 à 24 h sans plongée avant chaque vol intérieur et avant le retour. Le planning garde une journée tampon à Bora Bora.</p></div>
+  </div>
+</section>
+
+<section id="programme">
+  <div class="eyebrow">Le parcours</div>
+  <h2>Jour par jour</h2>
+  <p class="lead">21 journées, une carte par jour : horaires, lieux, repas et points de vigilance. Filtrez par île si vous cherchez une étape précise.</p>
+  <div class="filters" id="filters">
+    <button class="on" data-f="Tout">Tout</button>
+    <button data-f="Tahiti">Tahiti</button>
+    <button data-f="Moorea">Moorea</button>
+    <button data-f="Huahine">Huahine</button>
+    <button data-f="Raiatea">Raiatea & Taha'a</button>
+    <button data-f="Maupiti">Maupiti</button>
+    <button data-f="Bora Bora">Bora Bora</button>
+  </div>
+  
+<article class="day" id="j1" data-island="Tahiti">
+  <div class="day-head">
+    <div class="day-num">J1</div>
+    <div class="day-title">
+      <div class="day-meta"><span class="pill tahiti">Tahiti</span><span class="date">Ven. 21 mai 2027</span></div>
+      <h3>Arrivée à Papeete, en douceur</h3>
+    </div>
+  </div>
+  <ul class="timeline">
+    <li><span class="t">05h30</span><span class="x">Atterrissage AF026 à Faa'a, Terminal 1. Formalités, contrôle biosécurité (aucun produit frais).</span></li><li><span class="t">07h00</span><span class="x">Transfert à l'hôtel, dépôt des bagages et petit-déjeuner. La chambre ne sera probablement prête qu'en début d'après-midi.</span></li><li><span class="t">09h00</span><span class="x">Marché de Papeete : fruits, monoï, pareo. Balade sur le front de mer.</span></li><li><span class="t">12h30</span><span class="x">Déjeuner en roulotte au centre-ville.</span></li><li><span class="t">14h00</span><span class="x">Check-in et vraie sieste : le décalage est de 11 h avec Paris.</span></li><li><span class="t">16h30</span><span class="x">Plage du PK18, sable noir, première baignade dans le lagon.</span></li><li><span class="t">19h00</span><span class="x">Dîner aux roulottes de Papeete (poisson cru, chevrettes), coucher tôt.</span></li>
+  </ul>
+  <p class="sleep">Nuit 1 · Hôtel à Papeete (~220 €)</p>
+  <p class="note"><strong>À retenir ·</strong> Aucune plongée aujourd'hui : on respecte 12 à 24 h après le vol long-courrier.</p>
+</article>
+
+<article class="day" id="j2" data-island="Moorea">
+  <div class="day-head">
+    <div class="day-num">J2</div>
+    <div class="day-title">
+      <div class="day-meta"><span class="pill moorea">Moorea</span><span class="date">Sam. 22 mai 2027</span></div>
+      <h3>Traversée et installation</h3>
+    </div>
+  </div>
+  <ul class="timeline">
+    <li><span class="t">07h30</span><span class="x">Ferry Tauati ou Terevau depuis Papeete, 30 à 45 min (~9 à 11 €/pers l'aller simple), sans réservation pour les piétons.</span></li><li><span class="t">09h00</span><span class="x">Arrivée à Vaiare, récupération de la voiture de location pour 4 jours.</span></li><li><span class="t">10h30</span><span class="x">Installation à l'hébergement, premier plongeon.</span></li><li><span class="t">13h00</span><span class="x">Déjeuner snack au bord de route.</span></li><li><span class="t">15h00</span><span class="x">Plage de Ta'ahiamanu, dans la baie d'Opunohu : snorkeling facile depuis le sable.</span></li><li><span class="t">19h30</span><span class="x">Dîner les pieds dans le sable.</span></li>
+  </ul>
+  <p class="sleep">Nuit 1/4 · Moorea</p>
+  <p class="note"><strong>À retenir ·</strong> Garder le sac encombrant à Tahiti (consigne 24 h/24 à Faa'a) allège les rotations Air Tahiti.</p>
+</article>
+
+<article class="day" id="j3" data-island="Moorea">
+  <div class="day-head">
+    <div class="day-num">J3</div>
+    <div class="day-title">
+      <div class="day-meta"><span class="pill moorea">Moorea</span><span class="date">Dim. 23 mai 2027</span></div>
+      <h3>Vallée d'Opunohu et belvédère</h3>
+    </div>
+  </div>
+  <ul class="timeline">
+    <li><span class="t">08h00</span><span class="x">Route de la vallée d'Opunohu : marae, plantations, dégustation d'ananas.</span></li><li><span class="t">10h00</span><span class="x">Belvédère : vue sur les baies de Cook et d'Opunohu.</span></li><li><span class="t">11h00</span><span class="x">Col des 3 Pinus, 1 h 30 aller-retour, facile, l'un des plus beaux points de vue de l'île.</span></li><li><span class="t">13h00</span><span class="x">Déjeuner en hauteur.</span></li><li><span class="t">15h00</span><span class="x">Après-midi plage et farniente.</span></li><li><span class="t">18h30</span><span class="x">Coucher de soleil, dîner tranquille.</span></li>
+  </ul>
+  <p class="sleep">Nuit 2/4 · Moorea</p>
+  <p class="note"><strong>À retenir ·</strong> Le dimanche, beaucoup de snacks ferment : prévoir de quoi déjeuner.</p>
+</article>
+
+<article class="day" id="j4" data-island="Moorea">
+  <div class="day-head">
+    <div class="day-num">J4</div>
+    <div class="day-title">
+      <div class="day-meta"><span class="pill moorea">Moorea</span><span class="date">Lun. 24 mai 2027</span></div>
+      <h3>Plongée Tiki et aquarium</h3>
+    </div>
+  </div>
+  <ul class="timeline">
+    <li><span class="t">08h00</span><span class="x">Plongée sur Tiki, à l'extérieur de la passe : requins citrons (jusqu'à 3 m), requins gris, pointes noires, bancs de perches jaunes. Accessible en Niveau 1.</span></li><li><span class="t">11h30</span><span class="x">Retour au centre, déjeuner.</span></li><li><span class="t">14h00</span><span class="x">Site de l'Aquarium (20 m max) en snorkeling : jardin de corail et raies léopards.</span></li><li><span class="t">17h00</span><span class="x">Repos, carnet de plongée à jour.</span></li>
+  </ul>
+  <p class="sleep">Nuit 3/4 · Moorea</p>
+  <p class="note"><strong>À retenir ·</strong> Deux plongées dans la journée : on reste sage le soir, pas d'altitude ni d'avion avant 18 à 24 h.</p>
+</article>
+
+<article class="day" id="j5" data-island="Moorea">
+  <div class="day-head">
+    <div class="day-num">J5</div>
+    <div class="day-title">
+      <div class="day-meta"><span class="pill moorea">Moorea</span><span class="date">Mar. 25 mai 2027</span></div>
+      <h3>Lagon, motu et last day</h3>
+    </div>
+  </div>
+  <ul class="timeline">
+    <li><span class="t">08h30</span><span class="x">Sortie lagon en demi-journée, ou tour de l'île en voiture si la météo est capricieuse.</span></li><li><span class="t">12h30</span><span class="x">Déjeuner sur un motu.</span></li><li><span class="t">15h00</span><span class="x">Plage, paddle, sieste.</span></li><li><span class="t">19h00</span><span class="x">Dîner romantique, la veille du premier vol du pass.</span></li>
+  </ul>
+  <p class="sleep">Nuit 4/4 · Moorea</p>
+  <p class="note"><strong>À retenir ·</strong> Les sorties baleines sont interdites en mai-juin : la saison commerciale n'ouvre que le 20 juillet. Inutile de la chercher.</p>
+</article>
+
+<article class="day" id="j6" data-island="Huahine">
+  <div class="day-head">
+    <div class="day-num">J6</div>
+    <div class="day-title">
+      <div class="day-meta"><span class="pill huahine">Huahine</span><span class="date">Mer. 26 mai 2027</span></div>
+      <h3>Premier vol du Pass Maupiti</h3>
+    </div>
+  </div>
+  <ul class="timeline">
+    <li><span class="t">07h00</span><span class="x">Vol Moorea → Huahine. C'est le premier vol du pass : émis avant le 1er juin, il verrouille tout le circuit au tarif basse saison (584 €/pers).</span></li><li><span class="t">09h00</span><span class="x">Installation, location de voiture.</span></li><li><span class="t">11h00</span><span class="x">Fare, petit marché, plage du village.</span></li><li><span class="t">14h00</span><span class="x">Jardin de corail en snorkeling.</span></li><li><span class="t">19h00</span><span class="x">Dîner.</span></li>
+  </ul>
+  <p class="sleep">Nuit 1/3 · Huahine</p>
+  <p class="note"><strong>À retenir ·</strong> Le pass doit être émis une fois le planning figé et tous les vols confirmés : il est non modifiable et non remboursable.</p>
+</article>
+
+<article class="day" id="j7" data-island="Huahine">
+  <div class="day-head">
+    <div class="day-num">J7</div>
+    <div class="day-title">
+      <div class="day-meta"><span class="pill huahine">Huahine</span><span class="date">Jeu. 27 mai 2027</span></div>
+      <h3>Maeva, le cœur archéologique</h3>
+    </div>
+  </div>
+  <ul class="timeline">
+    <li><span class="t">08h30</span><span class="x">Sites de Maeva : marae, pièges à poissons, musée du district.</span></li><li><span class="t">11h30</span><span class="x">Mont Pohu Rahi (462 m), courte randonnée forestière. Le sentier de l'ancien hôtel Hana Iti n'est pas garanti ouvert.</span></li><li><span class="t">13h00</span><span class="x">Déjeuner.</span></li><li><span class="t">15h00</span><span class="x">Plage et snorkeling.</span></li><li><span class="t">19h30</span><span class="x">Dîner au Mahana, table face au lagon (40 à 60 €/pers).</span></li>
+  </ul>
+  <p class="sleep">Nuit 2/3 · Huahine</p>
+  <p class="note"><strong>À retenir ·</strong> Une plongée possible sur La Cité de corail (29 m) : aucun centre du pass n'est listé à Huahine, compter 71 à 105 € en appoint.</p>
+</article>
+
+<article class="day" id="j8" data-island="Huahine">
+  <div class="day-head">
+    <div class="day-num">J8</div>
+    <div class="day-title">
+      <div class="day-meta"><span class="pill huahine">Huahine</span><span class="date">Ven. 28 mai 2027</span></div>
+      <h3>Tour de l'île et vanille</h3>
+    </div>
+  </div>
+  <ul class="timeline">
+    <li><span class="t">08h00</span><span class="x">Tour de l'île : baie de Bourayne, village de Faie et ses anguilles, vanilleraie.</span></li><li><span class="t">12h00</span><span class="x">Déjeuner local.</span></li><li><span class="t">14h00</span><span class="x">Plage du sud, lagon, farniente.</span></li><li><span class="t">17h00</span><span class="x">Retour, préparation du départ du lendemain.</span></li>
+  </ul>
+  <p class="sleep">Nuit 3/3 · Huahine</p>
+  <p class="note"><strong>À retenir ·</strong> Faire le plein et retirer du liquide : les distributeurs sont rares sur les îles suivantes.</p>
+</article>
+
+<article class="day" id="j9" data-island="Raiatea">
+  <div class="day-head">
+    <div class="day-num">J9</div>
+    <div class="day-title">
+      <div class="day-meta"><span class="pill raiatea">Raiatea</span><span class="date">Sam. 29 mai 2027</span></div>
+      <h3>Raiatea et le marae Taputapuatea</h3>
+    </div>
+  </div>
+  <ul class="timeline">
+    <li><span class="t">08h00</span><span class="x">Vol Huahine → Raiatea (pass).</span></li><li><span class="t">09h30</span><span class="x">Installation (Raiatea sur Mer ou Faré Mahi Mahi), voiture.</span></li><li><span class="t">11h00</span><span class="x">Uturoa, marché et quai.</span></li><li><span class="t">14h00</span><span class="x">Marae Taputapuatea, classé Unesco : le site sacré d'où sont partis les grands voyages polynésiens.</span></li><li><span class="t">17h00</span><span class="x">Retour, dîner.</span></li>
+  </ul>
+  <p class="sleep">Nuit 1/3 · Raiatea</p>
+  <p class="note"><strong>À retenir ·</strong> Réserver le guide du Mont Temehani maintenant si vous le gardez au programme : départ garanti à partir de 4 personnes, 101 à 113 €/pers.</p>
+</article>
+
+<article class="day" id="j10" data-island="Raiatea">
+  <div class="day-head">
+    <div class="day-num">J10</div>
+    <div class="day-title">
+      <div class="day-meta"><span class="pill raiatea">Raiatea</span><span class="date">Dim. 30 mai 2027</span></div>
+      <h3>Plongée Teavapiti et cascades</h3>
+    </div>
+  </div>
+  <ul class="timeline">
+    <li><span class="t">08h00</span><span class="x">Deux plongées dans la passe Teavapiti (0 à 27 m) : requins, raies léopards, barracudas, napoléons. Ouvert à tous niveaux.</span></li><li><span class="t">12h30</span><span class="x">Déjeuner.</span></li><li><span class="t">14h00</span><span class="x">Trois Cascades de Hamoa : forêt de bambous et baignade, accessible en voiture.</span></li><li><span class="t">17h30</span><span class="x">Retour, dîner.</span></li>
+  </ul>
+  <p class="sleep">Nuit 2/3 · Raiatea</p>
+  <p class="note"><strong>À retenir ·</strong> Dernière plongée avant le vol du 1er juin : on garde ainsi plus de 24 h de marge. Mont Taipioi fermé le dimanche.</p>
+</article>
+
+<article class="day" id="j11" data-island="Raiatea">
+  <div class="day-head">
+    <div class="day-num">J11</div>
+    <div class="day-title">
+      <div class="day-meta"><span class="pill raiatea">Raiatea</span><span class="date">Lun. 31 mai 2027</span></div>
+      <h3>Journée complète à Taha'a</h3>
+    </div>
+  </div>
+  <ul class="timeline">
+    <li><span class="t">08h00</span><span class="x">Excursion en petit groupe : jardin de corail, dégustation de vanille, ferme perlière, déjeuner Ma'a Tahiti sur motu.</span></li><li><span class="t">16h30</span><span class="x">Retour sur Raiatea.</span></li><li><span class="t">19h00</span><span class="x">Dîner léger, valises prêtes.</span></li>
+  </ul>
+  <p class="sleep">Nuit 3/3 · Raiatea</p>
+  <p class="note"><strong>À retenir ·</strong> Compter 230 à 250 € pour deux. Taha'a n'a pas d'aérodrome : on y va en bateau, sans consommer d'étape sur le pass.</p>
+</article>
+
+<article class="day" id="j12" data-island="Maupiti">
+  <div class="day-head">
+    <div class="day-num">J12</div>
+    <div class="day-title">
+      <div class="day-meta"><span class="pill maupiti">Maupiti</span><span class="date">Mar. 1 juin 2027</span></div>
+      <h3>Maupiti, l'île hors du temps</h3>
+    </div>
+  </div>
+  <ul class="timeline">
+    <li><span class="t">08h30</span><span class="x">Vol Raiatea → Maupiti (pass). L'avion se pose sur un motu : la pension assure la navette bateau (3 500 XPF A/R par personne, ~29 €).</span></li><li><span class="t">11h00</span><span class="x">Installation en demi-pension. À Maupiti, les restaurants indépendants sont rares ou fermés le soir.</span></li><li><span class="t">15h00</span><span class="x">Tour de l'île à vélo, 9 km, 225 m de dénivelé, à faire en fin d'après-midi.</span></li><li><span class="t">18h30</span><span class="x">Coucher de soleil sur le lagon, dîner à la pension.</span></li>
+  </ul>
+  <p class="sleep">Nuit 1/3 · Pension à Maupiti</p>
+  <p class="note"><strong>À retenir ·</strong> Vérifier la rotation Air Tahiti : c'est elle qui fixe le sens du passage Maupiti ↔ Bora Bora.</p>
+</article>
+
+<article class="day" id="j13" data-island="Maupiti">
+  <div class="day-head">
+    <div class="day-num">J13</div>
+    <div class="day-title">
+      <div class="day-meta"><span class="pill maupiti">Maupiti</span><span class="date">Mer. 2 juin 2027</span></div>
+      <h3>Mont Teurafaatiu au lever du jour</h3>
+    </div>
+  </div>
+  <ul class="timeline">
+    <li><span class="t">06h30</span><span class="x">Départ pour le Mont Teurafaatiu : 3 km aller-retour, 330 m de dénivelé, 1 h 30 à 2 h, rochers exposés au soleil. Vue à 360°.</span></li><li><span class="t">10h00</span><span class="x">Descente, petit-déjeuner tardif, baignade.</span></li><li><span class="t">14h00</span><span class="x">Plage de Tereia, sable blanc et eau turquoise.</span></li><li><span class="t">18h00</span><span class="x">Retour à la pension, dîner.</span></li>
+  </ul>
+  <p class="sleep">Nuit 2/3 · Pension à Maupiti</p>
+  <p class="note"><strong>À retenir ·</strong> Départ impératif avant 9 h et beaucoup d'eau : la montée est humide puis totalement exposée.</p>
+</article>
+
+<article class="day" id="j14" data-island="Maupiti">
+  <div class="day-head">
+    <div class="day-num">J14</div>
+    <div class="day-title">
+      <div class="day-meta"><span class="pill maupiti">Maupiti</span><span class="date">Jeu. 3 juin 2027</span></div>
+      <h3>Raies mantas et lagon</h3>
+    </div>
+  </div>
+  <ul class="timeline">
+    <li><span class="t">08h30</span><span class="x">Station de nettoyage des raies mantas, dans le lagon (10 à 12 m), en plongée comme en snorkeling.</span></li><li><span class="t">11h30</span><span class="x">Palanquée intime chez Maupiti Diving (2 à 5 plongeurs).</span></li><li><span class="t">14h00</span><span class="x">Après-midi farniente, tour de l'île à vélo si l'envie revient.</span></li><li><span class="t">19h00</span><span class="x">Dîner à la pension.</span></li>
+  </ul>
+  <p class="sleep">Nuit 3/3 · Pension à Maupiti</p>
+  <p class="note"><strong>À retenir ·</strong> Les sorties en passe sont confirmées la veille seulement : la houle du mara'amu peut les annuler.</p>
+</article>
+
+<article class="day" id="j15" data-island="Bora Bora">
+  <div class="day-head">
+    <div class="day-num">J15</div>
+    <div class="day-title">
+      <div class="day-meta"><span class="pill bora">Bora Bora</span><span class="date">Ven. 4 juin 2027</span></div>
+      <h3>Bora Bora, arrivée à Matira</h3>
+    </div>
+  </div>
+  <ul class="timeline">
+    <li><span class="t">09h00</span><span class="x">Vol Maupiti → Bora Bora (pass). La navette bateau Air Tahiti entre l'aéroport-motu et Vaitape est incluse.</span></li><li><span class="t">11h00</span><span class="x">Installation côté île principale, secteur Matira : pas de frais de transfert hôtel.</span></li><li><span class="t">14h00</span><span class="x">Plage de Matira, l'un des plus beaux bords de lagon du Pacifique.</span></li><li><span class="t">18h00</span><span class="x">Coucher de soleil, dîner.</span></li>
+  </ul>
+  <p class="sleep">Nuit 1/4 · Bora Bora, secteur Matira</p>
+  <p class="note"><strong>À retenir ·</strong> Un resort sur motu privé coûte 42 € par adulte et par trajet au Le Bora Bora by Pearl, jusqu'à 151 € A/R ailleurs.</p>
+</article>
+
+<article class="day" id="j16" data-island="Bora Bora">
+  <div class="day-head">
+    <div class="day-num">J16</div>
+    <div class="day-title">
+      <div class="day-meta"><span class="pill bora">Bora Bora</span><span class="date">Sam. 5 juin 2027</span></div>
+      <h3>Plongée Anau, le ballet des mantas</h3>
+    </div>
+  </div>
+  <ul class="timeline">
+    <li><span class="t">08h00</span><span class="x">Plongée sur Anau : raies mantas, parfois en ballet.</span></li><li><span class="t">11h30</span><span class="x">Retour, déjeuner.</span></li><li><span class="t">14h00</span><span class="x">Toopua en snorkeling, jardin de corail et raies léopards.</span></li><li><span class="t">18h30</span><span class="x">Dîner.</span></li>
+  </ul>
+  <p class="sleep">Nuit 2/4 · Bora Bora</p>
+  <p class="note"><strong>À retenir ·</strong> Dernière plongée du séjour à programmer ici ou demain matin au plus tard : 24 h avant le vol du 8 juin.</p>
+</article>
+
+<article class="day" id="j17" data-island="Bora Bora">
+  <div class="day-head">
+    <div class="day-num">J17</div>
+    <div class="day-title">
+      <div class="day-meta"><span class="pill bora">Bora Bora</span><span class="date">Dim. 6 juin 2027</span></div>
+      <h3>Survol de Bora Bora et Tupai</h3>
+    </div>
+  </div>
+  <ul class="timeline">
+    <li><span class="t">08h30</span><span class="x">Hélicoptère 30 min : lagon, Otemanu, puis survol de l'atoll de Tupai (528 à 540 €/pers, minimum 4 passagers).</span></li><li><span class="t">11h00</span><span class="x">Retour par la navette de l'hôtel.</span></li><li><span class="t">13h00</span><span class="x">Déjeuner, plage de Matira.</span></li><li><span class="t">16h00</span><span class="x">Mont Popoti (2 h A/R, panoramique) ou randonnée des Vieux Canons (4 h) pour éviter l'escalade exposée du Mont Ohue.</span></li><li><span class="t">19h30</span><span class="x">Dîner.</span></li>
+  </ul>
+  <p class="sleep">Nuit 3/4 · Bora Bora</p>
+  <p class="note"><strong>À retenir ·</strong> L'hélico se réserve avec le vol partagé : confirmer 48 h avant, la météo peut décaler le créneau.</p>
+</article>
+
+<article class="day" id="j18" data-island="Bora Bora">
+  <div class="day-head">
+    <div class="day-num">J18</div>
+    <div class="day-title">
+      <div class="day-meta"><span class="pill bora">Bora Bora</span><span class="date">Lun. 7 juin 2027</span></div>
+      <h3>Journée sans plongée, perles et Matira</h3>
+    </div>
+  </div>
+  <ul class="timeline">
+    <li><span class="t">09h00</span><span class="x">Tour de l'île en voiture ou en scooter : Vaitape, plages, points de vue.</span></li><li><span class="t">12h00</span><span class="x">Déjeuner.</span></li><li><span class="t">14h00</span><span class="x">Achats de perles et dernier après-midi à Matira.</span></li><li><span class="t">19h00</span><span class="x">Dîner d'adieu au lagon.</span></li>
+  </ul>
+  <p class="sleep">Nuit 4/4 · Bora Bora</p>
+  <p class="note"><strong>À retenir ·</strong> Journée volontairement sans plongée : c'est la marge de sécurité avant le vol du lendemain.</p>
+</article>
+
+<article class="day" id="j19" data-island="Tahiti">
+  <div class="day-head">
+    <div class="day-num">J19</div>
+    <div class="day-title">
+      <div class="day-meta"><span class="pill tahiti">Tahiti</span><span class="date">Mar. 8 juin 2027</span></div>
+      <h3>Retour à Tahiti et tour de l'île</h3>
+    </div>
+  </div>
+  <ul class="timeline">
+    <li><span class="t">08h00</span><span class="x">Vol Bora Bora → Tahiti (pass), installation.</span></li><li><span class="t">11h00</span><span class="x">Tour de l'île par la côte ouest : cascades de Faaurumai au PK18.</span></li><li><span class="t">14h00</span><span class="x">Presqu'île de Teahupoo, la vague mythique.</span></li><li><span class="t">18h00</span><span class="x">Retour à Papeete, dîner, valises.</span></li>
+  </ul>
+  <p class="sleep">Nuit 1/2 · Tahiti, près de Papeete</p>
+  <p class="note"><strong>À retenir ·</strong> Prévoir la journée souple : c'est aussi le rattrapage possible si un vol a été décalé.</p>
+</article>
+
+<article class="day" id="j20" data-island="Tahiti">
+  <div class="day-head">
+    <div class="day-num">J20</div>
+    <div class="day-title">
+      <div class="day-meta"><span class="pill tahiti">Tahiti</span><span class="date">Mer. 9 juin 2027</span></div>
+      <h3>Croisière à Tetiaroa</h3>
+    </div>
+  </div>
+  <ul class="timeline">
+    <li><span class="t">07h00</span><span class="x">Départ pour la croisière à la journée vers Tetiaroa, l'atoll préservé de Marlon Brando : environ 10 h, 209 à 221 €/pers.</span></li><li><span class="t">12h00</span><span class="x">Déjeuner et baignade sur motu.</span></li><li><span class="t">17h00</span><span class="x">Retour à Papeete.</span></li><li><span class="t">19h00</span><span class="x">Dîner tôt et bagages, nuit près de l'aéroport.</span></li>
+  </ul>
+  <p class="sleep">Nuit 2/2 · Tahiti, près de Faa'a</p>
+  <p class="note"><strong>À retenir ·</strong> Nuit à Tahiti impérative : aucun ferry ni vol des Îles Sous-le-Vent ne permet d'attraper le vol de 07h40.</p>
+</article>
+
+<article class="day" id="j21" data-island="Vol retour">
+  <div class="day-head">
+    <div class="day-num">J21</div>
+    <div class="day-title">
+      <div class="day-meta"><span class="pill retour">Vol retour</span><span class="date">Jeu. 10 juin 2027</span></div>
+      <h3>Départ 07h40</h3>
+    </div>
+  </div>
+  <ul class="timeline">
+    <li><span class="t">05h15</span><span class="x">Présentation à Faa'a, Terminal 1.</span></li><li><span class="t">07h40</span><span class="x">AF019 Papeete → Los Angeles (2 h 15 d'escale, immigration et TSA), puis CDG à 23h20.</span></li><li><span class="t">16h45</span><span class="x">Le lendemain, vendredi 11 juin, arrivée Paris-CDG Terminal 5 puis Bordeaux (1 h 55 de correspondance).</span></li>
+  </ul>
+  <p class="sleep">Retour · Paris le 11 juin à 16h45</p>
+  <p class="note"><strong>À retenir ·</strong> Ne rien acheter de frais, ni fromage ni charcuterie : contrôles américains et biosécurité polynésienne.</p>
+</article>
+</section>
+
+<section id="iles">
+  <div class="eyebrow">Escales</div>
+  <h2>Les six îles</h2>
+  <p class="lead">Vingt nuits réparties selon les rotations Air Tahiti et la règle des 24 h avant le vol retour.</p>
+  <div class="igrid">
+<div class="icard">
+  <div class="icard-top"><h3>Tahiti</h3><span>2 nuits</span></div>
+  <p>Arrivée et départ, marché de Papeete, PK18, tour de l'île, Teahupoo, croisière Tetiaroa.</p>
+</div>
+<div class="icard">
+  <div class="icard-top"><h3>Moorea</h3><span>4 nuits</span></div>
+  <p>Ferry à 30 min, vallée d'Opunohu, belvédère, Col des 3 Pinus, plongée Tiki, lagon.</p>
+</div>
+<div class="icard">
+  <div class="icard-top"><h3>Huahine</h3><span>3 nuits</span></div>
+  <p>Maeva et ses marae, jardin de corail, tour de l'île, vanille, dîner au Mahana.</p>
+</div>
+<div class="icard">
+  <div class="icard-top"><h3>Raiatea &amp; Taha'a</h3><span>3 nuits</span></div>
+  <p>Marae Taputapuatea (Unesco), passe Teavapiti, Trois Cascades, journée vanille et perles à Taha'a.</p>
+</div>
+<div class="icard">
+  <div class="icard-top"><h3>Maupiti</h3><span>3 nuits</span></div>
+  <p>Mont Teurafaatiu, plage de Tereia, raies mantas, tour à vélo, demi-pension obligatoire.</p>
+</div>
+<div class="icard">
+  <div class="icard-top"><h3>Bora Bora</h3><span>4 nuits</span></div>
+  <p>Matira, plongée Anau, Toopua, hélicoptère 30 min avec Tupai, Mont Popoti.</p>
+</div></div>
+</section>
+
+<section id="budget">
+  <div class="eyebrow">Les comptes</div>
+  <h2>Budget pour deux, hors pass</h2>
+  <p class="lead">Trois scénarios à 10 800 € sur place. Les pass aérien et plongée sont pris en charge à part : 1 168 € pour le Pass Maupiti, plus 746 à 1 492 € de pass plongée selon l'option.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Poste</th><th class="num">1 · Grand Équilibre</th><th class="num">2 · Mythe Bora Bora</th><th class="num">3 · Motu 4–5★</th></tr></thead>
+      <tbody><tr><td>Transports & mobilité</td><td class="num">900 €</td><td class="num">900 €</td><td class="num">900 €</td></tr><tr><td>Hébergements (20 nuits)</td><td class="num">5 156 €</td><td class="num">5 096 €</td><td class="num">6 364 €</td></tr><tr><td>Excursions & randos</td><td class="num">2 296 €</td><td class="num">2 296 €</td><td class="num">1 236 €</td></tr><tr><td>Restauration & boissons</td><td class="num">1 800 €</td><td class="num">1 800 €</td><td class="num">1 800 €</td></tr><tr><td><strong>Total sur place</strong></td><td class="num"><strong>10 152 €</strong></td><td class="num"><strong>10 092 €</strong></td><td class="num"><strong>10 300 €</strong></td></tr><tr><td>Marge restante</td><td class="num">+648 €</td><td class="num">+708 €</td><td class="num">+500 €</td></tr></tbody>
+    </table>
+  </div>
+  <p class="budget-note">Scénario 1 : deux nuits en pilotis à Moorea, Tetiaroa et hélicoptère de 30 min sur Tupai, avec 648 € de marge. Scénario 2 : pilotis au Maitai Bora Bora. Scénario 3 : deux nuits en pilotis 4–5★ sur motu, sans hélicoptère.</p>
+</section>
+
+<section id="pratique">
+  <div class="eyebrow">Fiches</div>
+  <h2>Pratique</h2>
+  <div class="prac">
+    <div class="pcard">
+      <h3>Vols et transit américain</h3>
+      <ul>
+        <li>Aller : Bordeaux 09h50 le 20 mai, CDG puis LAX, arrivée Papeete le 21 mai à 05h30 (31 h 40 de trajet).</li>
+        <li>Retour : Papeete 07h40 le 10 juin, LAX, CDG à 23h20, Bordeaux le 11 juin à 16h45.</li>
+        <li>ESTA de février 2026 valable jusqu'en février 2028 : même passeport obligatoire, à vérifier sur esta.cbp.dhs.gov avant le départ.</li>
+        <li>À LAX, on débarque avec tous les bagages de cabine : immigration, puis contrôle TSA. Aucun produit frais.</li>
+      </ul>
+    </div>
+    <div class="pcard">
+      <h3>Air Tahiti et bagages</h3>
+      <ul>
+        <li>Pass Maupiti : 584 €/pers en basse saison, 28 jours de validité, circuit fermé, une escale maximum par île, Moorea au début ou à la fin.</li>
+        <li>Franchise intérieure stricte : 23 kg en soute et 5 kg en cabine, avec contrôles fréquents. 5 kg de plus pour le matériel de plongée sur carte.</li>
+        <li>Consigne 24 h/24 à Faa'a pour laisser un sac entre l'aller et le retour.</li>
+        <li>Comparer airtahiti.pf et airtahiti.fr : 50 à 100 € d'écart observés.</li>
+      </ul>
+    </div>
+    <div class="pcard">
+      <h3>Plongée</h3>
+      <ul>
+        <li>Pass Te Moana : 746 € les 10 plongées partageables à deux, valable un an, 17 centres sur 10 îles (aucun à Huahine).</li>
+        <li>Option A : 5 plongées chacun. Option B : 8 chacun, avec l'eDivingPass 6 plongées (~427 €). Option C : 10 chacun.</li>
+        <li>12 h minimum avant un vol après une plongée simple, 18 à 24 h après des plongées successives.</li>
+        <li>Caisson hyperbare uniquement à Tahiti : assurance type DAN conseillée.</li>
+      </ul>
+    </div>
+    <div class="pcard">
+      <h3>Météo et mer</h3>
+      <ul>
+        <li>Fin mai–début juin : saison fraîche et sèche, 24 à 30 °C, eau à 27 °C, 7 à 8 h de soleil par jour.</li>
+        <li>Le mara'amu peut fermer la passe de Maupiti : sorties confirmées la veille.</li>
+        <li>Ferry Tahiti–Moorea : 30 à 45 min, environ 20 départs par jour, 9 à 11 € l'aller simple chez Tauati ou Terevau.</li>
+        <li>Voiture : 57 à 95 € par jour, environ 800 € de provision pour neuf jours cumulés.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="reserver">
+  <div class="eyebrow">Avant le départ</div>
+  <h2>À réserver</h2>
+  <p class="lead">Dans l'ordre, du plus urgent au dernier moment. Cochez au fur et à mesure : votre avancement reste enregistré dans ce navigateur, sur cet appareil.</p>
+  <div class="progress"><div class="bar"><span id="chkbar"></span></div><b id="chkcount">0 / 20</b></div>
+
+  <div class="chk-group">
+    <h3 class="chk-when">Avant le 31 décembre 2026 <span>tarifs bloqués</span></h3>
+    <label class="chk"><input type="checkbox" data-k="pass-plongee"><span class="box"></span><span class="txt"><b>Pass plongée Te Moana</b><em>10 plongées partageables à deux. Le prix 2026 est garanti jusqu'au 31/12.</em></span><span class="amt">746 €</span></label>
+    <label class="chk"><input type="checkbox" data-k="edivingpass"><span class="box"></span><span class="txt"><b>eDivingPass, 6 plongées</b><em>Pour compléter l'option B, soit 8 plongées par personne. Même échéance.</em></span><span class="amt">~427 €</span></label>
+  </div>
+
+  <div class="chk-group">
+    <h3 class="chk-when">Janvier 2027 <span>les nuits, en premier</span></h3>
+    <label class="chk"><input type="checkbox" data-k="nuits"><span class="box"></span><span class="txt"><b>Les 20 nuits</b><em>Tahiti 1+2, Moorea 4, Huahine 3, Raiatea 3, Maupiti 3, Bora Bora 4. Juin est en haute saison, donc tôt.</em></span></label>
+    <label class="chk"><input type="checkbox" data-k="pilotis-moorea"><span class="box"></span><span class="txt"><b>Pilotis de Moorea, 2 nuits</b><em>Ce qui part en premier, avant tout le reste.</em></span></label>
+    <label class="chk"><input type="checkbox" data-k="pilotis-bora"><span class="box"></span><span class="txt"><b>Pilotis de Bora Bora, 4 nuits</b><em>Deuxième priorité sur les pilotis.</em></span></label>
+    <label class="chk"><input type="checkbox" data-k="maupiti-pension"><span class="box"></span><span class="txt"><b>Pension à Maupiti, en demi-pension</b><em>Les restaurants indépendants ferment le soir.</em></span></label>
+    <label class="chk"><input type="checkbox" data-k="lune-de-miel"><span class="box"></span><span class="txt"><b>Demander l'offre lune de miel</b><em>À chaque devis d'hôtel, systématiquement.</em></span></label>
+  </div>
+
+  <div class="chk-group">
+    <h3 class="chk-when">Février – mars 2027 <span>excursions et logistique</span></h3>
+    <label class="chk"><input type="checkbox" data-k="tahaa"><span class="box"></span><span class="txt"><b>Journée à Taha'a</b><em>Excursion depuis Raiatea.</em></span><span class="amt">230–250 €</span></label>
+    <label class="chk"><input type="checkbox" data-k="temehani"><span class="box"></span><span class="txt"><b>Guide du Mont Temehani</b><em>Départ à 4 h, à réserver à l'avance.</em></span><span class="amt">101–113 €/pers</span></label>
+    <label class="chk"><input type="checkbox" data-k="mantas"><span class="box"></span><span class="txt"><b>Sortie lagon et mantas à Maupiti</b><em>Le point fort de l'étape.</em></span></label>
+    <label class="chk"><input type="checkbox" data-k="plongee-creneaux"><span class="box"></span><span class="txt"><b>Créneaux en centre de plongée</b><em>Tiki à Moorea, Teavapiti à Raiatea, Anau à Bora Bora. Le pass est accepté dans 17 centres.</em></span></label>
+    <label class="chk"><input type="checkbox" data-k="voitures"><span class="box"></span><span class="txt"><b>Voitures de location</b><em>Moorea, Huahine, Raiatea, Bora Bora, Tahiti.</em></span><span class="amt">~800 €</span></label>
+    <label class="chk"><input type="checkbox" data-k="niveau1"><span class="box"></span><span class="txt"><b>Niveau 1 et certificat médical</b><em>Brevet à repasser en mars, avant le départ.</em></span></label>
+    <label class="chk"><input type="checkbox" data-k="esta"><span class="box"></span><span class="txt"><b>Vérifier l'ESTA</b><em>Valable jusqu'en février 2028 d'après le dossier, à reconfirmer.</em></span></label>
+    <label class="chk"><input type="checkbox" data-k="dan"><span class="box"></span><span class="txt"><b>Assurance plongée type DAN</b><em>À souscrire avant les premières bulles.</em></span></label>
+  </div>
+
+  <div class="chk-group">
+    <h3 class="chk-when">Avril 2027 <span>le pass, une fois le planning figé</span></h3>
+    <label class="chk"><input type="checkbox" data-k="pass-air-tahiti"><span class="box"></span><span class="txt"><b>Pass Maupiti Air Tahiti</b><em>Non modifiable, non remboursable, vols confirmés à l'émission. Premier vol le 26 mai, donc tarif basse saison acquis.</em></span><span class="amt">1 168 €</span></label>
+  </div>
+
+  <div class="chk-group">
+    <h3 class="chk-when">Mai 2027 <span>deux à trois semaines avant</span></h3>
+    <label class="chk"><input type="checkbox" data-k="helico"><span class="box"></span><span class="txt"><b>Hélicoptère Bora Bora, 30 min avec Tupai</b><em>Minimum 4 passagers, à confirmer : la météo peut décaler.</em></span><span class="amt">1 056–1 080 €</span></label>
+    <label class="chk"><input type="checkbox" data-k="tetiaroa"><span class="box"></span><span class="txt"><b>Croisière Tetiaroa</b><em>Journée complète au départ de Tahiti.</em></span><span class="amt">418–442 €</span></label>
+    <label class="chk"><input type="checkbox" data-k="tables"><span class="box"></span><span class="txt"><b>Tables et dîners romantiques</b><em>Le Mahana à Huahine notamment.</em></span></label>
+    <label class="chk"><input type="checkbox" data-k="navette"><span class="box"></span><span class="txt"><b>Navette bateau de la pension à Maupiti</b><em>3 500 XPF aller-retour par personne.</em></span><span class="amt">3 500 XPF</span></label>
+  </div>
+
+  <p class="chk-hint">Rien à réserver pour le ferry Tahiti–Moorea : une vingtaine de départs par jour, billets sur place.</p>
+  <button class="chk-reset" id="chkreset">Réinitialiser les cases</button>
+</section>
+
+<section id="valider">
+  <div class="eyebrow">Décisions ouvertes</div>
+  <h2>Trois arbitrages à trancher</h2>
+  <p class="lead">Le programme ci-dessus suit les choix retenus par défaut. Les trois points suivants restent à confirmer avant d'émettre le pass.</p>
+  <div class="todo">
+    <h3>Ce que le site suppose aujourd'hui</h3>
+    <ol>
+      <li><b>Scénario 1</b> : deux nuits en pilotis à Moorea, croisière Tetiaroa et hélicoptère de 30 min sur Tupai.</li>
+      <li><b>Option B</b> : huit plongées par personne, soit 1 173 € de pass plongée hors budget.</li>
+      <li><b>Trois nuits à Maupiti et deux à Tahiti en fin de séjour</b>, pour caser la journée complète à Tetiaroa.</li>
+    </ol>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    Carnet établi le 12 décembre 2026 d'après le dossier préparatoire « Lune de miel en Polynésie ». Tarifs relevés en 2026 et grilles 2027, à reconfirmer avant réservation.<br>
+    <a href="https://docs.google.com/document/d/1sNFFyXg3z0EZmWRLSHCUh4341ub_G-I-zsorkC89AfA/edit" target="_blank" rel="noopener">Dossier complet</a>
+  </div>
+</footer>
+
+<script>
+const btns=document.querySelectorAll('#filters button');
+btns.forEach(b=>b.addEventListener('click',()=>{
+  btns.forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  const f=b.dataset.f;
+  document.querySelectorAll('.day').forEach(d=>{
+    const isl=d.dataset.island;
+    let show = f==='Tout' || isl===f || (f==='Raiatea' && isl==='Raiatea');
+    d.style.display=show?'':'none';
+  });
+}));
+
+(function(){
+  var TARGET=1614312264;
+  var g=document.getElementById('gate'),pw=document.getElementById('pw'),err=document.getElementById('pwerr');
+  function h(s){var x=5381;for(var i=0;i<s.length;i++){x=(((x<<5)+x)+s.charCodeAt(i))>>>0;}return x;}
+  function unlock(){if(g&&g.parentNode)g.parentNode.removeChild(g);document.body.classList.remove('locked');}
+  try{if(sessionStorage.getItem('ldm-ok')==='1'){unlock();return;}}catch(e){}
+  document.body.classList.add('locked');
+  function tryOpen(){
+    if(h(pw.value.trim().toLowerCase())===TARGET){try{sessionStorage.setItem('ldm-ok','1');}catch(e){}unlock();}
+    else{err.textContent='Mot de passe incorrect.';pw.value='';pw.focus();}
+  }
+  document.getElementById('pwgo').addEventListener('click',tryOpen);
+  pw.addEventListener('keydown',function(e){if(e.key==='Enter')tryOpen();});
+  setTimeout(function(){pw.focus();},200);
+})();
+(function(){
+  var KEY='ldm-resa-v1';
+  var boxes=Array.prototype.slice.call(document.querySelectorAll('#reserver input[type=checkbox]'));
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){state={};}
+  function paint(){
+    var n=0;
+    boxes.forEach(function(b){
+      var on=!!state[b.dataset.k];
+      b.checked=on;
+      var row=b.closest('.chk');
+      if(row)row.classList.toggle('done',on);
+      if(on)n++;
+    });
+    var c=document.getElementById('chkcount'),bar=document.getElementById('chkbar');
+    if(c)c.textContent=n+' / '+boxes.length;
+    if(bar)bar.style.width=(boxes.length?(n/boxes.length*100):0)+'%';
+  }
+  boxes.forEach(function(b){
+    b.addEventListener('change',function(){
+      state[b.dataset.k]=b.checked;
+      try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+      paint();
+    });
+  });
+  var r=document.getElementById('chkreset');
+  if(r)r.addEventListener('click',function(){
+    state={};try{localStorage.removeItem(KEY);}catch(e){}
+    paint();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
