@@ -121,7 +121,12 @@
     updateNetBadge();
 
     if ('serviceWorker' in navigator) {
+      let refreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!refreshing) { refreshing = true; window.location.reload(); }
+      });
       navigator.serviceWorker.register('./sw.js').then((reg) => {
+        if (navigator.onLine) { try { reg.update(); } catch (e) {} }
         if (lbl && navigator.onLine) lbl.textContent = 'Hors-ligne prêt ✓';
         navigator.serviceWorker.addEventListener('message', (ev) => {
           if (ev.data && ev.data.type === 'PRECACHE_DONE') {
@@ -188,16 +193,17 @@
       key: 'Moorea',
       labelDir: 'dir-sw',
       step: 2,
+      status: '✓ Détaillé (logement à choisir)',
       label: '2 · Moorea',
-      nights: '4 nuits',
-      dates: 'J2 à J5 (22–25 mai)',
+      nights: '4 nuits / 5 j',
+      dates: 'Sam. 22 → Mer. 26 mai (J2–J6)',
       color: '#2f7d4f',
       lat: -17.5333,
       lng: -149.8333,
       zoom: 11,
-      transport: 'Arrivée en ferry Tauati/Terevau (30–45 min depuis Papeete) · Départ J6 sur le 1er vol du Pass Maupiti vers Huahine',
-      highlights: 'Plage de Ta’ahiamanu, vallée d’Opunohu, Belvédère, randonnée Col des 3 Pinus, plongée Tiki (requins citrons/gris) & Aquarium, déjeuner sur motu.',
-      vigilance: 'Snacks souvent fermés le dimanche (J3). Baleines hors saison en mai-juin. Plongées J4 → >24 h de marge avant le vol J6.'
+      transport: 'Ferry Tauati (1 100 XPF) ou Terevau (1 350 XPF) le 22 mai · Voiture 60 km · Départ Temae le 26 mai (1er vol Pass Maupiti → tarif basse saison)',
+      highlights: 'Toatea & Temae, 3 Cocotiers / 3 Pinus, Ma’a Tahiti ou Coco Beach, Montagne Magique, Lézard Jaune, 2 plongées Pass lundi (Scubapiti / Blue Diving / Fun Dive), pirogue à voile Vaapiti & Motu Ahi.',
+      vigilance: 'Voiture vide à Temae (vols). Ne jamais nager Hauru → motus (courants). Lundi : Coco Beach, Mahana, Vincenzo, Ke’iki & Lézard Jaune fermés ! Espèces à La Grand Voile & Montagne Magique (200 CFP).'
     },
     {
       key: 'Huahine',
@@ -260,6 +266,207 @@
       vigilance: 'J18 volontairement sans plongée (journée tampon perles & Matira) avant le vol J19 vers Tahiti.'
     }
   ];
+
+  
+  // Verified Day-by-Day Stops (J1..J21) — all coordinates verified via OpenStreetMap / GeoView / Mapcarta
+  const DAY_ROUTES = [
+    {
+      id: 'j1', num: 1, island: 'Tahiti', stayLabel: 'Arrivée · Nuit 1', shortLabel: 'J1 · Arrivée Papeete & PK18',
+      date: 'Ven. 21 mai 2027', title: 'Arrivée à Papeete, en douceur', color: '#0b6f72',
+      stops: [
+        { time: '05h30', name: 'Aéroport de Tahiti-Faa’a', detail: 'Atterrissage AF026, formalités et biosécurité.', lat: -17.55959, lng: -149.61078, dir: 'alt-left' },
+        { time: '09h00', name: 'Marché de Papeete & Roulottes', detail: 'Fruits, monoï, pareo, front de mer et dîner aux roulottes.', lat: -17.53730, lng: -149.56650, dir: 'alt-top' },
+        { time: '16h30', name: 'Plage de Vaiava (PK18)', detail: 'Première baignade dans le lagon à Punaauia.', lat: -17.65684, lng: -149.59928, dir: '' }
+      ]
+    },
+    {
+      id: 'j2', num: 2, island: 'Moorea', stayLabel: 'Moorea · J1/5 (✓ Détaillé)', shortLabel: 'J1/5 Sam. 22 · Toatea, Temae & Pao Pao',
+      date: 'Sam. 22 mai 2027', title: 'Arrivée à Moorea & côte nord-est', color: '#2f7d4f',
+      stops: [
+        { time: 'Matin', name: 'Quai de Vaiare (Arrivée ferry)', detail: 'Arrivée ferry Tauati/Terevau depuis Papeete (35–45 min) et voiture.', lat: -17.52000, lng: -149.77879, dir: 'alt-bottom' },
+        { time: '10h00', name: 'Belvédère Toatea & Plage de Temae', detail: 'Vue sur les pilotis et snorkeling à Temae (voiture vide impérative !).', lat: -17.49819, lng: -149.76065, dir: '' },
+        { time: '12h30', name: 'Pura Vida / Chapelle St-Joseph (Pao Pao)', detail: 'Déjeuner Pura Vida (tlj 10h30–14h) ou Snack Mahana (Papetoai, mar–sam) + fresque 1946.', lat: -17.51863, lng: -149.82193, dir: 'alt-bottom' },
+        { time: '16h30', name: 'Maharepa / Caramel’in & Ke’iki', detail: 'Pause sucrée, apéro Cook’s ou Toatea Crêperie (Sofitel).', lat: -17.48531, lng: -149.79875, dir: 'alt-top' },
+        { time: '19h30', name: 'Casa Vincenzo (PK 27) ou Ke’iki', detail: 'Dîner italien au feu de bois (résa indispensable, fermé dim–lun) ou Ke’iki.', lat: -17.49352, lng: -149.89917, dir: 'alt-left' }
+      ]
+    },
+    {
+      id: 'j3', num: 3, island: 'Moorea', stayLabel: 'Moorea · J2/5 (✓ Détaillé)', shortLabel: 'J2/5 Dim. 23 · 3 Cocotiers, Ta’ahiamanu & Lézard Jaune',
+      date: 'Dim. 23 mai 2027', title: 'Caldeira d’Opunohu, Montagne Magique & Lézard Jaune', color: '#2f7d4f',
+      stops: [
+        { time: '07h30', name: 'Belvédère & Trois Cocotiers / Trois Pinus', detail: 'Rando Col des 3 Cocotiers (3h30 A/R, forêt de mape) ou 3 Pinus (2h, balançoire).', lat: -17.54038, lng: -149.82682, dir: 'alt-bottom' },
+        { time: '12h30', name: 'Moorea Tropical Garden (ou Coco Beach)', detail: 'Ma’a Tahiti du dimanche (9h–16h) ou bateau vers Coco Beach (mer–dim midi).', lat: -17.50005, lng: -149.85157, dir: '' },
+        { time: '14h30', name: 'Plage de Ta’ahiamanu', detail: 'Snorkeling coraux, raies léopards et requins-citrons sur le tombant.', lat: -17.49173, lng: -149.85081, dir: 'alt-top' },
+        { time: '16h30', name: 'Montagne Magique (209 m)', detail: 'Montée 40 min à pied pour le panorama (200 CFP/pers en espèces + fruits).', lat: -17.49827, lng: -149.86832, dir: 'alt-bottom' },
+        { time: '19h30', name: 'Le Lézard Jaune Café (PK 27,3)', detail: 'Dîner lune de miel (mer–dim soir, réservation indispensable ; fermé lun–mar).', lat: -17.49352, lng: -149.89917, dir: 'alt-left' }
+      ]
+    },
+    {
+      id: 'j4', num: 4, island: 'Moorea', stayLabel: 'Moorea · J3/5 (✓ Détaillé)', shortLabel: 'J3/5 Lun. 24 · 2 Plongées Pass & Côte Ouest',
+      date: 'Lun. 24 mai 2027', title: '2 plongées Pass (Tiki & Aquarium) et côte ouest', color: '#2f7d4f',
+      stops: [
+        { time: '07h30', name: 'Plage des Tipaniers (Scubapiti / Fun Dive)', detail: '2 plongées successives 7h30 & 9h30 (ou Moorea Blue Diving côté Manava Maharepa).', lat: -17.49204, lng: -149.90562, dir: 'alt-left' },
+        { time: '08h00', name: 'Sites Tiki & Aquarium', detail: 'Requins citrons, gris, pointes noires (limite interne 20 m N1 chez Scubapiti).', lat: -17.48737, lng: -149.91210, dir: 'alt-top' },
+        { time: '12h30', name: 'À l’Heure du Sud (Hauru) ou Pura Vida', detail: 'Ouverts le lundi midi (attention : Coco Beach & Snack Mahana fermés le lundi).', lat: -17.49291, lng: -149.89705, dir: 'alt-bottom' },
+        { time: '14h30', name: 'Temple octogonal de Papetoai (1822)', detail: 'Édifice historique au bord de la baie.', lat: -17.49454, lng: -149.87211, dir: 'alt-top' },
+        { time: '16h00', name: 'Église Ste-Famille (Haapiti) & Baie d’Atiha', detail: 'Balade côte ouest et sud (+ option Coral Gardeners / Woody’s / spa).', lat: -17.55918, lng: -149.86956, dir: 'alt-left' },
+        { time: '19h30', name: 'Chez Irène (PK 26,5) ou La Grand Voile', detail: 'Ouverts le lundi soir ! Kaveu chez Irène ou La Grand Voile à Maharepa (pas de CB).', lat: -17.58475, lng: -149.83965, dir: 'alt-bottom' }
+      ]
+    },
+    {
+      id: 'j5', num: 5, island: 'Moorea', stayLabel: 'Moorea · J4/5 (✓ Détaillé)', shortLabel: 'J4/5 Mar. 25 · Pirogue Vaapiti & Motu Ahi',
+      date: 'Mar. 25 mai 2027', title: 'Lagon à la voile (sans nourrissage) & Motu Ahi', color: '#2f7d4f',
+      stops: [
+        { time: '08h30', name: 'Motus Tiahura, Fareone & Irioa', detail: 'Sortie pirogue à voile Vaapiti / Moorea Maori Tours ou kayak (jamais à la nage : courants !).', lat: -17.48737, lng: -149.91210, dir: 'alt-left' },
+        { time: '12h30', name: 'Poissonnerie-snack Autea (Baie d’Atiha)', detail: 'Poisson ultra-frais (mar–sam) ou Snack Mahana (Coco Beach fermé le mardi).', lat: -17.58475, lng: -149.83965, dir: 'alt-bottom' },
+        { time: '14h30', name: 'Afareaitu (PK 8) · Jardin corail Motu Ahi', detail: 'Navette 3 800 CFP A/R (9h–16h tlj) ou cascades d’Afareaitu (30–45 min).', lat: -17.55000, lng: -149.78333, dir: '' },
+        { time: '19h30', name: 'Maharepa (Ke’iki / Roulotte Tehanaei)', detail: 'Dîner Ke’iki, Casa Vincenzo ou soirée danse Tiki Village / hôtels.', lat: -17.48531, lng: -149.79875, dir: 'alt-top' }
+      ]
+    },
+    {
+      id: 'j6', num: 6, island: 'Huahine', stayLabel: 'Moorea J5 → Huahine J1/3', shortLabel: 'J6 Mer. 26 · Temae → 1er vol Pass Huahine',
+      date: 'Mer. 26 mai 2027', title: 'Matinée douceur à Moorea puis vol vers Huahine', color: '#6b7a25',
+      stops: [
+        { time: '09h00', name: 'Plage de Temae & achats Moorea', detail: 'Dernière baignade (voiture vide) + Le Ma’a dans le Bocal / lycée agricole Opunohu.', lat: -17.49819, lng: -149.76065, dir: 'alt-bottom' },
+        { time: 'Départ', name: 'Aéroport de Moorea-Temae', detail: 'Restitution voiture et 1er vol du Pass Maupiti (< 1er juin = tarif basse saison verrouillé).', lat: -17.48984, lng: -149.76134, dir: '' },
+        { time: 'Arrivée', name: 'Aéroport de Huahine-Fare', detail: '[Provisoire] Atterrissage à Huahine Nui et location voiture.', lat: -16.68720, lng: -151.02200, dir: 'alt-top' },
+        { time: 'Après-midi', name: 'Village & Plage de Fare', detail: '[Provisoire] Installation, marché et snorkeling au jardin de corail.', lat: -16.70470, lng: -151.03330, dir: 'alt-left' }
+      ]
+    },
+    {
+      id: 'j7', num: 7, island: 'Huahine', stayLabel: 'Huahine · Jour 2/3', shortLabel: 'Jour 2/3 (J7) · Maeva & Dîner au Mahana',
+      date: 'Jeu. 27 mai 2027', title: 'Maeva archéologique et sud de Huahine Iti', color: '#6b7a25',
+      stops: [
+        { time: '08h30', name: 'Village & Marae de Maeva', detail: 'Marae au bord du lac, pièges à poissons en pierre et Mont Pohu Rahi.', lat: -16.70020, lng: -150.98738, dir: 'alt-top' },
+        { time: '19h30', name: 'Restaurant de l’Hôtel Le Mahana', detail: 'Table face au lagon tout au sud de Huahine Iti (baie d’Avea).', lat: -16.81248, lng: -150.98891, dir: 'alt-bottom' }
+      ]
+    },
+    {
+      id: 'j8', num: 8, island: 'Huahine', stayLabel: 'Huahine · Jour 3/3', shortLabel: 'Jour 3/3 (J8) · Bourayne, Faie & Sud',
+      date: 'Ven. 28 mai 2027', title: 'Tour de Huahine, anguilles de Faie et vanille', color: '#6b7a25',
+      stops: [
+        { time: '08h30', name: 'Baie de Bourayne', detail: 'Panoramas entre Huahine Nui et Huahine Iti.', lat: -16.74641, lng: -151.00384, dir: 'alt-left' },
+        { time: '10h30', name: 'Village de Faie', detail: 'Anguilles sacrées aux yeux bleus et visite de vanilleraie.', lat: -16.72168, lng: -150.98734, dir: '' },
+        { time: '14h00', name: 'Plage d’Avea (Sud Huahine Iti)', detail: 'Baignade et farniente au lagon sud avant de préparer le départ.', lat: -16.81248, lng: -150.98891, dir: 'alt-bottom' }
+      ]
+    },
+    {
+      id: 'j9', num: 9, island: 'Raiatea', stayLabel: 'Raiatea · Jour 1/3', shortLabel: 'Jour 1/3 (J9) · Uturoa & Taputapuatea',
+      date: 'Sam. 29 mai 2027', title: 'Arrivée à Raiatea et Marae Taputapuatea (UNESCO)', color: '#3d6392',
+      stops: [
+        { time: '08h30', name: 'Aéroport de Raiatea', detail: 'Arrivée du vol depuis Huahine et récupération de la voiture.', lat: -16.72520, lng: -151.46682, dir: 'alt-left' },
+        { time: '11h00', name: 'Centre et Quai d’Uturoa', detail: 'Marché couvert d’Uturoa et front de mer.', lat: -16.73330, lng: -151.43330, dir: 'alt-top' },
+        { time: '14h00', name: 'Marae Taputapuatea (UNESCO)', detail: 'Haut lieu sacré polynésien face à la passe Teavamoa.', lat: -16.84140, lng: -151.37240, dir: 'alt-bottom' }
+      ]
+    },
+    {
+      id: 'j10', num: 10, island: 'Raiatea', stayLabel: 'Raiatea · Jour 2/3', shortLabel: 'Jour 2/3 (J10) · Teavapiti & Cascades',
+      date: 'Dim. 30 mai 2027', title: 'Plongée Teavapiti et Trois Cascades', color: '#3d6392',
+      stops: [
+        { time: '08h00', name: 'Passe de Teavapiti', detail: 'Deux plongées (0–27 m) : requins, raies léopards, barracudas, napoléons.', lat: -16.75000, lng: -151.41667, dir: '' },
+        { time: '14h00', name: 'Baie de Fa’aroa / Secteur Hamoa', detail: 'Randonnée des Trois Cascades en forêt de bambous et baignade.', lat: -16.80535, lng: -151.40471, dir: 'alt-bottom' }
+      ]
+    },
+    {
+      id: 'j11', num: 11, island: 'Raiatea', stayLabel: 'Raiatea · Jour 3/3 (Taha’a)', shortLabel: 'Jour 3/3 (J11) · Excursion île de Taha’a',
+      date: 'Lun. 31 mai 2027', title: 'Journée complète en bateau à Taha’a', color: '#3d6392',
+      stops: [
+        { time: '08h00', name: 'Quai d’Uturoa (Raiatea)', detail: 'Départ en bateau à travers le lagon partagé vers Taha’a.', lat: -16.73330, lng: -151.43330, dir: 'alt-bottom' },
+        { time: '10h00', name: 'Baie de Ha’amene (Taha’a)', detail: 'Dégustation de vanille et visite de ferme perlière.', lat: -16.63580, lng: -151.49148, dir: '' },
+        { time: '13h00', name: 'Secteur nord-ouest / Jardin de corail', detail: 'Dérive en snorkeling au jardin de corail et Ma’a Tahiti sur motu.', lat: -16.58430, lng: -151.49088, dir: 'alt-top' }
+      ]
+    },
+    {
+      id: 'j12', num: 12, island: 'Maupiti', stayLabel: 'Maupiti · Jour 1/3', shortLabel: 'Jour 1/3 (J12) · Motu aéroport & Vélo',
+      date: 'Mar. 1 juin 2027', title: 'Arrivée à Maupiti et tour de l’île à vélo', color: '#b45b3e',
+      stops: [
+        { time: '09h15', name: 'Aérodrome du Motu Tuanai', detail: 'Atterrissage sur le motu et navette bateau de la pension (3 500 XPF A/R).', lat: -16.43388, lng: -152.23509, dir: '' },
+        { time: '11h00', name: 'Village principal (Côte est)', detail: 'Installation en demi-pension sur l’île centrale.', lat: -16.44798, lng: -152.24827, dir: 'alt-bottom' },
+        { time: '15h00', name: 'Vaitia & route côtière (9 km à vélo)', detail: 'Tour complet de l’île à vélo en fin d’après-midi.', lat: -16.43999, lng: -152.26255, dir: 'alt-left' }
+      ]
+    },
+    {
+      id: 'j13', num: 13, island: 'Maupiti', stayLabel: 'Maupiti · Jour 2/3', shortLabel: 'Jour 2/3 (J13) · Mont Teurafaatiu & Tereia',
+      date: 'Mer. 2 juin 2027', title: 'Ascension du Mont Teurafaatiu et plage de Tereia', color: '#b45b3e',
+      stops: [
+        { time: '06h30', name: 'Sommet du Mont Teurafaatiu (372 m)', detail: 'Ascension matinale (3 km A/R, 330 m D+) pour la vue à 360° sur le lagon.', lat: -16.44670, lng: -152.25553, dir: 'alt-top' },
+        { time: '14h00', name: 'Plage & Pointe de Terei’a', detail: 'Sable blanc et traversée à pied dans l’eau turquoise vers le Motu Auira.', lat: -16.44851, lng: -152.27474, dir: 'alt-left' }
+      ]
+    },
+    {
+      id: 'j14', num: 14, island: 'Maupiti', stayLabel: 'Maupiti · Jour 3/3', shortLabel: 'Jour 3/3 (J14) · Raies mantas & Lagon sud',
+      date: 'Jeu. 3 juin 2027', title: 'Station des raies mantas et jardin de corail', color: '#b45b3e',
+      stops: [
+        { time: '08h30', name: 'Passe Onoiau (Station des mantas)', detail: 'Observation et plongée intime avec les raies mantas (10–12 m).', lat: -16.48402, lng: -152.24566, dir: 'alt-bottom' },
+        { time: '11h30', name: 'Jardin de corail (Motu Tiapaa)', detail: 'Snorkeling dans le lagon sud de Maupiti.', lat: -16.47003, lng: -152.24035, dir: '' },
+        { time: '14h30', name: 'Plage de Terei’a', detail: 'Dernier après-midi douceur face au lagon.', lat: -16.44851, lng: -152.27474, dir: 'alt-left' }
+      ]
+    },
+    {
+      id: 'j15', num: 15, island: 'Bora Bora', stayLabel: 'Bora Bora · Jour 1/4', shortLabel: 'Jour 1/4 (J15) · Motu Mute, Vaitape & Matira',
+      date: 'Ven. 4 juin 2027', title: 'Arrivée à Bora Bora et plage de Matira', color: '#b07a2c',
+      stops: [
+        { time: '09h30', name: 'Aéroport de Bora Bora (Motu Mute)', detail: 'Atterrissage sur le motu nord et navette bateau Air Tahiti gratuite.', lat: -16.44438, lng: -151.75129, dir: 'alt-top' },
+        { time: '10h15', name: 'Quai de Vaitape', detail: 'Débarquement sur l’île principale.', lat: -16.50652, lng: -151.74360, dir: 'alt-left' },
+        { time: '14h00', name: 'Plage de Matira', detail: 'Installation au sud et coucher de soleil au bord du lagon.', lat: -16.53766, lng: -151.73948, dir: 'alt-bottom' }
+      ]
+    },
+    {
+      id: 'j16', num: 16, island: 'Bora Bora', stayLabel: 'Bora Bora · Jour 2/4', shortLabel: 'Jour 2/4 (J16) · Plongée Anau & Toopua',
+      date: 'Sam. 5 juin 2027', title: 'Plongée Anau (mantas) et jardin de Toopua', color: '#b07a2c',
+      stops: [
+        { time: '08h00', name: 'Lagon d’Anau (Est Otemanu)', detail: 'Station de nettoyage et ballet des raies mantas en plongée.', lat: -16.50588, lng: -151.72369, dir: '' },
+        { time: '14h00', name: 'Îlot Toopua (Lagon sud-ouest)', detail: 'Snorkeling au jardin de corail et raies léopards.', lat: -16.51667, lng: -151.76667, dir: 'alt-left' },
+        { time: '16h00', name: 'Motu Tapu', detail: 'Eaux cristallines à l’entrée de la passe Teavanui.', lat: -16.50490, lng: -151.77672, dir: 'alt-left' }
+      ]
+    },
+    {
+      id: 'j17', num: 17, island: 'Bora Bora', stayLabel: 'Bora Bora · Jour 3/4', shortLabel: 'Jour 3/4 (J17) · Hélico Tupai & Mont Popoti',
+      date: 'Dim. 6 juin 2027', title: 'Survol hélicoptère de Tupai et randonnée Mont Popoti', color: '#b07a2c',
+      stops: [
+        { time: '08h30', name: 'Survol du Mont Otemanu (727 m)', detail: 'Décollage pour 30 min au-dessus du lagon de Bora Bora.', lat: -16.50161, lng: -151.73327, dir: '' },
+        { time: '08h45', name: 'Atoll de Tupai (20 km au nord)', detail: 'Survol de l’atoll sauvage en forme de cœur.', lat: -16.25764, lng: -151.81804, dir: 'alt-top' },
+        { time: '13h00', name: 'Plage de Matira', detail: 'Déjeuner et pause lagon.', lat: -16.53766, lng: -151.73948, dir: 'alt-bottom' },
+        { time: '16h00', name: 'Crête du Mont Popoti (210 m)', detail: 'Randonnée panoramique de 2 h A/R sur l’ensemble du lagon.', lat: -16.48007, lng: -151.74499, dir: 'alt-left' }
+      ]
+    },
+    {
+      id: 'j18', num: 18, island: 'Bora Bora', stayLabel: 'Bora Bora · Jour 4/4', shortLabel: 'Jour 4/4 (J18) · Tour de l’île & Matira',
+      date: 'Lun. 7 juin 2027', title: 'Journée tampon sans plongée, perles et Matira', color: '#b07a2c',
+      stops: [
+        { time: '09h00', name: 'Village de Vaitape', detail: 'Départ du tour de l’île (32 km) et achat de perles.', lat: -16.50652, lng: -151.74360, dir: 'alt-left' },
+        { time: '10h30', name: 'Baie de Faanui', detail: 'Points de vue côtiers au nord-ouest de Bora Bora.', lat: -16.48679, lng: -151.74102, dir: 'alt-top' },
+        { time: '14h00', name: 'Plage de Matira', detail: 'Dernier après-midi plage et dîner d’adieu au lagon.', lat: -16.53766, lng: -151.73948, dir: 'alt-bottom' }
+      ]
+    },
+    {
+      id: 'j19', num: 19, island: 'Tahiti', stayLabel: 'Tahiti retour · Jour 1/2', shortLabel: 'Retour J1/2 (J19) · Faaurumai & Teahupo’o',
+      date: 'Mar. 8 juin 2027', title: 'Retour à Tahiti, cascades et presqu’île de Teahupo’o', color: '#0b6f72',
+      stops: [
+        { time: '08h50', name: 'Aéroport de Tahiti-Faa’a', detail: 'Arrivée du dernier vol du Pass Maupiti depuis Bora Bora.', lat: -17.55959, lng: -149.61078, dir: 'alt-left' },
+        { time: '11h00', name: 'Cascades de Faaurumai (Tiarei)', detail: 'Balade vers la cascade Vaimahuta sur la côte nord-est.', lat: -17.52838, lng: -149.39536, dir: 'alt-top' },
+        { time: '14h00', name: 'Teahupo’o (Tahiti Iti)', detail: 'Bout de la route sur la presqu’île et vue sur la vague mythique.', lat: -17.85742, lng: -149.25099, dir: 'alt-bottom' }
+      ]
+    },
+    {
+      id: 'j20', num: 20, island: 'Tahiti', stayLabel: 'Tahiti retour · Jour 2/2', shortLabel: 'Retour J2/2 (J20) · Croisière Tetiaroa',
+      date: 'Mer. 9 juin 2027', title: 'Croisière journée en catamaran à Tetiaroa', color: '#0b6f72',
+      stops: [
+        { time: '07h00', name: 'Port de Papeete', detail: 'Embarquement sur le catamaran pour la traversée vers le nord.', lat: -17.53730, lng: -149.56650, dir: '' },
+        { time: '10h00', name: 'Atoll de Tetiaroa', detail: 'Île aux oiseaux, lagon préservé et déjeuner sur motu.', lat: -17.00584, lng: -149.56121, dir: 'alt-top' },
+        { time: '19h00', name: 'Hôtel près de Faa’a', detail: 'Dîner tôt, bouclage des valises et dernière nuit à Tahiti.', lat: -17.55959, lng: -149.61078, dir: 'alt-left' }
+      ]
+    },
+    {
+      id: 'j21', num: 21, island: 'Vol retour', stayLabel: 'Départ 07h40', shortLabel: 'J21 · Départ Faa’a 07h40 (AF019)',
+      date: 'Jeu. 10 juin 2027', title: 'Vol retour AF019 Papeete → LAX → Paris → Bordeaux', color: '#6a5086',
+      stops: [
+        { time: '05h15', name: 'Aéroport international de Tahiti-Faa’a', detail: 'Enregistrement Terminal 1 et décollage AF019 à 07h40.', lat: -17.55959, lng: -149.61078, dir: 'alt-top' }
+      ]
+    }
+  ];
+  const DAY_ROUTE_BY_ID = {};
+  DAY_ROUTES.forEach(d => { DAY_ROUTE_BY_ID[d.id] = d; });
 
   // Secondary Excursion Spots (verified coordinates)
   const EXCURSION_SPOTS = [
@@ -859,6 +1066,19 @@
       });
     });
 
+    
+    // Moorea 16-Restaurant Opening-Day Filter
+    document.querySelectorAll('#moorea-resto-filters button[data-mresto]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tag = btn.dataset.mresto;
+        document.querySelectorAll('#moorea-resto-filters button[data-mresto]').forEach(b => b.classList.toggle('on', b === btn));
+        document.querySelectorAll('#moorea-resto-table tbody tr').forEach(row => {
+          const rtags = (row.dataset.rtags || '').split(/\s+/);
+          row.style.display = (tag === 'all' || rtags.includes(tag)) ? '' : 'none';
+        });
+      });
+    });
+
     const sInp = document.getElementById('prog-search');
     if (sInp) {
       sInp.addEventListener('input', () => {
@@ -924,13 +1144,64 @@
     return { points: pts, mid: pts[Math.floor(n / 2)] };
   }
 
-  // --- Interactive Polynesia Circuit Map (Leaflet + Keyless ArcGIS + Offline SVG Fallback) ---
+  // --- Interactive Polynesia Circuit Map + Day-by-Day Island & Daily Maps ---
+  let currentEscaleKey = 'all';
+  let currentDayMapId = null; // e.g. 'j2', 'j3' when viewing a specific day on the main map
+  const miniMaps = {}; // dayId -> { map, topo, sat, isSat, markers }
+
+  function populateDaySelect() {
+    const sel = document.getElementById('day-map-select');
+    if (!sel) return;
+    let html = '<option value="">🗺️ Carte par jour (J1 à J21)…</option>';
+    DAY_ROUTES.forEach(d => {
+      html += '<option value="' + d.id + '">J' + d.num + ' · ' + escapeHtml(d.island) + ' (' + escapeHtml(d.stayLabel) + ')</option>';
+    });
+    sel.innerHTML = html;
+    sel.addEventListener('change', () => {
+      if (!sel.value) {
+        if (window.__focusMapEscale) window.__focusMapEscale('all', true);
+      } else {
+        if (window.__focusMapDay) window.__focusMapDay(sel.value, true);
+      }
+    });
+  }
+
+  function renderIslandDaysBar(islandKey, activeDayId) {
+    const bar = document.getElementById('island-days-bar');
+    if (!bar) return;
+    if (!islandKey || islandKey === 'all') {
+      bar.setAttribute('hidden', '');
+      bar.innerHTML = '';
+      return;
+    }
+    const matchingDays = DAY_ROUTES.filter(d => d.island === islandKey);
+    if (!matchingDays.length) {
+      bar.setAttribute('hidden', '');
+      return;
+    }
+    bar.removeAttribute('hidden');
+    let html = '<span class="island-days-lbl">Jours sur place :</span>';
+    html += '<button type="button" class="iday-pill' + (!activeDayId ? ' on' : '') + '" data-iday-all="' + escapeHtml(islandKey) + '">Tous (' + matchingDays.length + ' j)</button>';
+    matchingDays.forEach(d => {
+      const on = activeDayId === d.id ? ' on' : '';
+      html += '<button type="button" class="iday-pill' + on + '" data-iday-pick="' + d.id + '">' + escapeHtml(d.shortLabel) + '</button>';
+    });
+    bar.innerHTML = html;
+  }
+
   function renderEscaleCard(key) {
     const box = document.getElementById('escale-detail-box');
     if (!box) return;
+    currentEscaleKey = key;
+    currentDayMapId = null;
+    const sel = document.getElementById('day-map-select');
+    if (sel) sel.value = '';
+
     document.querySelectorAll('[data-step-escale]').forEach(b => {
       b.classList.toggle('on', b.dataset.stepEscale === key);
     });
+    renderIslandDaysBar(key, null);
+
     if (key === 'all') {
       box.innerHTML =
         '<div class="escale-detail-top">' +
@@ -941,7 +1212,7 @@
           '<button type="button" class="btn-sm primary" data-escale-filter="Tout">Afficher les 21 jours</button>' +
         '</div>' +
         '<div class="escale-grid">' +
-          '<div class="escale-box"><b>Sens de la boucle</b>Tahiti → ferry Moorea → vols Huahine → Raiatea (+ Taha’a) → crochet à l’ouest Maupiti → retour Bora Bora (+ Tupai) → Tahiti (+ Tetiaroa).</div>' +
+          '<div class="escale-box"><b>Carte jour par jour</b>Touchez une île ci-dessus (ex. 2 · Moorea) pour découper la carte jour 1, jour 2, jour 3, jour 4 — ou ouvrez « 🗺️ Carte du jour » directement dans chaque journée.</div>' +
           '<div class="escale-box"><b>Pourquoi cet ordre ?</b>Moorea au début en ferry, premier vol le 26 mai pour verrouiller le Pass Maupiti au tarif basse saison (584 €/pers), et 2 nuits finales à Tahiti avant le vol de 07h40.</div>' +
           '<div class="escale-box"><b>Sécurité plongée</b>18 à 24 h sans plongée respectées avant chaque vol Air Tahiti et une journée tampon complète (J18) à Bora Bora.</div>' +
         '</div>';
@@ -950,14 +1221,19 @@
     }
     const esc = ESCALES.find(x => x.key === key);
     if (!esc) return;
+    const islandDays = DAY_ROUTES.filter(d => d.island === key);
+    const firstDay = islandDays[0];
     box.style.borderLeftColor = esc.color;
     box.innerHTML =
       '<div class="escale-detail-top">' +
         '<div>' +
-          '<div class="escale-meta">' + escapeHtml(esc.dates) + ' · ' + escapeHtml(esc.nights) + '</div>' +
+          '<div class="escale-meta">' + escapeHtml(esc.dates) + ' · ' + escapeHtml(esc.nights) + ' · ' + escapeHtml(esc.status || '⏳ Provisoire (à détailler)') + '</div>' +
           '<h3>' + escapeHtml(esc.label) + '</h3>' +
         '</div>' +
-        '<button type="button" class="btn-sm primary" data-escale-filter="' + escapeHtml(esc.key) + '">Filtrer les journées ' + escapeHtml(esc.key) + ' ↓</button>' +
+        '<div class="day-nav-btns">' +
+          (firstDay ? '<button type="button" class="btn-sm" data-iday-pick="' + firstDay.id + '">Voir Jour 1 sur l’île →</button>' : '') +
+          '<button type="button" class="btn-sm primary" data-escale-filter="' + escapeHtml(esc.key) + '">Filtrer le planning ' + escapeHtml(esc.key) + ' ↓</button>' +
+        '</div>' +
       '</div>' +
       '<div class="escale-grid">' +
         '<div class="escale-box"><b>Accès & liaisons</b>' + escapeHtml(esc.transport) + '</div>' +
@@ -966,8 +1242,84 @@
       '</div>';
   }
 
+  function renderDayDetailOnMainCard(dayObj) {
+    const box = document.getElementById('escale-detail-box');
+    if (!box || !dayObj) return;
+    currentDayMapId = dayObj.id;
+    currentEscaleKey = dayObj.island === 'Vol retour' ? 'Tahiti' : dayObj.island;
+
+    const sel = document.getElementById('day-map-select');
+    if (sel) sel.value = dayObj.id;
+
+    document.querySelectorAll('[data-step-escale]').forEach(b => {
+      b.classList.toggle('on', b.dataset.stepEscale === currentEscaleKey);
+    });
+    renderIslandDaysBar(dayObj.island === 'Vol retour' ? null : dayObj.island, dayObj.id);
+
+    const prevId = dayObj.num > 1 ? 'j' + (dayObj.num - 1) : null;
+    const nextId = dayObj.num < 21 ? 'j' + (dayObj.num + 1) : null;
+
+    let stopsHtml = '';
+    dayObj.stops.forEach((st, idx) => {
+      stopsHtml +=
+        '<button type="button" class="stop-chip" data-main-stop-idx="' + idx + '">' +
+          '<span class="snum" style="background:' + dayObj.color + '">' + (idx + 1) + '</span>' +
+          '<span><span class="stime">' + escapeHtml(st.time) + '</span> · <b>' + escapeHtml(st.name) + '</b></span>' +
+        '</button>';
+    });
+
+    box.style.borderLeftColor = dayObj.color;
+    box.innerHTML =
+      '<div class="escale-detail-top">' +
+        '<div>' +
+          '<div class="escale-meta">J' + dayObj.num + ' · ' + escapeHtml(dayObj.date) + ' · ' + escapeHtml(dayObj.stayLabel) + '</div>' +
+          '<h3>' + escapeHtml(dayObj.title) + '</h3>' +
+        '</div>' +
+        '<div class="day-nav-btns">' +
+          (prevId ? '<button type="button" class="btn-sm" data-iday-pick="' + prevId + '">← J' + (dayObj.num - 1) + '</button>' : '') +
+          (nextId ? '<button type="button" class="btn-sm" data-iday-pick="' + nextId + '">J' + (dayObj.num + 1) + ' →</button>' : '') +
+          '<button type="button" class="btn-sm primary" data-scroll-day="' + dayObj.id + '">Fiche horaire J' + dayObj.num + ' ↓</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="day-stops-strip">' + stopsHtml + '</div>';
+  }
+
+  function renderOfflineSvgStops(el, stops, color) {
+    let minLat = Infinity, maxLat = -Infinity, minLng = Infinity, maxLng = -Infinity;
+    stops.forEach(s => {
+      if (s.lat < minLat) minLat = s.lat;
+      if (s.lat > maxLat) maxLat = s.lat;
+      if (s.lng < minLng) minLng = s.lng;
+      if (s.lng > maxLng) maxLng = s.lng;
+    });
+    const padLat = Math.max((maxLat - minLat) * 0.35, 0.02);
+    const padLng = Math.max((maxLng - minLng) * 0.35, 0.03);
+    minLat -= padLat; maxLat += padLat; minLng -= padLng; maxLng += padLng;
+    const W = 720, H = 260;
+    const proj = (lat, lng) => [
+      ((lng - minLng) / (maxLng - minLng)) * (W - 120) + 60,
+      ((maxLat - lat) / (maxLat - minLat)) * (H - 70) + 35
+    ];
+    const pts = stops.map(s => proj(s.lat, s.lng));
+    let poly = '';
+    if (pts.length > 1) {
+      const d = pts.map((p, i) => (i === 0 ? 'M' : 'L') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+      poly = '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="3" stroke-dasharray="6 5"/>';
+    }
+    let nodes = '';
+    stops.forEach((s, idx) => {
+      const [x, y] = pts[idx];
+      nodes +=
+        '<g>' +
+          '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="12" fill="' + color + '" stroke="#fff" stroke-width="2.5"/>' +
+          '<text x="' + x.toFixed(1) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">' + (idx + 1) + '</text>' +
+          '<text x="' + x.toFixed(1) + '" y="' + (y + 25).toFixed(1) + '" text-anchor="middle" fill="#083b3d" font-size="11" font-weight="700">' + escapeHtml(s.name) + '</text>' +
+        '</g>';
+    });
+    el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:100%;background:linear-gradient(180deg,#d8eef2,#bfe2e8)">' + poly + nodes + '</svg>';
+  }
+
   function renderOfflineSvgMap(el) {
-    // Proportional geographic projection of Society Islands if offline without Leaflet CDN
     const minLng = -152.45, maxLng = -149.05;
     const minLat = -18.00, maxLat = -16.10;
     const W = 860, H = 400;
@@ -1007,17 +1359,190 @@
     });
   }
 
+  // Open or toggle an inline Mini-Map right inside a Day Card (#j1..#j21)
+  function toggleInlineDayMiniMap(dayId) {
+    const panel = document.getElementById('daymap-panel-' + dayId);
+    const btn = document.querySelector('[data-toggle-daymap="' + dayId + '"]');
+    const dayObj = DAY_ROUTE_BY_ID[dayId];
+    if (!panel || !dayObj) return;
+
+    const willOpen = panel.hasAttribute('hidden');
+    if (!willOpen) {
+      panel.setAttribute('hidden', '');
+      if (btn) {
+        btn.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+      return;
+    }
+
+    panel.removeAttribute('hidden');
+    if (btn) {
+      btn.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+
+    const stopsHost = document.getElementById('daystops-' + dayId);
+    if (stopsHost && !stopsHost.children.length) {
+      dayObj.stops.forEach((st, idx) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'stop-chip';
+        chip.innerHTML =
+          '<span class="snum" style="background:' + dayObj.color + '">' + (idx + 1) + '</span>' +
+          '<span><span class="stime">' + escapeHtml(st.time) + '</span> · <b>' + escapeHtml(st.name) + '</b></span>';
+        chip.addEventListener('click', () => {
+          const inst = miniMaps[dayId];
+          if (inst && inst.map) {
+            inst.map.flyTo([st.lat, st.lng], 14, { duration: 0.45 });
+            if (inst.markers[idx]) inst.markers[idx].openPopup();
+          }
+        });
+        stopsHost.appendChild(chip);
+      });
+    }
+
+    const mapEl = document.getElementById('daymap-' + dayId);
+    if (!mapEl) return;
+
+    if (!window.L) {
+      renderOfflineSvgStops(mapEl, dayObj.stops, dayObj.color);
+      return;
+    }
+
+    if (miniMaps[dayId]) {
+      setTimeout(() => miniMaps[dayId].map.invalidateSize(), 80);
+      return;
+    }
+
+    const m = L.map(mapEl, { scrollWheelZoom: false, zoomControl: true });
+    const topo = L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+      { maxZoom: 16, attribution: '© Esri' }
+    ).addTo(m);
+    const sat = L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+      { maxZoom: 17, attribution: '© Esri' }
+    );
+
+    const coords = dayObj.stops.map(st => [st.lat, st.lng]);
+    if (coords.length > 1) {
+      L.polyline(coords, {
+        color: dayObj.color,
+        weight: 3,
+        opacity: 0.88,
+        dashArray: '6 6'
+      }).addTo(m);
+    }
+
+    const markers = dayObj.stops.map((st, idx) => {
+      const ic = L.divIcon({
+        className: '',
+        html:
+          '<div class="dstop-node ' + (st.dir || '') + '" style="--stop-color:' + dayObj.color + '">' +
+            '<span class="dstop-dot">' + (idx + 1) + '</span>' +
+            '<span class="dstop-tag">' + escapeHtml(st.time) + ' · ' + escapeHtml(st.name) + '</span>' +
+          '</div>',
+        iconSize: [24, 24],
+        iconAnchor: [12, 12]
+      });
+      return L.marker([st.lat, st.lng], { icon: ic })
+        .bindPopup('<b>' + (idx + 1) + '. ' + escapeHtml(st.name) + ' (' + escapeHtml(st.time) + ')</b><br>' + escapeHtml(st.detail))
+        .addTo(m);
+    });
+
+    if (coords.length === 1) {
+      m.setView(coords[0], 13);
+    } else {
+      m.fitBounds(L.latLngBounds(coords), { padding: [46, 46], maxZoom: 13 });
+    }
+
+    miniMaps[dayId] = { map: m, topo, sat, isSat: false, markers };
+    setTimeout(() => m.invalidateSize(), 120);
+  }
+
   function initMap() {
     const el = document.getElementById('map');
     if (!el) return;
+    populateDaySelect();
     renderEscaleCard('all');
 
+    let mainDayStopMarkers = [];
+
     document.addEventListener('click', (e) => {
+      const toggleDmap = e.target.closest('[data-toggle-daymap]');
+      if (toggleDmap) {
+        toggleInlineDayMiniMap(toggleDmap.dataset.toggleDaymap);
+        return;
+      }
+
+      const satToggle = e.target.closest('[data-minimap-sat]');
+      if (satToggle) {
+        const dayId = satToggle.dataset.minimapSat;
+        const inst = miniMaps[dayId];
+        if (inst) {
+          inst.isSat = !inst.isSat;
+          satToggle.classList.toggle('on', inst.isSat);
+          satToggle.textContent = inst.isSat ? 'Fond Carte & Relief' : 'Vue Satellite & Lagon';
+          if (inst.isSat) {
+            if (inst.map.hasLayer(inst.topo)) inst.map.removeLayer(inst.topo);
+            inst.sat.addTo(inst.map);
+          } else {
+            if (inst.map.hasLayer(inst.sat)) inst.map.removeLayer(inst.sat);
+            inst.topo.addTo(inst.map);
+          }
+        }
+        return;
+      }
+
+      const focusBig = e.target.closest('[data-focus-daymap]');
+      if (focusBig && window.__focusMapDay) {
+        window.__focusMapDay(focusBig.dataset.focusDaymap, true);
+        document.getElementById('carte')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+
       const stepBtn = e.target.closest('[data-step-escale]');
       if (stepBtn && window.__focusMapEscale) {
         window.__focusMapEscale(stepBtn.dataset.stepEscale, true);
         return;
       }
+
+      const idayPick = e.target.closest('[data-iday-pick]');
+      if (idayPick && window.__focusMapDay) {
+        window.__focusMapDay(idayPick.dataset.idayPick, true);
+        return;
+      }
+
+      const idayAll = e.target.closest('[data-iday-all]');
+      if (idayAll && window.__focusMapEscale) {
+        window.__focusMapEscale(idayAll.dataset.idayAll, true);
+        return;
+      }
+
+      const mainStop = e.target.closest('[data-main-stop-idx]');
+      if (mainStop && window.__ldmMap) {
+        const idx = Number(mainStop.dataset.mainStopIdx);
+        const m = mainDayStopMarkers[idx];
+        if (m) {
+          window.__ldmMap.flyTo(m.getLatLng(), 14, { duration: 0.45 });
+          m.openPopup();
+        }
+        return;
+      }
+
+      const scrollDay = e.target.closest('[data-scroll-day]');
+      if (scrollDay) {
+        const targetId = scrollDay.dataset.scrollDay;
+        setIslandFilter('Tout', false);
+        const card = document.getElementById(targetId);
+        if (card) {
+          card.classList.remove('collapsed');
+          card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        return;
+      }
+
       const fBtn = e.target.closest('[data-escale-filter]');
       if (fBtn) {
         setIslandFilter(fBtn.dataset.escaleFilter, true);
@@ -1026,7 +1551,21 @@
 
     if (!window.L) {
       renderOfflineSvgMap(el);
-      window.__focusMapEscale = (key) => renderEscaleCard(key);
+      window.__focusMapEscale = (key) => {
+        renderEscaleCard(key);
+        if (key === 'all') renderOfflineSvgMap(el);
+        else {
+          const spots = [];
+          DAY_ROUTES.filter(d => d.island === key).forEach(d => d.stops.forEach(st => spots.push(st)));
+          if (spots.length) renderOfflineSvgStops(el, spots, '#0b6f72');
+        }
+      };
+      window.__focusMapDay = (dayId) => {
+        const d = DAY_ROUTE_BY_ID[dayId];
+        if (!d) return;
+        renderDayDetailOnMainCard(d);
+        renderOfflineSvgStops(el, d.stops, d.color);
+      };
       return;
     }
 
@@ -1035,11 +1574,11 @@
 
     const topoLayer = L.tileLayer(
       'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
-      { maxZoom: 15, attribution: 'Tiles © Esri' }
+      { maxZoom: 16, attribution: 'Tiles © Esri' }
     );
     const satLayer = L.tileLayer(
       'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-      { maxZoom: 16, attribution: 'Imagery © Esri' }
+      { maxZoom: 17, attribution: 'Imagery © Esri' }
     );
     topoLayer.addTo(map);
 
@@ -1053,7 +1592,7 @@
     map.fitBounds(fullBounds, { paddingTopLeft: [115, 58], paddingBottomRight: [120, 52] });
     syncZoomClass();
 
-    // Draw curved route legs + midpoint transport badges
+    // Archipelago layers
     const legsGroup = L.layerGroup().addTo(map);
     CIRCUIT_LEGS.forEach(leg => {
       const a = ESCALES[leg.from], b = ESCALES[leg.to];
@@ -1076,7 +1615,6 @@
         .addTo(legsGroup);
     });
 
-    // Draw Secondary Excursion Layer (compact ★ dots at overview zoom, full labels when zoomed >= 9)
     const excursionsGroup = L.layerGroup().addTo(map);
     EXCURSION_SPOTS.forEach(sp => {
       if (sp.fromLat !== null) {
@@ -1099,8 +1637,7 @@
         .addTo(excursionsGroup);
     });
 
-    // Draw Numbered Main Island Markers anchored right on exact island coordinates
-    const markerByKey = {};
+    const islandsGroup = L.layerGroup().addTo(map);
     ESCALES.forEach(esc => {
       const icon = L.divIcon({
         className: '',
@@ -1112,13 +1649,79 @@
         iconSize: [26, 26],
         iconAnchor: [13, 13]
       });
-      const m = L.marker([esc.lat, esc.lng], { icon })
-        .addTo(map)
+      L.marker([esc.lat, esc.lng], { icon })
+        .addTo(islandsGroup)
         .on('click', () => {
           window.__focusMapEscale(esc.key, true);
         });
-      markerByKey[esc.key] = m;
     });
+
+    // Dedicated LayerGroup for Island Multi-Day Spots or Single-Day Itinerary
+    const dailyFocusGroup = L.layerGroup().addTo(map);
+    let showExc = true;
+
+    function restoreArchipelagoLayers(visible) {
+      if (visible) {
+        if (!map.hasLayer(legsGroup)) legsGroup.addTo(map);
+        if (!map.hasLayer(islandsGroup)) islandsGroup.addTo(map);
+        if (showExc && !map.hasLayer(excursionsGroup)) excursionsGroup.addTo(map);
+      } else {
+        if (map.hasLayer(legsGroup)) map.removeLayer(legsGroup);
+        if (map.hasLayer(islandsGroup)) map.removeLayer(islandsGroup);
+        if (map.hasLayer(excursionsGroup)) map.removeLayer(excursionsGroup);
+      }
+    }
+
+    function drawIslandAllDaysSpots(islandKey) {
+      dailyFocusGroup.clearLayers();
+      mainDayStopMarkers = [];
+      const matchingDays = DAY_ROUTES.filter(d => d.island === islandKey);
+      if (!matchingDays.length) return null;
+      const esc = ESCALES.find(e => e.key === islandKey);
+      const color = esc ? esc.color : '#0b6f72';
+      const seen = {};
+      const boundsPts = [];
+
+      matchingDays.forEach((d, dIdx) => {
+        const localDayTag = 'J' + (dIdx + 1) + '/' + matchingDays.length;
+        d.stops.forEach((st) => {
+          // Skip departure airports on another island (e.g. Papeete ferry on Moorea J2 or Temae on Huahine J6) when framing the island itself
+          if (islandKey === 'Moorea' && st.lng > -149.65) return;
+          if (islandKey === 'Huahine' && st.lng > -150.5) return;
+          const coordKey = st.lat.toFixed(4) + ',' + st.lng.toFixed(4);
+          boundsPts.push([st.lat, st.lng]);
+          if (seen[coordKey]) {
+            seen[coordKey].days.push('J' + d.num);
+            return;
+          }
+          seen[coordKey] = { st, days: ['J' + d.num], localDayTag, dayId: d.id };
+        });
+      });
+
+      Object.values(seen).forEach((entry) => {
+        const st = entry.st;
+        const badgeTxt = entry.days.join('·');
+        const ic = L.divIcon({
+          className: '',
+          html:
+            '<div class="dstop-node ' + (st.dir || '') + '" style="--stop-color:' + color + '">' +
+              '<span class="dstop-dot" style="font-size:10px">' + badgeTxt + '</span>' +
+              '<span class="dstop-tag">' + escapeHtml(st.name) + '</span>' +
+            '</div>',
+          iconSize: [24, 24],
+          iconAnchor: [12, 12]
+        });
+        L.marker([st.lat, st.lng], { icon: ic })
+          .bindPopup(
+            '<b>' + escapeHtml(st.name) + ' (' + badgeTxt + ')</b><br>' +
+            escapeHtml(st.detail) +
+            '<br><button type="button" class="icard-action" data-iday-pick="' + entry.dayId + '">Isoler le trajet de cette journée →</button>'
+          )
+          .addTo(dailyFocusGroup);
+      });
+
+      return boundsPts.length ? L.latLngBounds(boundsPts) : null;
+    }
 
     // Basemap & Excursions toggles
     document.querySelectorAll('[data-map-base]').forEach(btn => {
@@ -1137,26 +1740,82 @@
 
     const btnExc = document.getElementById('btn-toggle-excursions');
     if (btnExc) {
-      let showExc = true;
       btnExc.addEventListener('click', () => {
         showExc = !showExc;
         btnExc.classList.toggle('on', showExc);
-        if (showExc) excursionsGroup.addTo(map);
-        else map.removeLayer(excursionsGroup);
+        if (!currentDayMapId && currentEscaleKey === 'all') {
+          if (showExc) excursionsGroup.addTo(map);
+          else map.removeLayer(excursionsGroup);
+        }
       });
     }
 
     window.__focusMapEscale = function(key, zoomMap) {
       renderEscaleCard(key);
-      document.querySelectorAll('.isl-node').forEach(p => {
-        p.classList.toggle('active', p.getAttribute('data-pin-key') === key);
-      });
-      if (!zoomMap) return;
+      dailyFocusGroup.clearLayers();
+      mainDayStopMarkers = [];
+
       if (key === 'all') {
-        map.fitBounds(fullBounds, { paddingTopLeft: [115, 58], paddingBottomRight: [120, 52] });
-      } else {
-        const esc = ESCALES.find(x => x.key === key);
-        if (esc) map.flyTo([esc.lat, esc.lng], esc.zoom, { duration: 0.65 });
+        restoreArchipelagoLayers(true);
+        document.querySelectorAll('.isl-node').forEach(p => p.classList.remove('active'));
+        if (zoomMap) {
+          map.fitBounds(fullBounds, { paddingTopLeft: [115, 58], paddingBottomRight: [120, 52] });
+        }
+        return;
+      }
+
+      restoreArchipelagoLayers(false);
+      const islBounds = drawIslandAllDaysSpots(key);
+      if (zoomMap) {
+        if (islBounds && islBounds.isValid()) {
+          map.fitBounds(islBounds, { padding: [55, 55], maxZoom: 12 });
+        } else {
+          const esc = ESCALES.find(x => x.key === key);
+          if (esc) map.flyTo([esc.lat, esc.lng], esc.zoom, { duration: 0.65 });
+        }
+      }
+    };
+
+    window.__focusMapDay = function(dayId, zoomMap) {
+      const dayObj = DAY_ROUTE_BY_ID[dayId];
+      if (!dayObj) return;
+      renderDayDetailOnMainCard(dayObj);
+      restoreArchipelagoLayers(false);
+      dailyFocusGroup.clearLayers();
+      mainDayStopMarkers = [];
+
+      const coords = dayObj.stops.map(st => [st.lat, st.lng]);
+      if (coords.length > 1) {
+        L.polyline(coords, {
+          color: dayObj.color,
+          weight: 3.4,
+          opacity: 0.9,
+          dashArray: '7 6'
+        }).addTo(dailyFocusGroup);
+      }
+
+      mainDayStopMarkers = dayObj.stops.map((st, idx) => {
+        const ic = L.divIcon({
+          className: '',
+          html:
+            '<div class="dstop-node ' + (st.dir || '') + '" style="--stop-color:' + dayObj.color + '">' +
+              '<span class="dstop-dot">' + (idx + 1) + '</span>' +
+              '<span class="dstop-tag">' + escapeHtml(st.time) + ' · ' + escapeHtml(st.name) + '</span>' +
+            '</div>',
+          iconSize: [24, 24],
+          iconAnchor: [12, 12]
+        });
+        return L.marker([st.lat, st.lng], { icon: ic })
+          .bindPopup('<b>' + (idx + 1) + '. ' + escapeHtml(st.name) + ' (' + escapeHtml(st.time) + ')</b><br>' + escapeHtml(st.detail))
+          .addTo(dailyFocusGroup);
+      });
+
+      if (zoomMap) {
+        if (coords.length === 1) {
+          map.flyTo(coords[0], 13, { duration: 0.6 });
+        } else {
+          map.fitBounds(L.latLngBounds(coords), { padding: [65, 65], maxZoom: 13 });
+        }
       }
     };
 

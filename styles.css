@@ -641,6 +641,316 @@ h2 {
   margin-bottom: 3px;
 }
 
+
+
+/* --- Island Status Badges & Moorea Master Hub --- */
+.stay-pill.confirmed {
+  background: #e3f4ea;
+  color: #1e6b3b;
+  border-color: #b7e0c6;
+}
+.stay-pill.mixed {
+  background: #eef3e3;
+  color: #4d6820;
+  border-color: #d3dfb8;
+}
+.istatus-row { margin-top: 6px; }
+.istatus {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.istatus.detaille { background: #e3f4ea; color: #1e6b3b; }
+.istatus.provisoire { background: #f3ede0; color: #7a6848; }
+.icard.status-detaille { border-color: #9fd3b2; box-shadow: 0 2px 10px rgba(47, 125, 79, 0.08); }
+
+.subsec-title {
+  font-size: 20px;
+  margin: 22px 0 10px;
+  color: var(--teal-dark);
+}
+.moorea-alert-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.malert {
+  background: #fbf3ec;
+  border: 1px solid #edd8c7;
+  border-left: 3.5px solid var(--coral);
+  border-radius: 10px;
+  padding: 10px 13px;
+  font-size: 13.5px;
+}
+.malert b { display: block; color: #8c3b24; margin-bottom: 2px; }
+.malert span { color: var(--ink-muted); }
+
+.clubs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.club-card {
+  background: #fff;
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.club-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.club-top b { font-family: Georgia, serif; font-size: 17px; color: var(--teal-dark); }
+.club-card p { margin: 0 0 8px; font-size: 13.5px; color: var(--ink-muted); }
+.club-card p.club-meta {
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px dashed #ece4d4;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+@media (max-width: 820px) {
+  .clubs-grid, .moorea-alert-grid { grid-template-columns: 1fr; }
+}
+
+/* --- Daily Maps (Top Island/Day Explorer + Inline Day Card Mini-Maps) --- */
+.stay-pill {
+  font-size: 11px;
+  font-weight: 700;
+  color: #5c4f3a;
+  background: #f3ede0;
+  border: 1px solid #e3d9c3;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.day-select {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #d5cbb8;
+  background: #fff;
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.island-days-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 8px 10px;
+  margin: -4px 0 12px;
+  background: #efe9dc;
+  border: 1px solid #dfd6c3;
+  border-radius: 12px;
+  scrollbar-width: none;
+}
+.island-days-bar::-webkit-scrollbar { display: none; }
+.island-days-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #6b5e49;
+  white-space: nowrap;
+  margin-right: 4px;
+}
+.iday-pill {
+  flex: 0 0 auto;
+  cursor: pointer;
+  border: 1px solid #d6ccb8;
+  background: #fff;
+  color: var(--ink);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+.iday-pill:hover { border-color: var(--teal); color: var(--teal); }
+.iday-pill.on {
+  background: var(--teal-dark);
+  color: #fff;
+  border-color: var(--teal-dark);
+}
+
+.dstop-node {
+  position: relative;
+  width: 24px;
+  height: 24px;
+}
+.dstop-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--stop-color, #0b6f72);
+  border: 2px solid #fff;
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 7px rgba(5, 47, 51, 0.32);
+}
+.dstop-tag {
+  position: absolute;
+  left: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid var(--stop-color, #0b6f72);
+  border-radius: 8px;
+  padding: 2px 7px;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 700;
+  color: #12302e;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+.dstop-node.alt-left .dstop-tag {
+  left: auto;
+  right: 28px;
+}
+.dstop-node.alt-top .dstop-tag {
+  left: 50%;
+  top: auto;
+  bottom: 27px;
+  transform: translateX(-50%);
+}
+.dstop-node.alt-bottom .dstop-tag {
+  left: 50%;
+  top: 27px;
+  transform: translateX(-50%);
+}
+
+.day-stops-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+.stop-chip {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #faf7f0;
+  border: 1px solid #dfd6c3;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 12.5px;
+  color: var(--ink);
+  text-align: left;
+  transition: all 0.15s;
+}
+.stop-chip:hover { border-color: var(--teal); background: #eef6f5; }
+.stop-chip .snum {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--teal);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 19px;
+}
+.stop-chip .stime {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+.day-nav-btns {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.day-map-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 2px 0 10px;
+  padding: 7px 10px;
+  background: #f6f2e8;
+  border: 1px solid #e7decb;
+  border-radius: 10px;
+}
+.day-map-btn {
+  cursor: pointer;
+  border: 1px solid #c9beaa;
+  background: #fff;
+  color: var(--teal-dark);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  transition: all 0.15s;
+}
+.day-map-btn:hover, .day-map-btn.open {
+  background: var(--teal);
+  color: #fff;
+  border-color: var(--teal);
+}
+.day-map-link {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 4px;
+}
+.day-map-link:hover { text-decoration: underline; }
+
+.day-minimap-panel {
+  background: #faf7f0;
+  border: 1px solid #e2d8c3;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+.day-minimap-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.day-minimap-hint {
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+.chip-btn.mini {
+  padding: 4px 10px;
+  font-size: 11.5px;
+}
+.day-minimap {
+  height: 245px;
+  border-radius: 10px;
+  border: 1px solid #dfd6c3;
+  overflow: hidden;
+  background: #dcebed;
+}
+
 /* --- Filters, Search & Day Cards --- */
 .prog-controls {
   background: #fff;
@@ -1331,7 +1641,7 @@ footer a { color: var(--ink-light); }
   .chk-meta-bar, .memo-editor { padding-left: 0; }
 }
 @media print {
-  nav.topnav, .tools-drawer, .prog-controls, .map-toolbar, .escale-stepper, .add-custom-form, .chk-actions-foot, #gate {
+  nav.topnav, .tools-drawer, .prog-controls, .map-toolbar, .escale-stepper, .island-days-bar, .day-map-bar, .day-minimap-panel, .add-custom-form, .chk-actions-foot, #gate {
     display: none !important;
   }
   .hero { padding: 24px 0 30px; background: #083b3d !important; -webkit-print-color-adjust: exact; }
