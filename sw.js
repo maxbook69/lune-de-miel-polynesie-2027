@@ -2,8 +2,8 @@
    Service Worker — Lune de miel en Polynésie 2027
    Cache complet des pages HTML, CSS, JS, icône PWA, Leaflet & tuiles carte
    ========================================================================== */
-const CACHE_STATIC = 'ldm-polynesie-static-v4';
-const CACHE_TILES  = 'ldm-polynesie-tiles-v4';
+const CACHE_STATIC = 'ldm-polynesie-static-v5';
+const CACHE_TILES  = 'ldm-polynesie-tiles-v5';
 const MAX_TILES    = 450;
 
 const PRECACHE_LOCAL = [

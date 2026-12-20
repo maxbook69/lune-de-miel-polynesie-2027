@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+  <name>Lune de miel Polynésie 2027 (21 mai – 10 juin)</name>
+  <description>Importez ce fichier dans google.com/mymaps pour retrouver les 6 îles et vos étapes dans l'application mobile Google Maps (Enregistré → Cartes).</description>
+  <Folder>
+    <name>Escales principales (6 îles)</name>
+    <Placemark><name>1 · Tahiti (1+2 nuits)</name><Point><coordinates>-149.5665,-17.5373,0</coordinates></Point></Placemark>
+    <Placemark><name>2 · Moorea (4 nuits · Détaillé)</name><Point><coordinates>-149.8333,-17.5333,0</coordinates></Point></Placemark>
+    <Placemark><name>3 · Huahine (3 nuits)</name><Point><coordinates>-151.0333,-16.7047,0</coordinates></Point></Placemark>
+    <Placemark><name>4 · Raiatea &amp; Taha'a (3 nuits)</name><Point><coordinates>-151.4333,-16.7333,0</coordinates></Point></Placemark>
+    <Placemark><name>5 · Maupiti (3 nuits)</name><Point><coordinates>-152.2500,-16.4500,0</coordinates></Point></Placemark>
+    <Placemark><name>6 · Bora Bora (4 nuits)</name><Point><coordinates>-151.7417,-16.5033,0</coordinates></Point></Placemark>
+  </Folder>
+</Document>
+</kml>

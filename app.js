@@ -17,7 +17,8 @@
     memos: {},
     custom: { resa: [], buy: [], bag: [] },
     budgetScenario: 1,
-    diveOption: 'B'
+    diveOption: 'B',
+    myMapsUrl: ''
   };
 
   function safeParse(str, fallback) {
@@ -39,6 +40,7 @@
         };
         if ([1, 2, 3].includes(Number(meta.budgetScenario))) appState.budgetScenario = Number(meta.budgetScenario);
         if (['A', 'B', 'C'].includes(meta.diveOption)) appState.diveOption = meta.diveOption;
+        if (typeof meta.myMapsUrl === 'string') appState.myMapsUrl = meta.myMapsUrl;
       }
     } catch (e) {}
   }
@@ -53,7 +55,8 @@
         memos: appState.memos,
         custom: appState.custom,
         budgetScenario: appState.budgetScenario,
-        diveOption: appState.diveOption
+        diveOption: appState.diveOption,
+        myMapsUrl: appState.myMapsUrl || ''
       }));
     } catch (e) {}
   }
@@ -1145,6 +1148,184 @@
   }
 
   // --- Interactive Polynesia Circuit Map + Day-by-Day Island & Daily Maps ---
+  
+  // --- Google Maps Embed, Multi-Stop Directions URLs & KML Export ---
+  let mainGmapType = 'h'; // 'm' = Google Maps Plan, 'h' = Google Maps Satellite Hybrid
+  let activeMapEngine = 'gmap'; // 'gmap' or 'loop'
+
+  function buildGoogleMapsEmbedUrl(query, lat, lng, zoom, mapType) {
+    const t = mapType === 'h' ? 'h' : 'm';
+    const z = zoom || 12;
+    const q = query ? encodeURIComponent(query) : (lat.toFixed(5) + ',' + lng.toFixed(5));
+    const ll = (typeof lat === 'number' && typeof lng === 'number') ? ('&ll=' + lat.toFixed(5) + ',' + lng.toFixed(5)) : '';
+    return 'https://maps.google.com/maps?q=' + q + ll + '&t=' + t + '&z=' + z + '&hl=fr&output=embed';
+  }
+
+  // Filters stops to road-connected terrestrial points on the same island so Google Maps Directions never crosses open ocean
+  function getRoadConnectedStops(dayObj) {
+    if (!dayObj || !dayObj.stops || !dayObj.stops.length) return [];
+    const id = dayObj.id;
+    // Special exclusions for offshore reefs/atolls or inter-island flights
+    if (id === 'j4') {
+      // Exclude offshore Tiki dive buoy (-17.48737, -149.91210), keep all Moorea coastal stops
+      return dayObj.stops.filter((_, idx) => idx !== 1);
+    }
+    if (id === 'j5') {
+      // Replace offshore Motu Tiahura with coastal Tiahura departure point so Moorea coastal route works
+      return [{ lat: -17.49291, lng: -149.89705, name: 'Plage Tiahura' }].concat(dayObj.stops.slice(1));
+    }
+    if (id === 'j6') {
+      // Inter-island flight Moorea -> Huahine: return Huahine terrestrial stops
+      return dayObj.stops.slice(2);
+    }
+    if (id === 'j11' || id === 'j14' || id === 'j16' || id === 'j20') {
+      // Boat / lagoon excursion days: open primary stop rather than car directions across water
+      return [dayObj.stops[1] || dayObj.stops[0]];
+    }
+    if (id === 'j17') {
+      // Bora Bora: exclude Tupai atoll helicopter flyover (idx 1) from ground route
+      return dayObj.stops.filter((_, idx) => idx !== 1);
+    }
+    return dayObj.stops;
+  }
+
+  function buildDayGoogleMapsActionUrl(dayObj) {
+    const pts = getRoadConnectedStops(dayObj);
+    if (!pts.length) return 'https://www.google.com/maps';
+    if (pts.length === 1) {
+      const p = pts[0];
+      return 'https://www.google.com/maps/search/?api=1&query=' + p.lat.toFixed(5) + '%2C' + p.lng.toFixed(5);
+    }
+    const first = pts[0];
+    const last = pts[pts.length - 1];
+    const origin = first.lat.toFixed(5) + '%2C' + first.lng.toFixed(5);
+    const dest = last.lat.toFixed(5) + '%2C' + last.lng.toFixed(5);
+    const mode = (dayObj.island === 'Maupiti') ? 'walking' : 'driving';
+    let url = 'https://www.google.com/maps/dir/?api=1&origin=' + origin + '&destination=' + dest + '&travelmode=' + mode;
+    if (pts.length > 2) {
+      const mids = pts.slice(1, -1).map(p => p.lat.toFixed(5) + '%2C' + p.lng.toFixed(5)).join('%7C');
+      url += '&waypoints=' + mids;
+    }
+    return url;
+  }
+
+  function normalizeMyMapsEmbedUrl(raw) {
+    const u = (raw || '').trim();
+    if (!u) return '';
+    if (u.includes('google.com/maps/d/')) {
+      const m = u.match(/[?&]mid=([^&]+)/);
+      if (m) return 'https://www.google.com/maps/d/embed?mid=' + encodeURIComponent(m[1]) + '&hl=fr';
+      return u.replace('/edit', '/embed').replace('/viewer', '/embed');
+    }
+    return '';
+  }
+
+  function updateMainGoogleMap(opts) {
+    const frame = document.getElementById('gmap-main-frame');
+    const lbl = document.getElementById('gmap-now-lbl');
+    const btn = document.getElementById('gmap-open-route');
+    if (!frame) return;
+
+    const customEmbed = normalizeMyMapsEmbedUrl(appState.myMapsUrl);
+    if (customEmbed && opts.useMyMapsIfSet) {
+      if (frame.src !== customEmbed) frame.src = customEmbed;
+      if (lbl) lbl.innerHTML = 'Vue Google My Maps personnalisée : <b>Circuit complet Polynésie 2027</b>';
+      if (btn) {
+        btn.href = appState.myMapsUrl;
+        btn.textContent = '🗺️ Ouvrir ma carte My Maps ↗';
+      }
+      return;
+    }
+
+    const nextSrc = buildGoogleMapsEmbedUrl(opts.query, opts.lat, opts.lng, opts.zoom, mainGmapType);
+    if (frame.src !== nextSrc) frame.src = nextSrc;
+    if (lbl && opts.caption) lbl.innerHTML = 'Vue Google Maps : <b>' + escapeHtml(opts.caption) + '</b>';
+    if (btn && opts.actionUrl) {
+      btn.href = opts.actionUrl;
+      btn.textContent = opts.actionLabel || '🚗 Ouvrir dans Google Maps ↗';
+    }
+  }
+
+  function buildFullTripKml() {
+    const xmlEsc = (str) => String(str || '').replace(/[<>&'"]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;',"'":'&apos;','"':'&quot;'}[c]));
+    const lines = [
+      '<?xml version="1.0" encoding="UTF-8"?>',
+      '<kml xmlns="http://www.opengis.net/kml/2.2">',
+      '<Document>',
+      '  <name>Lune de miel Polynésie 2027 (21 mai – 10 juin)</name>',
+      '  <description>6 îles, itinéraire jour par jour (J1 à J21) et adresses Moorea consolidées.</description>',
+      '  <Folder><name>1. Les 6 escales du circuit</name>'
+    ];
+    ESCALES.forEach(e => {
+      lines.push('    <Placemark><name>' + xmlEsc(e.label + ' (' + e.nights + ')') + '</name><description>' + xmlEsc(e.dates + ' — ' + e.highlights) + '</description><Point><coordinates>' + e.lng + ',' + e.lat + ',0</coordinates></Point></Placemark>');
+    });
+    const loopCoords = ESCALES.concat([ESCALES[0]]).map(e => e.lng + ',' + e.lat + ',0').join(' ');
+    lines.push('    <Placemark><name>Boucle aérienne &amp; ferry</name><LineString><tessellate>1</tessellate><coordinates>' + loopCoords + '</coordinates></LineString></Placemark>');
+    lines.push('  </Folder>');
+    lines.push('  <Folder><name>2. Étapes jour par jour (J1 à J21)</name>');
+    DAY_ROUTES.forEach(d => {
+      d.stops.forEach((st, idx) => {
+        lines.push('    <Placemark><name>' + xmlEsc('J' + d.num + ' (' + (idx + 1) + ') · ' + st.name) + '</name><description>' + xmlEsc(d.date + ' ' + st.time + ' — ' + st.detail) + '</description><Point><coordinates>' + st.lng + ',' + st.lat + ',0</coordinates></Point></Placemark>');
+      });
+    });
+    lines.push('  </Folder>');
+    lines.push('</Document>');
+    lines.push('</kml>');
+    return lines.join(String.fromCharCode(10));
+  }
+
+  function setMapEngineMode(mode) {
+    const gWrap = document.getElementById('gmap-wrapper');
+    const lWrap = document.getElementById('loop-map-wrapper');
+    document.querySelectorAll('[data-gmap-mode]').forEach(b => {
+      b.classList.toggle('on', b.dataset.gmapMode === mode);
+    });
+    if (mode === 'loop') {
+      activeMapEngine = 'loop';
+      if (gWrap) gWrap.setAttribute('hidden', '');
+      if (lWrap) lWrap.removeAttribute('hidden');
+      if (window.__ldmMap) setTimeout(() => window.__ldmMap.invalidateSize(), 120);
+      return;
+    }
+    activeMapEngine = 'gmap';
+    mainGmapType = (mode === 'gmap-sat') ? 'h' : 'm';
+    if (lWrap) lWrap.setAttribute('hidden', '');
+    if (gWrap) gWrap.removeAttribute('hidden');
+
+    // Re-sync current Google Map view with new plan/satellite type
+    if (currentDayMapId && DAY_ROUTE_BY_ID[currentDayMapId]) {
+      const d = DAY_ROUTE_BY_ID[currentDayMapId];
+      const st0 = d.stops[0];
+      updateMainGoogleMap({
+        query: st0.lat.toFixed(5) + ',' + st0.lng.toFixed(5),
+        lat: st0.lat, lng: st0.lng, zoom: 12,
+        caption: 'J' + d.num + ' · ' + d.island + ' — ' + d.title,
+        actionUrl: buildDayGoogleMapsActionUrl(d),
+        actionLabel: d.stops.length > 1 ? '🚗 Itinéraire J' + d.num + ' dans Google Maps ↗' : '📍 Ouvrir dans Google Maps ↗'
+      });
+    } else if (currentEscaleKey && currentEscaleKey !== 'all') {
+      const esc = ESCALES.find(x => x.key === currentEscaleKey);
+      if (esc) {
+        updateMainGoogleMap({
+          query: esc.key + ', Polynésie française',
+          lat: esc.lat, lng: esc.lng, zoom: esc.zoom,
+          caption: esc.label + ' (' + esc.nights + ')',
+          actionUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(esc.key + ' Polynésie française'),
+          actionLabel: '📍 Explorer ' + esc.key + ' dans Google Maps ↗'
+        });
+      }
+    } else {
+      updateMainGoogleMap({
+        useMyMapsIfSet: true,
+        query: 'Moorea, Polynésie française',
+        lat: -17.5333, lng: -149.8333, zoom: 11,
+        caption: 'Moorea (section consolidée) — choisissez une île ou un jour ci-dessous',
+        actionUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Moorea Polynésie française'),
+        actionLabel: '🗺️ Ouvrir Moorea dans Google Maps ↗'
+      });
+    }
+  }
+
   let currentEscaleKey = 'all';
   let currentDayMapId = null; // e.g. 'j2', 'j3' when viewing a specific day on the main map
   const miniMaps = {}; // dayId -> { map, topo, sat, isSat, markers }
@@ -1359,7 +1540,7 @@
     });
   }
 
-  // Open or toggle an inline Mini-Map right inside a Day Card (#j1..#j21)
+  // Open or toggle an inline Google Map right inside a Day Card (#j1..#j21)
   function toggleInlineDayMiniMap(dayId) {
     const panel = document.getElementById('daymap-panel-' + dayId);
     const btn = document.querySelector('[data-toggle-daymap="' + dayId + '"]');
@@ -1382,83 +1563,108 @@
       btn.setAttribute('aria-expanded', 'true');
     }
 
-    const stopsHost = document.getElementById('daystops-' + dayId);
-    if (stopsHost && !stopsHost.children.length) {
-      dayObj.stops.forEach((st, idx) => {
-        const chip = document.createElement('button');
-        chip.type = 'button';
-        chip.className = 'stop-chip';
-        chip.innerHTML =
-          '<span class="snum" style="background:' + dayObj.color + '">' + (idx + 1) + '</span>' +
-          '<span><span class="stime">' + escapeHtml(st.time) + '</span> · <b>' + escapeHtml(st.name) + '</b></span>';
-        chip.addEventListener('click', () => {
-          const inst = miniMaps[dayId];
-          if (inst && inst.map) {
-            inst.map.flyTo([st.lat, st.lng], 14, { duration: 0.45 });
-            if (inst.markers[idx]) inst.markers[idx].openPopup();
-          }
-        });
-        stopsHost.appendChild(chip);
-      });
+    const routeLink = document.getElementById('day-groute-' + dayId);
+    if (routeLink) {
+      routeLink.href = buildDayGoogleMapsActionUrl(dayObj);
+      routeLink.textContent = dayObj.stops.length > 1
+        ? '🚗 Itinéraire des ' + dayObj.stops.length + ' étapes dans Google Maps ↗'
+        : '📍 Ouvrir dans Google Maps ↗';
     }
 
     const mapEl = document.getElementById('daymap-' + dayId);
     if (!mapEl) return;
 
-    if (!window.L) {
+    if (!navigator.onLine) {
       renderOfflineSvgStops(mapEl, dayObj.stops, dayObj.color);
       return;
     }
-
-    if (miniMaps[dayId]) {
-      setTimeout(() => miniMaps[dayId].map.invalidateSize(), 80);
+    if (IS_CANVAS && window.L) {
+      if (!miniMaps[dayId]) {
+        const m = L.map(mapEl, { scrollWheelZoom: false, zoomControl: true });
+        const sImg = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 17 });
+        const sLbl = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 17 });
+        const satG = L.layerGroup([sImg, sLbl]).addTo(m);
+        const strG = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 17 });
+        const coords = dayObj.stops.map(st => [st.lat, st.lng]);
+        if (coords.length > 1) {
+          L.polyline(coords, { color: '#ffffff', weight: 6, opacity: 0.9 }).addTo(m);
+          L.polyline(coords, { color: '#1a73e8', weight: 3.8, opacity: 0.98 }).addTo(m);
+        }
+        const markers = dayObj.stops.map((st, idx) => {
+          const ic = L.divIcon({
+            className: '',
+            html: '<div class="dstop-node ' + (st.dir || '') + '" style="--stop-color:#1a73e8"><span class="dstop-dot">' + (idx + 1) + '</span><span class="dstop-tag">' + escapeHtml(st.time) + ' · ' + escapeHtml(st.name) + '</span></div>',
+            iconSize: [24, 24], iconAnchor: [12, 12]
+          });
+          return L.marker([st.lat, st.lng], { icon: ic }).bindPopup('<b>' + (idx + 1) + '. ' + escapeHtml(st.name) + '</b><br>' + escapeHtml(st.detail)).addTo(m);
+        });
+        if (coords.length === 1) m.setView(coords[0], 13);
+        else m.fitBounds(L.latLngBounds(coords), { padding: [46, 46], maxZoom: 13 });
+        miniMaps[dayId] = { map: m, satG, strG, isSat: true, markers };
+        setTimeout(() => m.invalidateSize(), 120);
+      } else if (miniMaps[dayId].map) {
+        setTimeout(() => miniMaps[dayId].map.invalidateSize(), 80);
+      }
+      const stopsHostC = document.getElementById('daystops-' + dayId);
+      if (stopsHostC && !stopsHostC.children.length) {
+        dayObj.stops.forEach((st, idx) => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'stop-chip' + (idx === 0 ? ' active' : '');
+          chip.innerHTML = '<span class="snum" style="background:#1a73e8">' + (idx + 1) + '</span><span><span class="stime">' + escapeHtml(st.time) + '</span> · <b>' + escapeHtml(st.name) + '</b></span>';
+          chip.addEventListener('click', () => {
+            stopsHostC.querySelectorAll('.stop-chip').forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+            const inst = miniMaps[dayId];
+            if (inst && inst.map) {
+              inst.map.flyTo([st.lat, st.lng], 14, { duration: 0.45 });
+              if (inst.markers[idx]) inst.markers[idx].openPopup();
+            }
+          });
+          stopsHostC.appendChild(chip);
+        });
+      }
       return;
     }
 
-    const m = L.map(mapEl, { scrollWheelZoom: false, zoomControl: true });
-    const topo = L.tileLayer(
-      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
-      { maxZoom: 16, attribution: '© Esri' }
-    ).addTo(m);
-    const sat = L.tileLayer(
-      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-      { maxZoom: 17, attribution: '© Esri' }
-    );
-
-    const coords = dayObj.stops.map(st => [st.lat, st.lng]);
-    if (coords.length > 1) {
-      L.polyline(coords, {
-        color: dayObj.color,
-        weight: 3,
-        opacity: 0.88,
-        dashArray: '6 6'
-      }).addTo(m);
+    if (!miniMaps[dayId]) {
+      const st0 = dayObj.stops[0];
+      const iframe = document.createElement('iframe');
+      iframe.className = 'day-gmap-frame';
+      iframe.title = 'Google Maps J' + dayObj.num;
+      iframe.loading = 'lazy';
+      iframe.referrerPolicy = 'no-referrer-when-downgrade';
+      iframe.allowFullscreen = true;
+      iframe.src = buildGoogleMapsEmbedUrl(st0.lat.toFixed(5) + ',' + st0.lng.toFixed(5), st0.lat, st0.lng, 13, 'm');
+      mapEl.innerHTML = '';
+      mapEl.appendChild(iframe);
+      miniMaps[dayId] = { iframe, isSat: false, activeIdx: 0 };
     }
 
-    const markers = dayObj.stops.map((st, idx) => {
-      const ic = L.divIcon({
-        className: '',
-        html:
-          '<div class="dstop-node ' + (st.dir || '') + '" style="--stop-color:' + dayObj.color + '">' +
-            '<span class="dstop-dot">' + (idx + 1) + '</span>' +
-            '<span class="dstop-tag">' + escapeHtml(st.time) + ' · ' + escapeHtml(st.name) + '</span>' +
-          '</div>',
-        iconSize: [24, 24],
-        iconAnchor: [12, 12]
+    const stopsHost = document.getElementById('daystops-' + dayId);
+    if (stopsHost && !stopsHost.children.length) {
+      dayObj.stops.forEach((st, idx) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'stop-chip' + (idx === 0 ? ' active' : '');
+        chip.innerHTML =
+          '<span class="snum" style="background:' + dayObj.color + '">' + (idx + 1) + '</span>' +
+          '<span><span class="stime">' + escapeHtml(st.time) + '</span> · <b>' + escapeHtml(st.name) + '</b></span>';
+        chip.addEventListener('click', () => {
+          const inst = miniMaps[dayId];
+          stopsHost.querySelectorAll('.stop-chip').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          if (inst && inst.iframe) {
+            inst.activeIdx = idx;
+            inst.iframe.src = buildGoogleMapsEmbedUrl(
+              st.lat.toFixed(5) + ',' + st.lng.toFixed(5),
+              st.lat, st.lng, 15, inst.isSat ? 'h' : 'm'
+            );
+          }
+        });
+        stopsHost.appendChild(chip);
       });
-      return L.marker([st.lat, st.lng], { icon: ic })
-        .bindPopup('<b>' + (idx + 1) + '. ' + escapeHtml(st.name) + ' (' + escapeHtml(st.time) + ')</b><br>' + escapeHtml(st.detail))
-        .addTo(m);
-    });
-
-    if (coords.length === 1) {
-      m.setView(coords[0], 13);
-    } else {
-      m.fitBounds(L.latLngBounds(coords), { padding: [46, 46], maxZoom: 13 });
     }
-
-    miniMaps[dayId] = { map: m, topo, sat, isSat: false, markers };
-    setTimeout(() => m.invalidateSize(), 120);
   }
 
   function initMap() {
@@ -1466,6 +1672,66 @@
     if (!el) return;
     populateDaySelect();
     renderEscaleCard('all');
+    // KML export for Google My Maps
+    document.getElementById('btn-download-kml')?.addEventListener('click', () => {
+      const kml = buildFullTripKml();
+      const blob = new Blob([kml], { type: 'application/vnd.google-earth.kml+xml' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'lune-de-miel-polynesie-2027.kml';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Fichier .KML téléchargé : importez-le dans Google My Maps !');
+    });
+
+    // Optional Google My Maps custom embed link
+    const myMapsBox = document.getElementById('mymaps-config-box');
+    const myMapsInp = document.getElementById('mymaps-url-input');
+    if (myMapsInp && appState.myMapsUrl) myMapsInp.value = appState.myMapsUrl;
+
+    document.getElementById('btn-mymaps-setup')?.addEventListener('click', () => {
+      if (!myMapsBox) return;
+      if (myMapsBox.hasAttribute('hidden')) {
+        myMapsBox.removeAttribute('hidden');
+        if (myMapsInp) { myMapsInp.value = appState.myMapsUrl || ''; myMapsInp.focus(); }
+      } else {
+        myMapsBox.setAttribute('hidden', '');
+      }
+    });
+
+    document.getElementById('btn-mymaps-save')?.addEventListener('click', () => {
+      const val = (myMapsInp?.value || '').trim();
+      const norm = normalizeMyMapsEmbedUrl(val);
+      if (!norm) {
+        showToast('Collez un lien Google My Maps valide (google.com/maps/d/...).');
+        return;
+      }
+      appState.myMapsUrl = val;
+      persistFromUserAction();
+      myMapsBox?.setAttribute('hidden', '');
+      setMapEngineMode('gmap-plan');
+      showToast('Carte Google My Maps liée au carnet !');
+    });
+
+    document.getElementById('btn-mymaps-clear')?.addEventListener('click', () => {
+      appState.myMapsUrl = '';
+      if (myMapsInp) myMapsInp.value = '';
+      persistFromUserAction();
+      setMapEngineMode('gmap-plan');
+      showToast('Retour à la vue Google Maps standard.');
+    });
+
+    // On GitHub Pages, open directly in real Google Maps Satellite; in Canvas sandboxed iframe or Airplane Mode, open Satellite Hybrid multi-pin view focused on Moorea!
+    if (!navigator.onLine || IS_CANVAS) {
+      setMapEngineMode('loop');
+      setTimeout(() => { if (window.__focusMapDay) window.__focusMapDay('j2', true); }, 80);
+    } else {
+      setMapEngineMode('gmap-sat');
+    }
+
 
     let mainDayStopMarkers = [];
 
@@ -1476,21 +1742,26 @@
         return;
       }
 
+      const gModeBtn = e.target.closest('[data-gmap-mode]');
+      if (gModeBtn) {
+        setMapEngineMode(gModeBtn.dataset.gmapMode);
+        return;
+      }
+
       const satToggle = e.target.closest('[data-minimap-sat]');
       if (satToggle) {
         const dayId = satToggle.dataset.minimapSat;
         const inst = miniMaps[dayId];
-        if (inst) {
+        const dayObj = DAY_ROUTE_BY_ID[dayId];
+        if (inst && inst.iframe && dayObj) {
           inst.isSat = !inst.isSat;
           satToggle.classList.toggle('on', inst.isSat);
-          satToggle.textContent = inst.isSat ? 'Fond Carte & Relief' : 'Vue Satellite & Lagon';
-          if (inst.isSat) {
-            if (inst.map.hasLayer(inst.topo)) inst.map.removeLayer(inst.topo);
-            inst.sat.addTo(inst.map);
-          } else {
-            if (inst.map.hasLayer(inst.sat)) inst.map.removeLayer(inst.sat);
-            inst.topo.addTo(inst.map);
-          }
+          satToggle.textContent = inst.isSat ? 'Vue Plan Google Maps' : 'Vue Satellite & Lagon';
+          const st = dayObj.stops[inst.activeIdx || 0] || dayObj.stops[0];
+          inst.iframe.src = buildGoogleMapsEmbedUrl(
+            st.lat.toFixed(5) + ',' + st.lng.toFixed(5),
+            st.lat, st.lng, 14, inst.isSat ? 'h' : 'm'
+          );
         }
         return;
       }
@@ -1521,12 +1792,25 @@
       }
 
       const mainStop = e.target.closest('[data-main-stop-idx]');
-      if (mainStop && window.__ldmMap) {
+      if (mainStop) {
         const idx = Number(mainStop.dataset.mainStopIdx);
-        const m = mainDayStopMarkers[idx];
-        if (m) {
-          window.__ldmMap.flyTo(m.getLatLng(), 14, { duration: 0.45 });
-          m.openPopup();
+        document.querySelectorAll('[data-main-stop-idx]').forEach(c => c.classList.toggle('active', c === mainStop));
+        if (currentDayMapId && DAY_ROUTE_BY_ID[currentDayMapId]) {
+          const d = DAY_ROUTE_BY_ID[currentDayMapId];
+          const st = d.stops[idx];
+          if (st) {
+            updateMainGoogleMap({
+              query: st.lat.toFixed(5) + ',' + st.lng.toFixed(5),
+              lat: st.lat, lng: st.lng, zoom: 15,
+              caption: 'J' + d.num + ' · Étape ' + (idx + 1) + ' — ' + st.name + ' (' + st.time + ')',
+              actionUrl: 'https://www.google.com/maps/search/?api=1&query=' + st.lat.toFixed(5) + '%2C' + st.lng.toFixed(5),
+              actionLabel: '📍 ' + st.name + ' dans Google Maps ↗'
+            });
+          }
+        }
+        if (window.__ldmMap && mainDayStopMarkers[idx]) {
+          window.__ldmMap.flyTo(mainDayStopMarkers[idx].getLatLng(), 14, { duration: 0.45 });
+          mainDayStopMarkers[idx].openPopup();
         }
         return;
       }
@@ -1573,14 +1857,19 @@
     window.__ldmMap = map;
 
     const topoLayer = L.tileLayer(
-      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
-      { maxZoom: 16, attribution: 'Tiles © Esri' }
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+      { maxZoom: 17, attribution: '© Esri' }
     );
-    const satLayer = L.tileLayer(
+    const satImagery = L.tileLayer(
       'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
       { maxZoom: 17, attribution: 'Imagery © Esri' }
     );
-    topoLayer.addTo(map);
+    const satLabels = L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
+      { maxZoom: 17 }
+    );
+    const satLayer = L.layerGroup([satImagery, satLabels]);
+    satLayer.addTo(map);
 
     function syncZoomClass() {
       el.classList.toggle('zoom-low', map.getZoom() < 9);
@@ -1733,7 +2022,7 @@
           satLayer.addTo(map);
         } else {
           if (map.hasLayer(satLayer)) map.removeLayer(satLayer);
-          topoLayer.addTo(map);
+          satLayer.addTo(map);
         }
       });
     });
@@ -1752,6 +2041,27 @@
 
     window.__focusMapEscale = function(key, zoomMap) {
       renderEscaleCard(key);
+      if (key === 'all') {
+        updateMainGoogleMap({
+          useMyMapsIfSet: true,
+          query: 'Îles de la Société, Polynésie française',
+          lat: -17.10, lng: -150.85, zoom: 8,
+          caption: 'Archipel de la Société (6 îles)',
+          actionUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Îles de la Société Polynésie française'),
+          actionLabel: '🗺️ Ouvrir l’archipel dans Google Maps ↗'
+        });
+      } else {
+        const escObj = ESCALES.find(x => x.key === key);
+        if (escObj) {
+          updateMainGoogleMap({
+            query: escObj.key + ', Polynésie française',
+            lat: escObj.lat, lng: escObj.lng, zoom: escObj.zoom,
+            caption: escObj.label + ' (' + escObj.nights + ')',
+            actionUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(escObj.key + ' Polynésie française'),
+            actionLabel: '📍 Explorer ' + escObj.key + ' dans Google Maps ↗'
+          });
+        }
+      }
       dailyFocusGroup.clearLayers();
       mainDayStopMarkers = [];
 
@@ -1780,18 +2090,22 @@
       const dayObj = DAY_ROUTE_BY_ID[dayId];
       if (!dayObj) return;
       renderDayDetailOnMainCard(dayObj);
+      const st0 = dayObj.stops[0];
+      updateMainGoogleMap({
+        query: st0.lat.toFixed(5) + ',' + st0.lng.toFixed(5),
+        lat: st0.lat, lng: st0.lng, zoom: dayObj.stops.length === 1 ? 14 : 12,
+        caption: 'J' + dayObj.num + ' · ' + dayObj.stayLabel + ' — ' + dayObj.title,
+        actionUrl: buildDayGoogleMapsActionUrl(dayObj),
+        actionLabel: dayObj.stops.length > 1 ? '🚗 Itinéraire des ' + dayObj.stops.length + ' étapes dans Google Maps ↗' : '📍 Ouvrir dans Google Maps ↗'
+      });
       restoreArchipelagoLayers(false);
       dailyFocusGroup.clearLayers();
       mainDayStopMarkers = [];
 
       const coords = dayObj.stops.map(st => [st.lat, st.lng]);
       if (coords.length > 1) {
-        L.polyline(coords, {
-          color: dayObj.color,
-          weight: 3.4,
-          opacity: 0.9,
-          dashArray: '7 6'
-        }).addTo(dailyFocusGroup);
+        L.polyline(coords, { color: '#ffffff', weight: 7, opacity: 0.92 }).addTo(dailyFocusGroup);
+        L.polyline(coords, { color: '#1a73e8', weight: 4.2, opacity: 0.98 }).addTo(dailyFocusGroup);
       }
 
       mainDayStopMarkers = dayObj.stops.map((st, idx) => {
