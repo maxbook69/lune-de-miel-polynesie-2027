@@ -1,0 +1,19 @@
+{
+  "name": "Lune de miel en Polynésie 2027",
+  "short_name": "Polynésie 2027",
+  "description": "Carnet de voyage interactif hors-ligne : réservations, carte, programme 21 jours, budget XPF/EUR et bagages.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f3ea",
+  "theme_color": "#052f33",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
