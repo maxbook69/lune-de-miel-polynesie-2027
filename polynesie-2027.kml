@@ -2,15 +2,154 @@
 <kml xmlns="http://www.opengis.net/kml/2.2">
 <Document>
   <name>Lune de miel Polynésie 2027 (21 mai – 10 juin)</name>
-  <description>Importez ce fichier dans google.com/mymaps pour retrouver les 6 îles et vos étapes dans l'application mobile Google Maps (Enregistré → Cartes).</description>
-  <Folder>
-    <name>Escales principales (6 îles)</name>
-    <Placemark><name>1 · Tahiti (1+2 nuits)</name><Point><coordinates>-149.5665,-17.5373,0</coordinates></Point></Placemark>
-    <Placemark><name>2 · Moorea (4 nuits · Détaillé)</name><Point><coordinates>-149.8333,-17.5333,0</coordinates></Point></Placemark>
-    <Placemark><name>3 · Huahine (3 nuits)</name><Point><coordinates>-151.0333,-16.7047,0</coordinates></Point></Placemark>
-    <Placemark><name>4 · Raiatea &amp; Taha'a (3 nuits)</name><Point><coordinates>-151.4333,-16.7333,0</coordinates></Point></Placemark>
-    <Placemark><name>5 · Maupiti (3 nuits)</name><Point><coordinates>-152.2500,-16.4500,0</coordinates></Point></Placemark>
-    <Placemark><name>6 · Bora Bora (4 nuits)</name><Point><coordinates>-151.7417,-16.5033,0</coordinates></Point></Placemark>
+  <description>Carte mobile hors-ligne : 6 îles principales, boucle aérienne/ferry, excursions phares et itinéraires jour par jour (J1 à J21).</description>
+  <Folder><name>1. Les 6 escales &amp; boucle du circuit</name>
+    <Placemark><name>1 · Tahiti (1 + 2 nuits)</name><description>J1 (21 mai) &amp; J19–J21 (8–10 juin) — Marché &amp; roulottes de Papeete, plage PK18, cascades de Faaurumai, presqu’île de Teahupo’o, croisière journée à Tetiaroa.</description><Point><coordinates>-149.5665,-17.5373,0</coordinates></Point></Placemark>
+    <Placemark><name>2 · Moorea (4 nuits / 5 j)</name><description>Sam. 22 → Mer. 26 mai (J2–J6) — Toatea &amp; Temae, 3 Cocotiers / 3 Pinus, Ma’a Tahiti ou Coco Beach, Montagne Magique, Lézard Jaune, 2 plongées Pass lundi (Scubapiti / Blue Diving / Fun Dive), pirogue à voile Vaapiti &amp; Motu Ahi.</description><Point><coordinates>-149.8333,-17.5333,0</coordinates></Point></Placemark>
+    <Placemark><name>3 · Huahine (3 nuits)</name><description>J6 à J8 (26–28 mai) — Village de Fare, marae &amp; pièges à poissons de Maeva, Mont Pohu Rahi (462 m), baie de Bourayne, anguilles sacrées de Faie, vanilleraie, dîner au Mahana.</description><Point><coordinates>-151.0333,-16.7047,0</coordinates></Point></Placemark>
+    <Placemark><name>4 · Raiatea &amp; Taha’a (3 nuits)</name><description>J9 à J11 (29–31 mai) — Marché d’Uturoa, Marae Taputapuatea (UNESCO), 2 plongées dans la passe Teavapiti (0–27 m), Trois Cascades de Hamoa, journée complète à Taha’a (jardin de corail, vanille, perles, Ma’a Tahiti).</description><Point><coordinates>-151.4333,-16.7333,0</coordinates></Point></Placemark>
+    <Placemark><name>5 · Maupiti (3 nuits)</name><description>J12 à J14 (1–3 juin) — Tour de l’île à vélo (9 km), ascension matinale du Mont Teurafaatiu (330 m D+, vue 360°), plage de Tereia, station de nettoyage des raies mantas (10–12 m).</description><Point><coordinates>-152.25,-16.45,0</coordinates></Point></Placemark>
+    <Placemark><name>6 · Bora Bora (4 nuits)</name><description>J15 à J18 (4–7 juin) — Plage de Matira, plongée Anau (ballet des raies mantas), jardin de corail de Toopua, survol hélicoptère 30 min Bora Bora &amp; atoll de Tupai, Mont Popoti (2 h A/R).</description><Point><coordinates>-151.7417,-16.5033,0</coordinates></Point></Placemark>
+    <Placemark><name>Boucle complète (Ferry + 5 vols Pass Maupiti)</name><LineString><tessellate>1</tessellate><coordinates>-149.5665,-17.5373,0 -149.8333,-17.5333,0 -151.0333,-16.7047,0 -151.4333,-16.7333,0 -152.25,-16.45,0 -151.7417,-16.5033,0 -149.5665,-17.5373,0</coordinates></LineString></Placemark>
+  </Folder>
+  <Folder><name>2. Excursions phares</name>
+    <Placemark><name>★ Île de Taha’a (J11)</name><description>Excursion bateau depuis Raiatea : jardin de corail, vanille, ferme perlière.</description><Point><coordinates>-151.5,-16.6167,0</coordinates></Point></Placemark>
+    <Placemark><name>★ Marae Taputapuatea (J9)</name><description>Site sacré classé UNESCO au sud-est de Raiatea.</description><Point><coordinates>-151.3724,-16.8414,0</coordinates></Point></Placemark>
+    <Placemark><name>★ Atoll de Tupai (J17)</name><description>Atoll en forme de cœur survolé en hélicoptère (30 min depuis Bora Bora).</description><Point><coordinates>-151.818,-16.2576,0</coordinates></Point></Placemark>
+    <Placemark><name>★ Teahupo’o (J19)</name><description>Presqu’île de Tahiti Iti et vague mythique.</description><Point><coordinates>-149.251,-17.8574,0</coordinates></Point></Placemark>
+    <Placemark><name>★ Atoll de Tetiaroa (J20)</name><description>Croisière catamaran à la journée au départ de Tahiti.</description><Point><coordinates>-149.5612,-17.0058,0</coordinates></Point></Placemark>
+  </Folder>
+  <Folder><name>3. Parcours jour par jour (J1 à J21)</name>
+    <Folder><name>J1 · Tahiti — Arrivée à Papeete, en douceur</name>
+      <Placemark><name>Tracé J1 (Ven. 21 mai 2027)</name><LineString><tessellate>1</tessellate><coordinates>-149.61078,-17.55959,0 -149.5665,-17.5373,0 -149.59928,-17.65684,0</coordinates></LineString></Placemark>
+      <Placemark><name>J1 (1) · Aéroport de Tahiti-Faa’a</name><description>Ven. 21 mai 2027 · 05h30 — Atterrissage AF026, formalités et biosécurité.</description><Point><coordinates>-149.61078,-17.55959,0</coordinates></Point></Placemark>
+      <Placemark><name>J1 (2) · Marché de Papeete &amp; Roulottes</name><description>Ven. 21 mai 2027 · 09h00 — Fruits, monoï, pareo, front de mer et dîner aux roulottes.</description><Point><coordinates>-149.5665,-17.5373,0</coordinates></Point></Placemark>
+      <Placemark><name>J1 (3) · Plage de Vaiava (PK18)</name><description>Ven. 21 mai 2027 · 16h30 — Première baignade dans le lagon à Punaauia.</description><Point><coordinates>-149.59928,-17.65684,0</coordinates></Point></Placemark>
+    </Folder>
+    <Folder><name>J2 · Moorea — Arrivée à Moorea &amp; côte nord-est</name>
+      <Placemark><name>Tracé J2 (Sam. 22 mai 2027)</name><LineString><tessellate>1</tessellate><coordinates>-149.77879,-17.52,0 -149.76065,-17.49819,0 -149.82193,-17.51863,0 -149.79875,-17.48531,0 -149.89917,-17.49352,0</coordinates></LineString></Placemark>
+      <Placemark><name>J2 (1) · Quai de Vaiare (Arrivée ferry)</name><description>Sam. 22 mai 2027 · Matin — Arrivée ferry Tauati/Terevau depuis Papeete (35–45 min) et voiture.</description><Point><coordinates>-149.77879,-17.52,0</coordinates></Point></Placemark>
+      <Placemark><name>J2 (2) · Belvédère Toatea &amp; Plage de Temae</name><description>Sam. 22 mai 2027 · 10h00 — Vue sur les pilotis et snorkeling à Temae (voiture vide impérative !).</description><Point><coordinates>-149.76065,-17.49819,0</coordinates></Point></Placemark>
+      <Placemark><name>J2 (3) · Pura Vida / Chapelle St-Joseph (Pao Pao)</name><description>Sam. 22 mai 2027 · 12h30 — Déjeuner Pura Vida (tlj 10h30–14h) ou Snack Mahana (Papetoai, mar–sam) + fresque 1946.</description><Point><coordinates>-149.82193,-17.51863,0</coordinates></Point></Placemark>
+      <Placemark><name>J2 (4) · Maharepa / Caramel’in &amp; Ke’iki</name><description>Sam. 22 mai 2027 · 16h30 — Pause sucrée, apéro Cook’s ou Toatea Crêperie (Sofitel).</description><Point><coordinates>-149.79875,-17.48531,0</coordinates></Point></Placemark>
+      <Placemark><name>J2 (5) · Casa Vincenzo (PK 27) ou Ke’iki</name><description>Sam. 22 mai 2027 · 19h30 — Dîner italien au feu de bois (résa indispensable, fermé dim–lun) ou Ke’iki.</description><Point><coordinates>-149.89917,-17.49352,0</coordinates></Point></Placemark>
+    </Folder>
+    <Folder><name>J3 · Moorea — Caldeira d’Opunohu, Montagne Magique &amp; Lézard Jaune</name>
+      <Placemark><name>Tracé J3 (Dim. 23 mai 2027)</name><LineString><tessellate>1</tessellate><coordinates>-149.82682,-17.54038,0 -149.85157,-17.50005,0 -149.85081,-17.49173,0 -149.86832,-17.49827,0 -149.89917,-17.49352,0</coordinates></LineString></Placemark>
+      <Placemark><name>J3 (1) · Belvédère &amp; Trois Cocotiers / Trois Pinus</name><description>Dim. 23 mai 2027 · 07h30 — Rando Col des 3 Cocotiers (3h30 A/R, forêt de mape) ou 3 Pinus (2h, balançoire).</description><Point><coordinates>-149.82682,-17.54038,0</coordinates></Point></Placemark>
+      <Placemark><name>J3 (2) · Moorea Tropical Garden (ou Coco Beach)</name><description>Dim. 23 mai 2027 · 12h30 — Ma’a Tahiti du dimanche (9h–16h) ou bateau vers Coco Beach (mer–dim midi).</description><Point><coordinates>-149.85157,-17.50005,0</coordinates></Point></Placemark>
+      <Placemark><name>J3 (3) · Plage de Ta’ahiamanu</name><description>Dim. 23 mai 2027 · 14h30 — Snorkeling coraux, raies léopards et requins-citrons sur le tombant.</description><Point><coordinates>-149.85081,-17.49173,0</coordinates></Point></Placemark>
+      <Placemark><name>J3 (4) · Montagne Magique (209 m)</name><description>Dim. 23 mai 2027 · 16h30 — Montée 40 min à pied pour le panorama (200 CFP/pers en espèces + fruits).</description><Point><coordinates>-149.86832,-17.49827,0</coordinates></Point></Placemark>
+      <Placemark><name>J3 (5) · Le Lézard Jaune Café (PK 27,3)</name><description>Dim. 23 mai 2027 · 19h30 — Dîner lune de miel (mer–dim soir, réservation indispensable ; fermé lun–mar).</description><Point><coordinates>-149.89917,-17.49352,0</coordinates></Point></Placemark>
+    </Folder>
+    <Folder><name>J4 · Moorea — 2 plongées Pass (Tiki &amp; Aquarium) et côte ouest</name>
+      <Placemark><name>Tracé J4 (Lun. 24 mai 2027)</name><LineString><tessellate>1</tessellate><coordinates>-149.90562,-17.49204,0 -149.9121,-17.48737,0 -149.89705,-17.49291,0 -149.87211,-17.49454,0 -149.86956,-17.55918,0 -149.83965,-17.58475,0</coordinates></LineString></Placemark>
+      <Placemark><name>J4 (1) · Plage des Tipaniers (Scubapiti / Fun Dive)</name><description>Lun. 24 mai 2027 · 07h30 — 2 plongées successives 7h30 &amp; 9h30 (ou Moorea Blue Diving côté Manava Maharepa).</description><Point><coordinates>-149.90562,-17.49204,0</coordinates></Point></Placemark>
+      <Placemark><name>J4 (2) · Sites Tiki &amp; Aquarium</name><description>Lun. 24 mai 2027 · 08h00 — Requins citrons, gris, pointes noires (limite interne 20 m N1 chez Scubapiti).</description><Point><coordinates>-149.9121,-17.48737,0</coordinates></Point></Placemark>
+      <Placemark><name>J4 (3) · À l’Heure du Sud (Hauru) ou Pura Vida</name><description>Lun. 24 mai 2027 · 12h30 — Ouverts le lundi midi (attention : Coco Beach &amp; Snack Mahana fermés le lundi).</description><Point><coordinates>-149.89705,-17.49291,0</coordinates></Point></Placemark>
+      <Placemark><name>J4 (4) · Temple octogonal de Papetoai (1822)</name><description>Lun. 24 mai 2027 · 14h30 — Édifice historique au bord de la baie.</description><Point><coordinates>-149.87211,-17.49454,0</coordinates></Point></Placemark>
+      <Placemark><name>J4 (5) · Église Ste-Famille (Haapiti) &amp; Baie d’Atiha</name><description>Lun. 24 mai 2027 · 16h00 — Balade côte ouest et sud (+ option Coral Gardeners / Woody’s / spa).</description><Point><coordinates>-149.86956,-17.55918,0</coordinates></Point></Placemark>
+      <Placemark><name>J4 (6) · Chez Irène (PK 26,5) ou La Grand Voile</name><description>Lun. 24 mai 2027 · 19h30 — Ouverts le lundi soir ! Kaveu chez Irène ou La Grand Voile à Maharepa (pas de CB).</description><Point><coordinates>-149.83965,-17.58475,0</coordinates></Point></Placemark>
+    </Folder>
+    <Folder><name>J5 · Moorea — Lagon à la voile (sans nourrissage) &amp; Motu Ahi</name>
+      <Placemark><name>Tracé J5 (Mar. 25 mai 2027)</name><LineString><tessellate>1</tessellate><coordinates>-149.9121,-17.48737,0 -149.83965,-17.58475,0 -149.78333,-17.55,0 -149.79875,-17.48531,0</coordinates></LineString></Placemark>
+      <Placemark><name>J5 (1) · Motus Tiahura, Fareone &amp; Irioa</name><description>Mar. 25 mai 2027 · 08h30 — Sortie pirogue à voile Vaapiti / Moorea Maori Tours ou kayak (jamais à la nage : courants !).</description><Point><coordinates>-149.9121,-17.48737,0</coordinates></Point></Placemark>
+      <Placemark><name>J5 (2) · Poissonnerie-snack Autea (Baie d’Atiha)</name><description>Mar. 25 mai 2027 · 12h30 — Poisson ultra-frais (mar–sam) ou Snack Mahana (Coco Beach fermé le mardi).</description><Point><coordinates>-149.83965,-17.58475,0</coordinates></Point></Placemark>
+      <Placemark><name>J5 (3) · Afareaitu (PK 8) · Jardin corail Motu Ahi</name><description>Mar. 25 mai 2027 · 14h30 — Navette 3 800 CFP A/R (9h–16h tlj) ou cascades d’Afareaitu (30–45 min).</description><Point><coordinates>-149.78333,-17.55,0</coordinates></Point></Placemark>
+      <Placemark><name>J5 (4) · Maharepa (Ke’iki / Roulotte Tehanaei)</name><description>Mar. 25 mai 2027 · 19h30 — Dîner Ke’iki, Casa Vincenzo ou soirée danse Tiki Village / hôtels.</description><Point><coordinates>-149.79875,-17.48531,0</coordinates></Point></Placemark>
+    </Folder>
+    <Folder><name>J6 · Huahine — Matinée douceur à Moorea puis vol vers Huahine</name>
+      <Placemark><name>Tracé J6 (Mer. 26 mai 2027)</name><LineString><tessellate>1</tessellate><coordinates>-149.76065,-17.49819,0 -149.76134,-17.48984,0 -151.022,-16.6872,0 -151.0333,-16.7047,0</coordinates></LineString></Placemark>
+      <Placemark><name>J6 (1) · Plage de Temae &amp; achats Moorea</name><description>Mer. 26 mai 2027 · 09h00 — Dernière baignade (voiture vide) + Le Ma’a dans le Bocal / lycée agricole Opunohu.</description><Point><coordinates>-149.76065,-17.49819,0</coordinates></Point></Placemark>
+      <Placemark><name>J6 (2) · Aéroport de Moorea-Temae</name><description>Mer. 26 mai 2027 · Départ — Restitution voiture et 1er vol du Pass Maupiti (&lt; 1er juin = tarif basse saison verrouillé).</description><Point><coordinates>-149.76134,-17.48984,0</coordinates></Point></Placemark>
+      <Placemark><name>J6 (3) · Aéroport de Huahine-Fare</name><description>Mer. 26 mai 2027 · Arrivée — [Provisoire] Atterrissage à Huahine Nui et location voiture.</description><Point><coordinates>-151.022,-16.6872,0</coordinates></Point></Placemark>
+      <Placemark><name>J6 (4) · Village &amp; Plage de Fare</name><description>Mer. 26 mai 2027 · Après-midi — [Provisoire] Installation, marché et snorkeling au jardin de corail.</description><Point><coordinates>-151.0333,-16.7047,0</coordinates></Point></Placemark>
+    </Folder>
+    <Folder><name>J7 · Huahine — Maeva archéologique et sud de Huahine Iti</name>
+      <Placemark><name>Tracé J7 (Jeu. 27 mai 2027)</name><LineString><tessellate>1</tessellate><coordinates>-150.98738,-16.7002,0 -150.98891,-16.81248,0</coordinates></LineString></Placemark>
+      <Placemark><name>J7 (1) · Village &amp; Marae de Maeva</name><description>Jeu. 27 mai 2027 · 08h30 — Marae au bord du lac, pièges à poissons en pierre et Mont Pohu Rahi.</description><Point><coordinates>-150.98738,-16.7002,0</coordinates></Point></Placemark>
+      <Placemark><name>J7 (2) · Restaurant de l’Hôtel Le Mahana</name><description>Jeu. 27 mai 2027 · 19h30 — Table face au lagon tout au sud de Huahine Iti (baie d’Avea).</description><Point><coordinates>-150.98891,-16.81248,0</coordinates></Point></Placemark>
+    </Folder>
+    <Folder><name>J8 · Huahine — Tour de Huahine, anguilles de Faie et vanille</name>
+      <Placemark><name>Tracé J8 (Ven. 28 mai 2027)</name><LineString><tessellate>1</tessellate><coordinates>-151.00384,-16.74641,0 -150.98734,-16.72168,0 -150.98891,-16.81248,0</coordinates></LineString></Placemark>
+      <Placemark><name>J8 (1) · Baie de Bourayne</name><description>Ven. 28 mai 2027 · 08h30 — Panoramas entre Huahine Nui et Huahine Iti.</description><Point><coordinates>-151.00384,-16.74641,0</coordinates></Point></Placemark>
+      <Placemark><name>J8 (2) · Village de Faie</name><description>Ven. 28 mai 2027 · 10h30 — Anguilles sacrées aux yeux bleus et visite de vanilleraie.</description><Point><coordinates>-150.98734,-16.72168,0</coordinates></Point></Placemark>
+      <Placemark><name>J8 (3) · Plage d’Avea (Sud Huahine Iti)</name><description>Ven. 28 mai 2027 · 14h00 — Baignade et farniente au lagon sud avant de préparer le départ.</description><Point><coordinates>-150.98891,-16.81248,0</coordinates></Point></Placemark>
+    </Folder>
+    <Folder><name>J9 · Raiatea — Arrivée à Raiatea et Marae Taputapuatea (UNESCO)</name>
+      <Placemark><name>Tracé J9 (Sam. 29 mai 2027)</name><LineString><tessellate>1</tessellate><coordinates>-151.46682,-16.7252,0 -151.4333,-16.7333,0 -151.3724,-16.8414,0</coordinates></LineString></Placemark>
+      <Placemark><name>J9 (1) · Aéroport de Raiatea</name><description>Sam. 29 mai 2027 · 08h30 — Arrivée du vol depuis Huahine et récupération de la voiture.</description><Point><coordinates>-151.46682,-16.7252,0</coordinates></Point></Placemark>
+      <Placemark><name>J9 (2) · Centre et Quai d’Uturoa</name><description>Sam. 29 mai 2027 · 11h00 — Marché couvert d’Uturoa et front de mer.</description><Point><coordinates>-151.4333,-16.7333,0</coordinates></Point></Placemark>
+      <Placemark><name>J9 (3) · Marae Taputapuatea (UNESCO)</name><description>Sam. 29 mai 2027 · 14h00 — Haut lieu sacré polynésien face à la passe Teavamoa.</description><Point><coordinates>-151.3724,-16.8414,0</coordinates></Point></Placemark>
+    </Folder>
+    <Folder><name>J10 · Raiatea — Plongée Teavapiti et Trois Cascades</name>
+      <Placemark><name>Tracé J10 (Dim. 30 mai 2027)</name><LineString><tessellate>1</tessellate><coordinates>-151.41667,-16.75,0 -151.40471,-16.80535,0</coordinates></LineString></Placemark>
+      <Placemark><name>J10 (1) · Passe de Teavapiti</name><description>Dim. 30 mai 2027 · 08h00 — Deux plongées (0–27 m) : requins, raies léopards, barracudas, napoléons.</description><Point><coordinates>-151.41667,-16.75,0</coordinates></Point></Placemark>
+      <Placemark><name>J10 (2) · Baie de Fa’aroa / Secteur Hamoa</name><description>Dim. 30 mai 2027 · 14h00 — Randonnée des Trois Cascades en forêt de bambous et baignade.</description><Point><coordinates>-151.40471,-16.80535,0</coordinates></Point></Placemark>
+    </Folder>
+    <Folder><name>J11 · Raiatea — Journée complète en bateau à Taha’a</name>
+      <Placemark><name>Tracé J11 (Lun. 31 mai 2027)</name><LineString><tessellate>1</tessellate><coordinates>-151.4333,-16.7333,0 -151.49148,-16.6358,0 -151.49088,-16.5843,0</coordinates></LineString></Placemark>
+      <Placemark><name>J11 (1) · Quai d’Uturoa (Raiatea)</name><description>Lun. 31 mai 2027 · 08h00 — Départ en bateau à travers le lagon partagé vers Taha’a.</description><Point><coordinates>-151.4333,-16.7333,0</coordinates></Point></Placemark>
+      <Placemark><name>J11 (2) · Baie de Ha’amene (Taha’a)</name><description>Lun. 31 mai 2027 · 10h00 — Dégustation de vanille et visite de ferme perlière.</description><Point><coordinates>-151.49148,-16.6358,0</coordinates></Point></Placemark>
+      <Placemark><name>J11 (3) · Secteur nord-ouest / Jardin de corail</name><description>Lun. 31 mai 2027 · 13h00 — Dérive en snorkeling au jardin de corail et Ma’a Tahiti sur motu.</description><Point><coordinates>-151.49088,-16.5843,0</coordinates></Point></Placemark>
+    </Folder>
+    <Folder><name>J12 · Maupiti — Arrivée à Maupiti et tour de l’île à vélo</name>
+      <Placemark><name>Tracé J12 (Mar. 1 juin 2027)</name><LineString><tessellate>1</tessellate><coordinates>-152.23509,-16.43388,0 -152.24827,-16.44798,0 -152.26255,-16.43999,0</coordinates></LineString></Placemark>
+      <Placemark><name>J12 (1) · Aérodrome du Motu Tuanai</name><description>Mar. 1 juin 2027 · 09h15 — Atterrissage sur le motu et navette bateau de la pension (3 500 XPF A/R).</description><Point><coordinates>-152.23509,-16.43388,0</coordinates></Point></Placemark>
+      <Placemark><name>J12 (2) · Village principal (Côte est)</name><description>Mar. 1 juin 2027 · 11h00 — Installation en demi-pension sur l’île centrale.</description><Point><coordinates>-152.24827,-16.44798,0</coordinates></Point></Placemark>
+      <Placemark><name>J12 (3) · Vaitia &amp; route côtière (9 km à vélo)</name><description>Mar. 1 juin 2027 · 15h00 — Tour complet de l’île à vélo en fin d’après-midi.</description><Point><coordinates>-152.26255,-16.43999,0</coordinates></Point></Placemark>
+    </Folder>
+    <Folder><name>J13 · Maupiti — Ascension du Mont Teurafaatiu et plage de Tereia</name>
+      <Placemark><name>Tracé J13 (Mer. 2 juin 2027)</name><LineString><tessellate>1</tessellate><coordinates>-152.25553,-16.4467,0 -152.27474,-16.44851,0</coordinates></LineString></Placemark>
+      <Placemark><name>J13 (1) · Sommet du Mont Teurafaatiu (372 m)</name><description>Mer. 2 juin 2027 · 06h30 — Ascension matinale (3 km A/R, 330 m D+) pour la vue à 360° sur le lagon.</description><Point><coordinates>-152.25553,-16.4467,0</coordinates></Point></Placemark>
+      <Placemark><name>J13 (2) · Plage &amp; Pointe de Terei’a</name><description>Mer. 2 juin 2027 · 14h00 — Sable blanc et traversée à pied dans l’eau turquoise vers le Motu Auira.</description><Point><coordinates>-152.27474,-16.44851,0</coordinates></Point></Placemark>
+    </Folder>
+    <Folder><name>J14 · Maupiti — Station des raies mantas et jardin de corail</name>
+      <Placemark><name>Tracé J14 (Jeu. 3 juin 2027)</name><LineString><tessellate>1</tessellate><coordinates>-152.24566,-16.48402,0 -152.24035,-16.47003,0 -152.27474,-16.44851,0</coordinates></LineString></Placemark>
+      <Placemark><name>J14 (1) · Passe Onoiau (Station des mantas)</name><description>Jeu. 3 juin 2027 · 08h30 — Observation et plongée intime avec les raies mantas (10–12 m).</description><Point><coordinates>-152.24566,-16.48402,0</coordinates></Point></Placemark>
+      <Placemark><name>J14 (2) · Jardin de corail (Motu Tiapaa)</name><description>Jeu. 3 juin 2027 · 11h30 — Snorkeling dans le lagon sud de Maupiti.</description><Point><coordinates>-152.24035,-16.47003,0</coordinates></Point></Placemark>
+      <Placemark><name>J14 (3) · Plage de Terei’a</name><description>Jeu. 3 juin 2027 · 14h30 — Dernier après-midi douceur face au lagon.</description><Point><coordinates>-152.27474,-16.44851,0</coordinates></Point></Placemark>
+    </Folder>
+    <Folder><name>J15 · Bora Bora — Arrivée à Bora Bora et plage de Matira</name>
+      <Placemark><name>Tracé J15 (Ven. 4 juin 2027)</name><LineString><tessellate>1</tessellate><coordinates>-151.75129,-16.44438,0 -151.7436,-16.50652,0 -151.73948,-16.53766,0</coordinates></LineString></Placemark>
+      <Placemark><name>J15 (1) · Aéroport de Bora Bora (Motu Mute)</name><description>Ven. 4 juin 2027 · 09h30 — Atterrissage sur le motu nord et navette bateau Air Tahiti gratuite.</description><Point><coordinates>-151.75129,-16.44438,0</coordinates></Point></Placemark>
+      <Placemark><name>J15 (2) · Quai de Vaitape</name><description>Ven. 4 juin 2027 · 10h15 — Débarquement sur l’île principale.</description><Point><coordinates>-151.7436,-16.50652,0</coordinates></Point></Placemark>
+      <Placemark><name>J15 (3) · Plage de Matira</name><description>Ven. 4 juin 2027 · 14h00 — Installation au sud et coucher de soleil au bord du lagon.</description><Point><coordinates>-151.73948,-16.53766,0</coordinates></Point></Placemark>
+    </Folder>
+    <Folder><name>J16 · Bora Bora — Plongée Anau (mantas) et jardin de Toopua</name>
+      <Placemark><name>Tracé J16 (Sam. 5 juin 2027)</name><LineString><tessellate>1</tessellate><coordinates>-151.72369,-16.50588,0 -151.76667,-16.51667,0 -151.77672,-16.5049,0</coordinates></LineString></Placemark>
+      <Placemark><name>J16 (1) · Lagon d’Anau (Est Otemanu)</name><description>Sam. 5 juin 2027 · 08h00 — Station de nettoyage et ballet des raies mantas en plongée.</description><Point><coordinates>-151.72369,-16.50588,0</coordinates></Point></Placemark>
+      <Placemark><name>J16 (2) · Îlot Toopua (Lagon sud-ouest)</name><description>Sam. 5 juin 2027 · 14h00 — Snorkeling au jardin de corail et raies léopards.</description><Point><coordinates>-151.76667,-16.51667,0</coordinates></Point></Placemark>
+      <Placemark><name>J16 (3) · Motu Tapu</name><description>Sam. 5 juin 2027 · 16h00 — Eaux cristallines à l’entrée de la passe Teavanui.</description><Point><coordinates>-151.77672,-16.5049,0</coordinates></Point></Placemark>
+    </Folder>
+    <Folder><name>J17 · Bora Bora — Survol hélicoptère de Tupai et randonnée Mont Popoti</name>
+      <Placemark><name>Tracé J17 (Dim. 6 juin 2027)</name><LineString><tessellate>1</tessellate><coordinates>-151.73327,-16.50161,0 -151.81804,-16.25764,0 -151.73948,-16.53766,0 -151.74499,-16.48007,0</coordinates></LineString></Placemark>
+      <Placemark><name>J17 (1) · Survol du Mont Otemanu (727 m)</name><description>Dim. 6 juin 2027 · 08h30 — Décollage pour 30 min au-dessus du lagon de Bora Bora.</description><Point><coordinates>-151.73327,-16.50161,0</coordinates></Point></Placemark>
+      <Placemark><name>J17 (2) · Atoll de Tupai (20 km au nord)</name><description>Dim. 6 juin 2027 · 08h45 — Survol de l’atoll sauvage en forme de cœur.</description><Point><coordinates>-151.81804,-16.25764,0</coordinates></Point></Placemark>
+      <Placemark><name>J17 (3) · Plage de Matira</name><description>Dim. 6 juin 2027 · 13h00 — Déjeuner et pause lagon.</description><Point><coordinates>-151.73948,-16.53766,0</coordinates></Point></Placemark>
+      <Placemark><name>J17 (4) · Crête du Mont Popoti (210 m)</name><description>Dim. 6 juin 2027 · 16h00 — Randonnée panoramique de 2 h A/R sur l’ensemble du lagon.</description><Point><coordinates>-151.74499,-16.48007,0</coordinates></Point></Placemark>
+    </Folder>
+    <Folder><name>J18 · Bora Bora — Journée tampon sans plongée, perles et Matira</name>
+      <Placemark><name>Tracé J18 (Lun. 7 juin 2027)</name><LineString><tessellate>1</tessellate><coordinates>-151.7436,-16.50652,0 -151.74102,-16.48679,0 -151.73948,-16.53766,0</coordinates></LineString></Placemark>
+      <Placemark><name>J18 (1) · Village de Vaitape</name><description>Lun. 7 juin 2027 · 09h00 — Départ du tour de l’île (32 km) et achat de perles.</description><Point><coordinates>-151.7436,-16.50652,0</coordinates></Point></Placemark>
+      <Placemark><name>J18 (2) · Baie de Faanui</name><description>Lun. 7 juin 2027 · 10h30 — Points de vue côtiers au nord-ouest de Bora Bora.</description><Point><coordinates>-151.74102,-16.48679,0</coordinates></Point></Placemark>
+      <Placemark><name>J18 (3) · Plage de Matira</name><description>Lun. 7 juin 2027 · 14h00 — Dernier après-midi plage et dîner d’adieu au lagon.</description><Point><coordinates>-151.73948,-16.53766,0</coordinates></Point></Placemark>
+    </Folder>
+    <Folder><name>J19 · Tahiti — Retour à Tahiti, cascades et presqu’île de Teahupo’o</name>
+      <Placemark><name>Tracé J19 (Mar. 8 juin 2027)</name><LineString><tessellate>1</tessellate><coordinates>-149.61078,-17.55959,0 -149.39536,-17.52838,0 -149.25099,-17.85742,0</coordinates></LineString></Placemark>
+      <Placemark><name>J19 (1) · Aéroport de Tahiti-Faa’a</name><description>Mar. 8 juin 2027 · 08h50 — Arrivée du dernier vol du Pass Maupiti depuis Bora Bora.</description><Point><coordinates>-149.61078,-17.55959,0</coordinates></Point></Placemark>
+      <Placemark><name>J19 (2) · Cascades de Faaurumai (Tiarei)</name><description>Mar. 8 juin 2027 · 11h00 — Balade vers la cascade Vaimahuta sur la côte nord-est.</description><Point><coordinates>-149.39536,-17.52838,0</coordinates></Point></Placemark>
+      <Placemark><name>J19 (3) · Teahupo’o (Tahiti Iti)</name><description>Mar. 8 juin 2027 · 14h00 — Bout de la route sur la presqu’île et vue sur la vague mythique.</description><Point><coordinates>-149.25099,-17.85742,0</coordinates></Point></Placemark>
+    </Folder>
+    <Folder><name>J20 · Tahiti — Croisière journée en catamaran à Tetiaroa</name>
+      <Placemark><name>Tracé J20 (Mer. 9 juin 2027)</name><LineString><tessellate>1</tessellate><coordinates>-149.5665,-17.5373,0 -149.56121,-17.00584,0 -149.61078,-17.55959,0</coordinates></LineString></Placemark>
+      <Placemark><name>J20 (1) · Port de Papeete</name><description>Mer. 9 juin 2027 · 07h00 — Embarquement sur le catamaran pour la traversée vers le nord.</description><Point><coordinates>-149.5665,-17.5373,0</coordinates></Point></Placemark>
+      <Placemark><name>J20 (2) · Atoll de Tetiaroa</name><description>Mer. 9 juin 2027 · 10h00 — Île aux oiseaux, lagon préservé et déjeuner sur motu.</description><Point><coordinates>-149.56121,-17.00584,0</coordinates></Point></Placemark>
+      <Placemark><name>J20 (3) · Hôtel près de Faa’a</name><description>Mer. 9 juin 2027 · 19h00 — Dîner tôt, bouclage des valises et dernière nuit à Tahiti.</description><Point><coordinates>-149.61078,-17.55959,0</coordinates></Point></Placemark>
+    </Folder>
+    <Folder><name>J21 · Vol retour — Vol retour AF019 Papeete → LAX → Paris → Bordeaux</name>
+      <Placemark><name>J21 (1) · Aéroport international de Tahiti-Faa’a</name><description>Jeu. 10 juin 2027 · 05h15 — Enregistrement Terminal 1 et décollage AF019 à 07h40.</description><Point><coordinates>-149.61078,-17.55959,0</coordinates></Point></Placemark>
+    </Folder>
   </Folder>
 </Document>
 </kml>
