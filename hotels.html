@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hôtels à réserver · Lune de miel en Polynésie 2027</title>
+  <meta name="description" content="Comparateur et suivi des réservations d'hôtels et pensions pour nos 20 nuits en Polynésie (Tahiti, Moorea, Huahine, Raiatea, Maupiti, Bora Bora).">
+  <meta name="theme-color" content="#052f33">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="hotels">
+<div id="gate">
+  <div class="gatebox">
+    <div class="eyebrow">Carnet privé</div>
+    <h2>Lune de miel en Polynésie</h2>
+    <p class="gtxt">Ce carnet est protégé par un mot de passe.</p>
+    <input id="pw" type="password" placeholder="Mot de passe" autocomplete="current-password">
+    <label class="remember-row"><input id="pwrem" type="checkbox" checked> Mémoriser sur cet appareil (pratique hors-ligne)</label>
+    <button id="pwgo" type="button">Ouvrir le carnet</button>
+    <p id="pwerr"></p>
+  </div>
+</div>
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="kicker">Lune de miel · 21 mai – 10 juin 2027</div>
+      <button type="button" class="offline-pill" id="offline-status" data-toggle-tools="1" title="Ouvrir les outils de voyage">
+        <span class="dot-ind"></span>
+        <span id="offline-status-text">Hors-ligne prêt ✓</span>
+      </button>
+    </div>
+    <h1 id="hero-title">Hôtels à réserver</h1>
+    <p class="sub" id="hero-sub">Vos 20 nuits île par île : options repérées, règle d’un seul hôtel par île, arbitrages pilotis et suivi des devis.</p>
+    <div class="stats">
+      <div class="stat clickable" id="stat-countdown" title="Aller au programme">
+        <b id="stat-countdown-val">21 jours</b>
+        <span id="stat-countdown-sub">21 mai – 10 juin 2027</span>
+      </div>
+      <div class="stat" title="Avancement cumulé des 3 check-lists">
+        <b id="stat-ready-val">0 %</b>
+        <span id="stat-ready-sub">Préparation globale</span>
+      </div>
+      <div class="stat clickable" id="stat-budget" title="Voir le simulateur budget">
+        <b id="stat-budget-val">10 152 €</b>
+        <span id="stat-budget-sub">Scénario 1 (+648 € marge)</span>
+      </div>
+      <div class="stat clickable" data-toggle-tools="1" title="Ouvrir le convertisseur XPF / EUR">
+        <b id="stat-clock-val">UTC-10</b>
+        <span id="stat-clock-sub">Heure de Papeete</span>
+      </div>
+    </div>
+  </div>
+</header>
+<nav class="topnav" aria-label="Navigation principale">
+  <div class="wrap">
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">À réserver<span class="nav-badge" data-nav-count="resa">0/20</span></a>
+      <a href="hotels.html" class="nav-link active">Hôtels<span class="nav-badge" data-nav-count="hotels">0/7</span></a>
+      <a href="programme.html" class="nav-link">Carte & programme</a>
+      <a href="savoir.html" class="nav-link">À savoir & budget<span class="nav-badge" data-nav-count="buy">0/20</span></a>
+      <a href="bagage.html" class="nav-link">Bagage<span class="nav-badge" data-nav-count="bag">0/15</span></a>
+    </div>
+    <button type="button" class="tools-toggle" id="tools-toggle-btn" data-toggle-tools="1">
+      ⇄ XPF/€ &amp; Outils
+    </button>
+  </div>
+</nav>
+<div id="tools-drawer" class="tools-drawer" hidden>
+  <div class="wrap">
+    <div class="tools-grid">
+      <div class="tool-card">
+        <h3>Convertisseur XPF ↔ EUR</h3>
+        <p class="tool-sub">Parité fixe officielle : 1 000 XPF = 8,38 € (1 € = 119,33 XPF).</p>
+        <div class="fx-row">
+          <div class="fx-field">
+            <label for="fx-xpf">Francs CFP (XPF)</label>
+            <input id="fx-xpf" type="number" inputmode="decimal" value="3500">
+          </div>
+          <span>⇄</span>
+          <div class="fx-field">
+            <label for="fx-eur">Euros (€)</label>
+            <input id="fx-eur" type="number" inputmode="decimal" step="0.01" value="29.33">
+          </div>
+        </div>
+        <div class="fx-chips">
+          <button type="button" class="fx-chip" data-fx-xpf="500">500 XPF</button>
+          <button type="button" class="fx-chip" data-fx-xpf="1000">1 000 XPF</button>
+          <button type="button" class="fx-chip" data-fx-xpf="3500">3 500 XPF (navette)</button>
+          <button type="button" class="fx-chip" data-fx-xpf="5000">5 000 XPF</button>
+          <button type="button" class="fx-chip" data-fx-xpf="10000">10 000 XPF</button>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <h3>Mémos rapides sur place</h3>
+        <p class="tool-sub">Les repères logistiques clés pendant les 3 semaines.</p>
+        <ul class="mini-rules">
+          <li><b>Franchise Air Tahiti :</b> 23 kg soute + 5 kg cabine (+5 kg plongée sur carte).</li>
+          <li><b>Plongée → Avion :</b> 12 h après plongée simple, 18 à 24 h après successives.</li>
+          <li><b>Consigne Faa’a :</b> ouverte 24h/24 à Tahiti pour délester un bagage.</li>
+          <li><b>Ferry Moorea :</b> ~20 départs/jour (30–45 min, 9–11 € piéton sans résa).</li>
+        </ul>
+      </div>
+
+      <div class="tool-card">
+        <h3>Synchro Duo &amp; Hors-ligne</h3>
+        <p class="tool-sub">Transférez vos cases cochées et notes entre vos deux téléphones.</p>
+        <div class="sync-actions">
+          <button type="button" class="btn-sm primary" id="btn-export-json">Copier ma sauvegarde</button>
+          <button type="button" class="btn-sm" id="btn-import-toggle">Importer</button>
+          <button type="button" class="btn-sm primary" id="btn-import-apply" hidden>Appliquer</button>
+          <button type="button" class="btn-sm" id="btn-precache">Précharger hors-ligne</button>
+        </div>
+        <textarea id="sync-json-box" class="sync-textarea" hidden aria-label="Code de sauvegarde JSON"></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="wrap">
+<section id="hotels-sec">
+  <div class="eyebrow">Hébergements · 20 nuits du 21 mai au 10 juin 2027</div>
+  <h2>Hôtels &amp; pensions par étape</h2>
+  <p class="lead">Sélectionnez l’option retenue sur chaque île, suivez vos demandes d’offres « Lune de miel » et notez les montants réels pour comparer à l’enveloppe hébergement de votre scénario.</p>
+
+  <div class="hotel-kpi-banner">
+    <div class="hkpi">
+      <span>Étapes réservées</span>
+      <b id="hkpi-booked">0 / 7 étapes</b>
+      <small id="hkpi-nights">0 / 20 nuits confirmées</small>
+    </div>
+    <div class="hkpi">
+      <span>Enveloppe cible (Scénario actif)</span>
+      <b id="hkpi-target">5 156 €</b>
+      <small id="hkpi-scen-lbl">Scénario 1 · Grand Équilibre</small>
+    </div>
+    <div class="hkpi">
+      <span>Total estimé / saisi</span>
+      <b id="hkpi-current">5 156 €</b>
+      <small id="hkpi-delta">Équilibré sur la cible du dossier</small>
+    </div>
+  </div>
+
+  <div class="hotel-rule-box">
+    <b class="rule-title">Règle d’or du circuit : 1 seul hôtel par île (sauf l’exception pilotis à Bora Bora)</b>
+    <div>Sur des étapes de 3 ou 4 nuits, changer d’établissement fait perdre une demi-journée (check-out 10h, bagages dans la voiture déconseillés contre les vols, check-in 14h–15h). Voici le découpage optimal validé par votre programme :</div>
+    <div class="hotel-rule-grid">
+      <div class="hrule-col">
+        <b>✓ 1 seul hébergement fixe :</b> à <b>Huahine (3n)</b>, <b>Raiatea (3n)</b>, <b>Maupiti (3n en demi-pension)</b>, <b>Tahiti retour (2n)</b> — et à <b>Moorea (4n)</b> si vos pilotis sont à Bora Bora (Scénarios 2 &amp; 3), car l’île ne fait que 60 km de tour. <i>Astuce Scénario 1 à Moorea :</i> mixer 2n jardin/plage + 2n pilotis <b>dans le même resort</b> (Manava, Hilton ou Sofitel) évite tout vrai déménagement !
+      </div>
+      <div class="hrule-col">
+        <b>★ L’exception Bora Bora (4n en Scénarios 2 &amp; 3) :</b> couper en <b>2 nuits plage à Matira</b> (liberté restos/vélo, zéro frais bateau) + <b>2 nuits de rêve en pilotis</b> (au <i>Maitai Polynesia</i> en Scénario 2 — changement de chambre sur place sans transfert ! — ou sur <i>motu 4–5★ Pearl / IC Le Moana</i> en Scénario 3) maximise l’effet lune de miel sans exploser les 10 800 €.
+      </div>
+    </div>
+  </div>
+
+  <div id="hotels-stages-list"></div>
+</section>
+<div class="pagenav">
+  <a href="index.html"><b>À réserver</b><span>Les 20 réservations et arbitrages</span></a>
+  <a href="programme.html"><b>Carte & programme</b><span>Google Maps et 21 journées détaillées</span></a>
+  <a href="savoir.html"><b>À savoir & budget</b><span>Scénarios EUR/XPF, pratique et achats</span></a>
+  <a href="bagage.html"><b>Check-list bagage</b><span>Cabine 5 kg, soute 23 kg, sac plongée</span></a>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    Mis à jour le 20 décembre 2026 d'après le Document maître par île (Moorea détaillé &amp; section 7.5 consolidée · autres îles en statut provisoire).<br>
+    <a href="https://docs.google.com/document/d/1MCcrpUt8skx0afsMQvevaUExDcc4Obqk3hSuUjT6Wx8/edit" target="_blank" rel="noopener">Document maître Google Docs</a>
+  </div>
+</footer>
+<div id="toast-msg" class="toast-msg" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

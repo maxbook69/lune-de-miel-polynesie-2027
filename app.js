@@ -18,7 +18,8 @@
     custom: { resa: [], buy: [], bag: [] },
     budgetScenario: 1,
     diveOption: 'B',
-    myMapsUrl: ''
+    myMapsUrl: '',
+    hotels: {}
   };
 
   function safeParse(str, fallback) {
@@ -41,6 +42,7 @@
         if ([1, 2, 3].includes(Number(meta.budgetScenario))) appState.budgetScenario = Number(meta.budgetScenario);
         if (['A', 'B', 'C'].includes(meta.diveOption)) appState.diveOption = meta.diveOption;
         if (typeof meta.myMapsUrl === 'string') appState.myMapsUrl = meta.myMapsUrl;
+        if (meta.hotels && typeof meta.hotels === 'object') appState.hotels = meta.hotels;
       }
     } catch (e) {}
   }
@@ -56,7 +58,8 @@
         custom: appState.custom,
         budgetScenario: appState.budgetScenario,
         diveOption: appState.diveOption,
-        myMapsUrl: appState.myMapsUrl || ''
+        myMapsUrl: appState.myMapsUrl || '',
+        hotels: appState.hotels || {}
       }));
     } catch (e) {}
   }
@@ -676,6 +679,7 @@
           appState.custom.buy  = Array.isArray(parsed.custom.buy)  ? parsed.custom.buy  : appState.custom.buy;
           appState.custom.bag  = Array.isArray(parsed.custom.bag)  ? parsed.custom.bag  : appState.custom.bag;
         }
+        if (parsed.hotels && typeof parsed.hotels === 'object') appState.hotels = parsed.hotels;
         if ([1, 2, 3].includes(Number(parsed.budgetScenario))) appState.budgetScenario = Number(parsed.budgetScenario);
         if (['A', 'B', 'C'].includes(parsed.diveOption)) appState.diveOption = parsed.diveOption;
         persistFromUserAction();
@@ -2152,7 +2156,8 @@
     });
     const titles = {
       reserver:  { h1: 'À réserver', sub: 'Les vingt réservations, dans l’ordre, du plus urgent au dernier moment.' },
-      programme: { h1: 'Carte & programme', sub: 'Les six escales sur la carte interactive et vos 21 journées détaillées.' },
+      hotels:    { h1: 'Hôtels à réserver', sub: 'Vos 20 nuits île par île : options repérées, règle d’un seul hôtel par île, arbitrages pilotis et suivi des devis.' },
+      programme: { h1: 'Carte & programme', sub: 'Les six escales sur Google Maps et vos 21 journées détaillées.' },
       savoir:    { h1: 'À savoir & budget', sub: 'Simulateur budget EUR/XPF, vols et pass, plongée, météo et achats avant départ.' },
       bagage:    { h1: 'Check-list bagage', sub: 'Trois semaines, 1 ferry et 5 vols intérieurs Air Tahiti : cabine (5 kg), soute (23 kg) et sac plongée.' }
     };
@@ -2182,7 +2187,7 @@
         setActiveTab(btn.dataset.switchTab, true);
       }
     });
-    setActiveTab(appState.activeTab || 'programme', false);
+    setActiveTab(appState.activeTab || 'hotels', false);
   }
 
   // --- Hero Quick-Jump Stats Clicks ---
@@ -2213,6 +2218,452 @@
     });
   }
 
+
+  // --- Grounded Hotel Options Across the 7 Stages (20 Nights Total) ---
+  const HOTEL_SCENARIO_TARGETS = { 1: 5156, 2: 5096, 3: 6364 };
+  const HOTEL_STAGES = [
+    {
+      id: 'tahiti_aller',
+      step: 'Étape 1 · Ven. 21 → Sam. 22 mai 2027',
+      title: 'Tahiti (arrivée) — 1 nuit',
+      nights: 1,
+      pillClass: 'tahiti',
+      islandStatus: 'Provisoire',
+      advice: '1 nuit de récupération après 31h40 de voyage (arrivée 05h30) et avant le ferry du samedi matin vers Moorea. Budget repère dossier : ~220 €.',
+      defaultCostByScen: { 1: 220, 2: 220, 3: 220 },
+      defaultOptByScen: { 1: 'tah1_centre', 2: 'tah1_centre', 3: 'tah1_centre' },
+      options: [
+        {
+          id: 'tah1_centre',
+          name: 'Hôtel front de mer / centre Papeete',
+          zone: 'Papeete (proche gare maritime & marché)',
+          price: '~220 € / nuit',
+          estTotal: 220,
+          gmaps: 'Hotels+front+de+mer+Papeete+Tahiti',
+          desc: 'Idéal pour aller à pied au marché de Papeete, faire la sieste dès le check-in, dîner aux roulottes de Vaiete et embarquer sur le ferry Tauati/Terevau le samedi matin.'
+        },
+        {
+          id: 'tah1_resort',
+          name: 'Resort bord de lagon Faa’a (type InterContinental)',
+          zone: 'Faa’a (5 min aéroport)',
+          price: '250–380 € + taxes ~18 %',
+          estTotal: 320,
+          gmaps: 'InterContinental+Tahiti+Resort+Faaa',
+          desc: 'Grand lagon-piscine pour récupérer dès l’atterrissage. Attention aux ~17,6–18 % de taxes/service en sus et prévoir taxi vers le quai ferry le samedi.'
+        }
+      ]
+    },
+    {
+      id: 'moorea',
+      step: 'Étape 2 · Sam. 22 → Mer. 26 mai 2027',
+      title: 'Moorea — 4 nuits (section consolidée)',
+      nights: 4,
+      pillClass: 'moorea',
+      islandStatus: '✓ Détaillé · à choisir',
+      advice: 'Restez sur 1 seul établissement pour les 4 nuits ! En Scénario 1 (pilotis à Moorea, cible ~1 520 €), combinez 2n jardin/plage + 2n pilotis dans le même hôtel. En Scénarios 2 & 3 (cible ~840 €), prenez 4 nuits plage/charme.',
+      defaultCostByScen: { 1: 1520, 2: 840, 3: 840 },
+      defaultOptByScen: { 1: 'moo_manava', 2: 'moo_tipaniers', 3: 'moo_tipaniers' },
+      options: [
+        {
+          id: 'moo_manava',
+          name: 'Manava Beach Resort & Spa (2n jardin + 2n pilotis ou 4n)',
+          zone: 'Nord-Est · Maharepa',
+          price: 'Pilotis 450–600 € basse / 550–700 € haute',
+          estTotal: 1520,
+          gmaps: 'Manava+Beach+Resort+and+Spa+Moorea',
+          desc: 'Club Moorea Blue Diving directement sur place ! À pied des adresses de Maharepa (Ke’iki, La Grand Voile, Caramel’in, Roulotte Tehanaei). Top pour le Scénario 1 sans changer d’hôtel.'
+        },
+        {
+          id: 'moo_tipaniers',
+          name: 'Hôtel Les Tipaniers / Charme plage Pointe Hauru (4 nuits)',
+          zone: 'Nord-Ouest · Haapiti / Tiahura',
+          price: '~180–240 € / nuit (~840 € les 4n)',
+          estTotal: 840,
+          gmaps: 'Hotel+Les+Tipaniers+Moorea',
+          desc: 'Socle idéal des Scénarios 2 & 3 : plage superbe, club Scubapiti sur place (+ Moorea Fun Dive à côté), kayak vers les motus Tiahura/Fareone et proche Lézard Jaune, Casa Vincenzo & Chez Irène.'
+        },
+        {
+          id: 'moo_hilton',
+          name: 'Hilton Moorea Lagoon Resort & Spa',
+          zone: 'Nord · Entre les baies de Cook et d’Opunohu',
+          price: 'Pilotis 500–900 € (pics 1 240 €)',
+          estTotal: 1680,
+          gmaps: 'Hilton+Moorea+Lagoon+Resort+and+Spa',
+          desc: 'L’un des plus beaux jardins de corail de Moorea sous les pilotis, proche plage de Ta’ahiamanu et Belvédère. Pick-up gratuit assuré par Scubapiti et Moorea Blue Diving.'
+        },
+        {
+          id: 'moo_sofitel',
+          name: 'Sofitel Kia Ora Moorea Beach Resort',
+          zone: 'Nord-Est · Plage de Temae',
+          price: 'Pilotis 600–950 € / nuit',
+          estTotal: 1750,
+          gmaps: 'Sofitel+Kia+Ora+Moorea+Beach+Resort',
+          desc: 'Sur la plus grande plage de sable blanc face à Tahiti, bar pilotis Toatea (requins pointes noires), à 5 min du ferry de Vaiare et de l’aéroport de Temae (Ia Ora Diving sur eDivingPass).'
+        }
+      ]
+    },
+    {
+      id: 'huahine',
+      step: 'Étape 3 · Mer. 26 → Sam. 29 mai 2027',
+      title: 'Huahine — 3 nuits',
+      nights: 3,
+      pillClass: 'huahine',
+      islandStatus: 'Provisoire',
+      advice: '1 seul hôtel pour les 3 nuits (cible dossier : ~720 € soit ~240 €/nuit). Voiture conseillée pour relier Fare, Maeva, Faie et le sud de Huahine Iti.',
+      defaultCostByScen: { 1: 720, 2: 720, 3: 720 },
+      defaultOptByScen: { 1: 'hua_mahana', 2: 'hua_mahana', 3: 'hua_mahana' },
+      options: [
+        {
+          id: 'hua_mahana',
+          name: 'Hôtel Le Mahana Huahine',
+          zone: 'Sud Huahine Iti · Baie d’Avea',
+          price: '191 € (jardin) à 230–275 € (lagon/plage)',
+          estTotal: 720,
+          gmaps: 'Hotel+Le+Mahana+Huahine',
+          desc: 'Plage de sable blanc protégée, jardin de corail au pied des bungalows et excellente table face au coucher de soleil (déjà retenue pour votre dîner J7).'
+        },
+        {
+          id: 'hua_lapita',
+          name: 'Maitai Lapita Village Huahine',
+          zone: 'Nord-Ouest · À 2 pas du village de Fare',
+          price: '~319 € / nuit (~957 € les 3n)',
+          estTotal: 957,
+          gmaps: 'Maitai+Lapita+Village+Huahine',
+          desc: 'Grands bungalows inspirés des fare anciens autour d’un lac fleuri, musée archéologique, plage et proximité immédiate des roulottes/marché de Fare et de l’aéroport.'
+        }
+      ]
+    },
+    {
+      id: 'raiatea',
+      step: 'Étape 4 · Sam. 29 mai → Mar. 1er juin 2027',
+      title: 'Raiatea (& excursion Taha’a) — 3 nuits',
+      nights: 3,
+      pillClass: 'raiatea',
+      islandStatus: 'Provisoire',
+      advice: '1 seul hébergement basé sur Raiatea (cible dossier : ~690 € les 3 nuits) : bien plus économique qu’un motu à Taha’a, tout en visitant Taha’a à la journée en bateau.',
+      defaultCostByScen: { 1: 690, 2: 690, 3: 690 },
+      defaultOptByScen: { 1: 'rai_surmer', 2: 'rai_surmer', 3: 'rai_surmer' },
+      options: [
+        {
+          id: 'rai_surmer',
+          name: 'Pension / Lodge Raiatea sur Mer',
+          zone: 'Raiatea',
+          price: 'dès ~220 € / nuit (~660–690 € les 3n)',
+          estTotal: 690,
+          gmaps: 'Raiatea+sur+Mer+Polynesie',
+          desc: 'Pile dans le budget cible du dossier préparatoire, cadre soigné face au lagon et pratique pour la passe Teavapiti et Taputapuatea.'
+        },
+        {
+          id: 'rai_mahimahi',
+          name: 'Faré Mahi Mahi',
+          zone: 'Raiatea',
+          price: 'dès ~116 € / nuit (~350–420 € les 3n)',
+          estTotal: 390,
+          gmaps: 'Fare+Mahi+Mahi+Raiatea',
+          desc: 'Option charme très douce pour le budget, dégageant ~300 € de marge supplémentaire pour vos restaurants ou surclassements pilotis.'
+        },
+        {
+          id: 'rai_lodge',
+          name: 'Raiatea Lodge Hotel',
+          zone: 'Côte ouest Raiatea (face à Bora Bora)',
+          price: 'jusqu’à ~437 € / nuit',
+          estTotal: 1100,
+          gmaps: 'Raiatea+Lodge+Hotel',
+          desc: 'Belle demeure coloniale avec piscine, parc tropical et table réputée face au lagon.'
+        },
+        {
+          id: 'rai_tahaa_pearl',
+          name: 'Le Taha’a by Pearl Resorts (Hors socle · Prestige)',
+          zone: 'Motu Tautau · Taha’a',
+          price: '1 000–1 800 €/n + 126 €/pers bateau',
+          estTotal: 3250,
+          gmaps: 'Le+Tahaa+by+Pearl+Resorts',
+          desc: 'Relais & Châteaux posé sur le jardin de corail de Tautau face à Bora Bora (incompatible avec l’enveloppe 10 800 € sauf arbitrage majeur).'
+        }
+      ]
+    },
+    {
+      id: 'maupiti',
+      step: 'Étape 5 · Mar. 1er → Ven. 4 juin 2027',
+      title: 'Maupiti — 3 nuits (demi-pension impérative)',
+      nights: 3,
+      pillClass: 'maupiti',
+      islandStatus: 'Provisoire',
+      advice: '1 seule pension familiale en demi-pension obligatoire (aucun hôtel/pilotis sur Maupiti et restaurants fermés le soir). Cible dossier : ~606 € les 3 nuits (+ navette motu ~59 € à deux).',
+      defaultCostByScen: { 1: 606, 2: 606, 3: 606 },
+      defaultOptByScen: { 1: 'mau_paeao', 2: 'mau_paeao', 3: 'mau_paeao' },
+      options: [
+        {
+          id: 'mau_paeao',
+          name: 'Pension Fare Pae Ao (sur motu)',
+          zone: 'Motu · Maupiti',
+          price: '12 000 XPF/pers en demi-pension (~201 €/n à 2)',
+          estTotal: 606,
+          gmaps: 'Pension+Fare+Pae+Ao+Maupiti',
+          desc: 'Référence chiffrée du dossier (603–606 € les 3 nuits repas du soir/petit-déj inclus ; prévoir transfert bateau aéroport-motu 3 500 XPF / ~29 € A/R par personne).'
+        },
+        {
+          id: 'mau_tereia',
+          name: 'Pension sur l’île principale (secteur Tereia / Vaiea)',
+          zone: 'Île centrale · Plage de Tereia',
+          price: 'dès 109 € chambre seule (~190–220 € avec DP)',
+          estTotal: 600,
+          gmaps: 'Plage+Tereia+Maupiti+Pension',
+          desc: 'Permet de partir à pied dès 06h30 au Mont Teurafaatiu et de rayonner librement à vélo sur les 9 km de route côtière.'
+        }
+      ]
+    },
+    {
+      id: 'borabora',
+      step: 'Étape 6 · Ven. 4 → Mar. 8 juin 2027',
+      title: 'Bora Bora — 4 nuits (la seule île où couper 2n + 2n a du sens)',
+      nights: 4,
+      pillClass: 'bora',
+      islandStatus: 'Provisoire',
+      advice: 'Scénario 1 : 4 nuits fixes à Matira (~960 €). Scénario 2 : 2n plage + 2n pilotis au Maitai (~1 580 €, même hôtel = zéro frais transfert !). Scénario 3 : 2n Matira + 2n pilotis 4–5★ sur motu (~2 848 € bateau inclus).',
+      defaultCostByScen: { 1: 960, 2: 1580, 3: 2848 },
+      defaultOptByScen: { 1: 'bor_matira4', 2: 'bor_maitai_split', 3: 'bor_motu_split' },
+      options: [
+        {
+          id: 'bor_matira4',
+          name: '4 nuits fixes Île principale · Secteur Matira (Scénario 1)',
+          zone: 'Pointe Matira (Oa Oa Lodge, Temanuata ou Maitai plage)',
+          price: '150–350 € / nuit (~960 € les 4n)',
+          estTotal: 960,
+          gmaps: 'Plage+de+Matira+Bora+Bora',
+          desc: 'Navette bateau Air Tahiti gratuite jusqu’à Vaitape, accès direct à la plage de Matira, snacks et tour de l’île sans payer de bateau-navette d’hôtel.'
+        },
+        {
+          id: 'bor_maitai_split',
+          name: 'Combo Maitai Polynesia : 2n vue lagon + 2n Pilotis (Scénario 2)',
+          zone: 'Sud Île principale · Près de Matira',
+          price: '2n plage (~480 €) + 2n pilotis (450–750 €/n)',
+          estTotal: 1580,
+          gmaps: 'Hotel+Maitai+Polynesia+Bora+Bora',
+          desc: 'Zéro changement d’établissement (l’hôtel transfère juste vos sacs au bungalow sur pilotis à J17 !) et zéro navette motu payante. Privilégier les tarifs repas inclus.'
+        },
+        {
+          id: 'bor_motu_split',
+          name: 'Split 2n Matira + 2n Motu 4–5★ (Le Bora Bora by Pearl ou IC Le Moana)',
+          zone: 'Matira puis Motu Tevairoa (Pearl) ou Pointe Matira (IC)',
+          price: '2n Matira (480 €) + 2n Pilotis 4–5★ (~2 200 € + 168 € bateau)',
+          estTotal: 2848,
+          gmaps: 'Le+Bora+Bora+by+Pearl+Resorts',
+          desc: 'Le grand final carte postale face au Mont Otemanu pour les 2 dernières nuits à Bora Bora (Scénario 3 : rentre dans les 10 800 € en arbitrant l’hélicoptère).'
+        },
+        {
+          id: 'bor_ultraluxe',
+          name: 'Palaces Motu 5★ (Conrad / Four Seasons / St. Regis · Hors budget)',
+          zone: 'Motus privés Bora Bora',
+          price: '1 500–3 800 €+/nuit + jusqu’à 151 € A/R/pers bateau',
+          estTotal: 4500,
+          gmaps: 'Conrad+Bora+Bora+Nui',
+          desc: 'Repère prestige du dossier : dépasse l’enveloppe terrain de 10 800 € même sur 2 nuits (+ taxes ~18 % et restauration captive sur motu).'
+        }
+      ]
+    },
+    {
+      id: 'tahiti_retour',
+      step: 'Étape 7 · Mar. 8 → Jeu. 10 juin 2027',
+      title: 'Tahiti (fin de séjour) — 2 nuits',
+      nights: 2,
+      pillClass: 'tahiti',
+      islandStatus: 'Provisoire',
+      advice: 'Gardez 1 seul hôtel pour ces 2 dernières nuits près de Papeete / Faa’a (~440 €) : vous rayonnez vers Teahupo’o (J19) et Tetiaroa (J20) sans refaire les valises avant le réveil à 04h30 pour AF019 (07h40).',
+      defaultCostByScen: { 1: 440, 2: 440, 3: 440 },
+      defaultOptByScen: { 1: 'tah2_papeete', 2: 'tah2_papeete', 3: 'tah2_papeete' },
+      options: [
+        {
+          id: 'tah2_papeete',
+          name: '2 nuits fixes secteur Papeete / Faa’a (~10 min aéroport)',
+          zone: 'Entre Marina de Papeete et Aéroport Faa’a',
+          price: '~220 € / nuit (~440 € les 2n)',
+          estTotal: 440,
+          gmaps: 'Hotels+Faaa+Papeete+Tahiti',
+          desc: 'Emplacement stratégique : à 5–10 min du quai de Papeete pour l’embarquement catamaran Tetiaroa à 07h00 le 9 juin, et à 10 min du Terminal 1 le 10 juin à 05h15.'
+        }
+      ]
+    }
+  ];
+
+  function getStageState(stage) {
+    const scen = appState.budgetScenario || 1;
+    const saved = (appState.hotels && appState.hotels[stage.id]) || {};
+    return {
+      selectedOpt: saved.selectedOpt || stage.defaultOptByScen[scen] || stage.options[0].id,
+      status: ['todo', 'quote', 'booked'].includes(saved.status) ? saved.status : 'todo',
+      cost: (saved.cost !== undefined && saved.cost !== '') ? saved.cost : '',
+      ref: saved.ref || ''
+    };
+  }
+
+  function computeHotelsTotals() {
+    const scen = appState.budgetScenario || 1;
+    let bookedStages = 0;
+    let bookedNights = 0;
+    let estimatedSum = 0;
+
+    HOTEL_STAGES.forEach(st => {
+      const stState = getStageState(st);
+      if (stState.status === 'booked') {
+        bookedStages++;
+        bookedNights += st.nights;
+      }
+      const typed = parseFloat(stState.cost);
+      if (Number.isFinite(typed) && typed >= 0) {
+        estimatedSum += typed;
+      } else if (appState.hotels && appState.hotels[st.id] && appState.hotels[st.id].selectedOpt) {
+        const opt = st.options.find(o => o.id === stState.selectedOpt);
+        estimatedSum += opt ? opt.estTotal : (st.defaultCostByScen[scen] || 0);
+      } else {
+        estimatedSum += (st.defaultCostByScen[scen] || 0);
+      }
+    });
+
+    return { bookedStages, bookedNights, estimatedSum, targetSum: HOTEL_SCENARIO_TARGETS[scen] || 5156 };
+  }
+
+  function renderHotelsSection() {
+    const totals = computeHotelsTotals();
+    document.querySelectorAll('[data-nav-count="hotels"]').forEach(el => {
+      el.textContent = totals.bookedStages + '/' + HOTEL_STAGES.length;
+    });
+
+    const host = document.getElementById('hotels-stages-list');
+    if (!host) return;
+
+    const scen = appState.budgetScenario || 1;
+    const scenInfo = BUDGET_SCENARIOS[scen] || BUDGET_SCENARIOS[1];
+
+    const elBooked = document.getElementById('hkpi-booked');
+    const elNights = document.getElementById('hkpi-nights');
+    const elTarget = document.getElementById('hkpi-target');
+    const elScenLbl = document.getElementById('hkpi-scen-lbl');
+    const elCurr = document.getElementById('hkpi-current');
+    const elDelta = document.getElementById('hkpi-delta');
+
+    if (elBooked) elBooked.textContent = totals.bookedStages + ' / ' + HOTEL_STAGES.length + ' étapes';
+    if (elNights) elNights.textContent = totals.bookedNights + ' / 20 nuits confirmées';
+    if (elTarget) elTarget.textContent = fmtEur(totals.targetSum);
+    if (elScenLbl) elScenLbl.textContent = scenInfo.name;
+    if (elCurr) elCurr.textContent = fmtEur(totals.estimatedSum);
+    if (elDelta) {
+      const diff = totals.targetSum - totals.estimatedSum;
+      if (Math.abs(diff) < 5) elDelta.textContent = 'Aligné sur l’enveloppe hébergement du scénario';
+      else if (diff > 0) elDelta.textContent = '+' + fmtEur(diff) + ' d’économie face à la cible hébergement';
+      else elDelta.textContent = fmtEur(Math.abs(diff)) + ' au-dessus de la cible hébergement';
+    }
+
+    // Preserve focus if user is currently typing inside cost or ref input
+    const activeEl = document.activeElement;
+    if (activeEl && host.contains(activeEl) && activeEl.tagName === 'INPUT') {
+      return;
+    }
+
+    let html = '';
+    HOTEL_STAGES.forEach(st => {
+      const stState = getStageState(st);
+      const isBooked = stState.status === 'booked';
+      const optChosen = st.options.find(o => o.id === stState.selectedOpt) || st.options[0];
+      const placeholderCost = optChosen ? optChosen.estTotal : st.defaultCostByScen[scen];
+
+      let optsHtml = '';
+      st.options.forEach(opt => {
+        const sel = opt.id === stState.selectedOpt;
+        optsHtml +=
+          '<div class="hopt-card' + (sel ? ' selected' : '') + '">' +
+            '<div>' +
+              '<div class="hopt-top">' +
+                '<b>' + escapeHtml(opt.name) + '</b>' +
+                '<span class="hopt-price">' + escapeHtml(opt.price) + '</span>' +
+              '</div>' +
+              '<div class="hopt-zone">' + escapeHtml(opt.zone) + '</div>' +
+              '<p class="hopt-desc">' + escapeHtml(opt.desc) + '</p>' +
+            '</div>' +
+            '<div class="hopt-foot">' +
+              '<button type="button" class="hopt-pick" data-pick-hotel="' + st.id + ':' + opt.id + '">' +
+                (sel ? '★ Option retenue' : 'Choisir cette option') +
+              '</button>' +
+              '<a class="resto-gmap-link" href="https://www.google.com/maps/search/?api=1&amp;query=' + opt.gmaps + '" target="_blank" rel="noopener">📍 Google Maps ↗</a>' +
+            '</div>' +
+          '</div>';
+      });
+
+      html +=
+        '<article class="hstage-card' + (isBooked ? ' is-booked' : '') + '" id="hstage-' + st.id + '">' +
+          '<div class="hstage-head">' +
+            '<div>' +
+              '<div class="day-meta">' +
+                '<span class="pill ' + st.pillClass + '">' + escapeHtml(st.step) + '</span>' +
+                '<span class="stay-pill' + (st.id === 'moorea' ? ' confirmed' : '') + '">' + escapeHtml(st.islandStatus) + '</span>' +
+              '</div>' +
+              '<h3>' + escapeHtml(st.title) + '</h3>' +
+              '<div class="hstage-sub">' + escapeHtml(st.advice) + '</div>' +
+            '</div>' +
+            '<div class="hstatus-group" role="group" aria-label="Statut réservation">' +
+              '<button type="button" class="hstatus-btn' + (stState.status === 'todo' ? ' on' : '') + '" data-set-hstatus="' + st.id + ':todo" data-hstatus-val="todo">À choisir</button>' +
+              '<button type="button" class="hstatus-btn' + (stState.status === 'quote' ? ' on' : '') + '" data-set-hstatus="' + st.id + ':quote" data-hstatus-val="quote">Devis Lune de miel</button>' +
+              '<button type="button" class="hstatus-btn' + (stState.status === 'booked' ? ' on' : '') + '" data-set-hstatus="' + st.id + ':booked" data-hstatus-val="booked">✓ Réservé</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="hoptions-grid">' + optsHtml + '</div>' +
+          '<div class="hstage-tracker">' +
+            '<div class="htrack-field">' +
+              '<label for="hcost-' + st.id + '">Coût total étape (€)</label>' +
+              '<input id="hcost-' + st.id + '" type="number" inputmode="decimal" data-hotel-cost="' + st.id + '" placeholder="Estimé : ' + placeholderCost + ' €" value="' + escapeHtml(stState.cost) + '">' +
+            '</div>' +
+            '<div class="htrack-field">' +
+              '<label for="href-' + st.id + '">Hôtel confirmé, offre Lune de miel &amp; n° de réservation</label>' +
+              '<input id="href-' + st.id + '" type="text" data-hotel-ref="' + st.id + '" placeholder="Ex : Devis demandé avec certificat mariage, réf #…, demi-pension incluse…" value="' + escapeHtml(stState.ref) + '">' +
+            '</div>' +
+          '</div>' +
+        '</article>';
+    });
+    host.innerHTML = html;
+  }
+
+  function initHotelsControls() {
+    document.addEventListener('click', (e) => {
+      const pickBtn = e.target.closest('[data-pick-hotel]');
+      if (pickBtn) {
+        const [stageId, optId] = pickBtn.dataset.pickHotel.split(':');
+        if (!appState.hotels) appState.hotels = {};
+        appState.hotels[stageId] = Object.assign({}, appState.hotels[stageId] || {}, { selectedOpt: optId });
+        persistFromUserAction();
+        renderAll();
+        showToast('Option hébergement sélectionnée !');
+        return;
+      }
+
+      const stBtn = e.target.closest('[data-set-hstatus]');
+      if (stBtn) {
+        const [stageId, statusVal] = stBtn.dataset.setHstatus.split(':');
+        if (!appState.hotels) appState.hotels = {};
+        appState.hotels[stageId] = Object.assign({}, appState.hotels[stageId] || {}, { status: statusVal });
+        persistFromUserAction();
+        renderAll();
+        if (statusVal === 'booked') showToast('Étape marquée comme réservée ✓');
+      }
+    });
+
+    document.addEventListener('input', (e) => {
+      const t = e.target;
+      if (!(t instanceof HTMLInputElement)) return;
+      if (t.dataset.hotelCost) {
+        const stageId = t.dataset.hotelCost;
+        if (!appState.hotels) appState.hotels = {};
+        appState.hotels[stageId] = Object.assign({}, appState.hotels[stageId] || {}, { cost: t.value });
+        persistFromUserAction();
+        renderHotelsSection();
+      } else if (t.dataset.hotelRef) {
+        const stageId = t.dataset.hotelRef;
+        if (!appState.hotels) appState.hotels = {};
+        appState.hotels[stageId] = Object.assign({}, appState.hotels[stageId] || {}, { ref: t.value });
+        persistFromUserAction();
+      }
+    });
+  }
+
   // --- Master Render ---
   function renderAll() {
     paintChecklist('reserver', 'data-k', 'resa', 'chkbar', 'chkcount');
@@ -2221,6 +2672,7 @@
     highlightActiveDeadlines();
     paintMemos();
     paintBudgetAndArbitrages();
+    renderHotelsSection();
     applyProgrammeFilters();
     updateHeroStats();
   }
@@ -2232,6 +2684,7 @@
     initToolsDrawer();
     initChecklistsAndMemos();
     initBudgetControls();
+    initHotelsControls();
     initProgrammeControls();
     initMap();
     initTabsIfSinglePage();
