@@ -1316,6 +1316,8 @@ h2 {
 .pill.raiatea { background: #e9eff7; color: #3d6392; }
 .pill.maupiti { background: #fbeee7; color: #b45b3e; }
 .pill.bora { background: #fdf0e3; color: #b07a2c; }
+.pill.rangiroa { background: #e3f4fa; color: #0a6c8c; }
+.pill.fakarava { background: #fcebf1; color: #a63a64; }
 .pill.retour { background: #eee9f3; color: #6a5086; }
 .date { font-size: 12px; color: var(--ink-light); }
 .day h3 { font-size: 20px; margin-top: 4px; }
@@ -1857,6 +1859,127 @@ footer a { color: var(--ink-light); }
   cursor: pointer;
 }
 #pwerr { color: #ffd5c7; font-size: 13px; margin: 10px 0 0; min-height: 18px; }
+
+
+/* --- v9 Booking Progress Board & Enhanced Programme Type Cards --- */
+.booking-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 0 0 18px;
+}
+.bboard-col {
+  background: #fff;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+.bboard-col.booked {
+  border-left: 4px solid #2b8a57;
+  background: #f5fbf7;
+}
+.bboard-col.pending {
+  border-left: 4px solid #c97d26;
+  background: #fffaf2;
+}
+.bboard-col.decide {
+  border-left: 4px solid var(--teal);
+  background: #f4f9f9;
+}
+.bboard-head {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.bboard-col.booked .bboard-head { color: #1f6d43; }
+.bboard-col.pending .bboard-head { color: #9c5b11; }
+.bboard-col.decide .bboard-head { color: var(--teal-dark); }
+.bboard-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+.bboard-list li {
+  padding: 5px 0;
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.08);
+}
+.bboard-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.bboard-list b { color: var(--ink); }
+.call-pill {
+  display: inline-block;
+  background: #fbebd2;
+  color: #874b08;
+  font-weight: 700;
+  font-size: 11.5px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+.hstage-card.is-quote {
+  border-color: #dfb47c;
+  box-shadow: 0 3px 14px rgba(201, 125, 38, 0.08);
+}
+.stay-pill.booked, .istatus.booked {
+  background: #dff3e7;
+  color: #1c6b40;
+  font-weight: 700;
+}
+.stay-pill.quote, .istatus.quote {
+  background: #fcecd5;
+  color: #96560e;
+  font-weight: 700;
+}
+.stay-pill.todo, .istatus.todo {
+  background: #e7f2f2;
+  color: #0b6063;
+  font-weight: 700;
+}
+.icard.status-booked { border-left: 4px solid #2b8a57; }
+.icard.status-quote { border-left: 4px solid #c97d26; }
+.icard.status-todo { border-left: 4px solid var(--teal); }
+.icard-focus {
+  margin: 6px 0 8px !important;
+  font-weight: 600;
+  color: var(--ink) !important;
+}
+.icard-prog-list {
+  margin: 0 0 9px;
+  padding-left: 17px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+.icard-prog-list li { margin-bottom: 4px; }
+.icard-prog-list b { color: var(--teal-dark); }
+.icard-prac {
+  font-size: 12px;
+  color: var(--ink-light);
+  background: #faf7f0;
+  border: 1px solid #ece4d3;
+  border-radius: 9px;
+  padding: 7px 10px;
+  margin-bottom: 10px;
+}
+.icard-actions-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.icard-action.secondary {
+  color: #8c5615;
+}
+@media (max-width: 820px) {
+  .booking-board { grid-template-columns: 1fr; }
+}
 
 /* --- Responsive Breakpoints --- */
 @media (min-width: 720px) {
