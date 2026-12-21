@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hôtels à réserver · Lune de miel en Polynésie 2027</title>
-  <meta name="description" content="Suivi des hôtels réservés, devis en attente et options Lonely Planet pour nos 20 nuits en Polynésie (Moorea, Raiatea, Bora Bora, Rangiroa, Fakarava, Tahiti).">
+  <title>Hôtels encore à choisir & Cartes · Lune de miel en Polynésie 2027</title>
+  <meta name="description" content="Cartes interactives par île et fiches comparatives des hôtels encore à choisir pour nos 20 nuits en Polynésie.">
   <meta name="theme-color" content="#052f33">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.svg">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body data-page="hotels">
 <div id="gate">
@@ -32,8 +33,8 @@
         <span id="offline-status-text">Hors-ligne prêt ✓</span>
       </button>
     </div>
-    <h1 id="hero-title">Hôtels à réserver</h1>
-    <p class="sub" id="hero-sub">Vos 20 nuits île par île : options repérées, règle d’un seul hôtel par île, arbitrages pilotis et suivi des devis.</p>
+    <h1 id="hero-title">Hôtels encore à choisir</h1>
+    <p class="sub" id="hero-sub">Cartes interactives par île et fiches comparatives (mise à jour du 21 décembre 2026).</p>
     <div class="stats">
       <div class="stat clickable" id="stat-countdown" title="Aller au programme">
         <b id="stat-countdown-val">21 jours</b>
@@ -57,10 +58,10 @@
 <nav class="topnav" aria-label="Navigation principale">
   <div class="wrap">
     <div class="nav-links">
-      <a href="index.html" class="nav-link">À réserver<span class="nav-badge" data-nav-count="resa">0/20</span></a>
-      <a href="hotels.html" class="nav-link active">Hôtels<span class="nav-badge" data-nav-count="hotels">0/6</span></a>
-      <a href="programme.html" class="nav-link">Carte & programme</a>
-      <a href="savoir.html" class="nav-link">À savoir & budget<span class="nav-badge" data-nav-count="buy">0/20</span></a>
+      <a href="programme.html" class="nav-link">Programme (J1–J21)</a>
+      <a href="hotels.html" class="nav-link active">Hôtels & Cartes<span class="nav-badge" data-nav-count="hotels">2/6</span></a>
+      <a href="index.html" class="nav-link">À réserver<span class="nav-badge" data-nav-count="resa">2/20</span></a>
+      <a href="savoir.html" class="nav-link">Budget & Infos<span class="nav-badge" data-nav-count="buy">0/20</span></a>
       <a href="bagage.html" class="nav-link">Bagage<span class="nav-badge" data-nav-count="bag">0/15</span></a>
     </div>
     <button type="button" class="tools-toggle" id="tools-toggle-btn" data-toggle-tools="1">
@@ -120,75 +121,47 @@
   </div>
 </div>
 <main class="wrap">
-<section id="hotels-sec">
-  <div class="eyebrow">Hébergements · 20 nuits sur 6 étapes · Mis à jour le 21 déc. 2026</div>
-  <h2>Hôtels réservés, devis en attente &amp; arbitrages</h2>
-  <p class="lead">Vos <b>8 nuits dans les Tuamotu</b> sont déjà sécurisées en annulable (<i>Rangiroa Reef Lodge</i> + <i>Takava Lodge</i>) et le devis <b>Pearl Resorts (-25 % Island Dream)</b> est envoyé. Suivez ci-dessous vos appels à passer entre <b>19h30 et 21h30 (heure de France)</b>, vos relances et l’impact direct sur le plafond de 10 800 €.</p>
+<div class="island-jump-bar" id="hotels-island-nav" role="navigation" aria-label="Accès rapide aux hôtels par île">
+  <div class="ijump-pills">
+    <a href="#hstage-moorea" class="ijump-btn active" data-hotel-jump="moorea">🟠 Moorea <small>4n</small></a>
+    <a href="#hstage-raiatea" class="ijump-btn" data-hotel-jump="raiatea">🔴 Raiatea <small>3n · appel 22/12</small></a>
+    <a href="#hstage-borabora" class="ijump-btn" data-hotel-jump="borabora">🟡 Bora-Bora <small>3n · devis</small></a>
+    <a href="#hstage-fakarava" class="ijump-btn" data-hotel-jump="fakarava">🟢 Fakarava <small>5n · tampon + pistes</small></a>
+    <a href="#hstage-tahiti_retour" class="ijump-btn" data-hotel-jump="tahiti_retour">🟡 Tahiti <small>2n · devis</small></a>
+    <a href="#hstage-rangiroa" class="ijump-btn" data-hotel-jump="rangiroa">✓ Rangiroa <small>387 €</small></a>
+  </div>
+  <div class="ijump-tools">
+    <button type="button" class="chip-btn mini on" data-hfilter="pending">À choisir (5 îles)</button>
+    <button type="button" class="chip-btn mini" data-hfilter="all">Toutes (6)</button>
+  </div>
+</div>
 
+<section id="hotels-sec" style="padding-top:4px">
   <div class="hotel-kpi-banner">
     <div class="hkpi">
-      <span>Avancement réservations</span>
-      <b id="hkpi-booked">2 / 6 étapes réservées</b>
-      <small id="hkpi-nights">8 / 20 nuits sécurisées · 3 en devis/attente (8n)</small>
+      <span>Statut hébergements</span>
+      <b id="hkpi-booked">2 / 6 étapes sécurisées</b>
+      <small id="hkpi-nights">8 / 20 nuits sécurisées · 3 en devis/appel (8n)</small>
     </div>
     <div class="hkpi">
       <span>Cible logement (Scénario actif)</span>
-      <b id="hkpi-target">5 914 €</b>
-      <small id="hkpi-scen-lbl">1 · Fare Tiaia + Pilotis Maitai</small>
+      <b id="hkpi-target">5 359 €</b>
+      <small id="hkpi-scen-lbl">1 · Temanoha + Maitai Pilotis std</small>
     </div>
     <div class="hkpi">
-      <span>Total logement estimé / saisi</span>
-      <b id="hkpi-current">5 914 €</b>
-      <small id="hkpi-delta">Total terrain estimé : 10 264 € (+536 € sous les 10 800 €)</small>
-    </div>
-  </div>
-
-  <div class="booking-board">
-    <div class="bboard-col booked">
-      <div class="bboard-head"><span>✓ Déjà réservés (annulables)</span><span>8 / 20 nuits</span></div>
-      <ul class="bboard-list">
-        <li><b>Rangiroa (31 mai–3 juin · 3n) :</b> <b>Rangiroa Reef Lodge</b> — <b>387 €</b> (studio 25 m² climatisé, annulable 30/05/2027, <b>espèces sur place</b>, repas en sus).</li>
-        <li><b>Fakarava Nord (3–8 juin · 5n) :</b> <b>Takava Lodge</b> — <b>~971 €</b> en tampon annulable (plage privée, clim, PDJ &amp; vélos gratuits).</li>
-      </ul>
-    </div>
-    <div class="bboard-col pending">
-      <div class="bboard-head"><span>⏳ Devis &amp; appels à passer</span><span class="call-pill">📞 19h30–21h30 FR</span></div>
-      <ul class="bboard-list">
-        <li><b>Pearl Resorts (-25 % Island Dream) :</b> mail envoyé à <i>reservations@pearlresorts.com</i> (<b>Le Bora Bora</b> 2n/3n pilotis + <b>Le Tahiti</b> 1n/2n).</li>
-        <li><b>Raiatea (25–28 mai · 3n) :</b> appeler <b>Sunset Beach Motel</b> au <b>+689 40 66 33 47</b> (~830 € HS, lun–ven 19h30–21h30) ou <i>Atiapiti</i> (~894 €).</li>
-        <li><b>Fakarava DP :</b> appeler <b>Havaiki</b> au <b>+689 40 93 40 15</b> ; relancer <b>Fafapiti</b> (~1 383 € DP) du <b>16 au 20 janv.</b> (fermé jusqu’au 15/01).</li>
-      </ul>
-    </div>
-    <div class="bboard-col decide">
-      <div class="bboard-head"><span>⚖️ À trancher &amp; vigilance vols</span><span>4 nuits + Faa’a</span></div>
-      <ul class="bboard-list">
-        <li><b>Moorea (21–25 mai · 4n) :</b> <b>Village Temanoha (580 €)</b> si Pearl retenu à Bora, ou <b>Fare Tiaia Beach (1 288 €)</b> si Maitai / Matira (vérifier pénalités J-90 !).</li>
-        <li><b>Tahiti 9–10 juin :</b> <i>Tahiti Airport Motel</i> (~119 €) ou <i>Fare Suisse</i> (~99 €) si 1 seule nuit Pearl à Arue.</li>
-        <li><b>Air Tahiti été 2027 :</b> non publié (&gt; fin mars 2027) → <b>tout garder 100 % annulable !</b></li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="hotel-rule-box">
-    <b class="rule-title">Règles d’or réservations 2027 : 100 % annulable, 1 adresse par île &amp; numéros Lonely Planet</b>
-    <div>Avant de valider un acompte ou un changement d’adresse, gardez ces deux garde-fous vérifiés :</div>
-    <div class="hotel-rule-grid">
-      <div class="hrule-col">
-        <b>🛡️ Tout garder annulable jusqu’aux vols Air Tahiti été 2027 :</b> le programme d’Air Tahiti s’arrête pour l’instant à fin mars 2027 et le <b>Pass Fenua 4 îles</b> est non modifiable une fois émis. Évitez tout tarif non remboursable (attention notamment aux pénalités dès J-90 de la grille directe de <i>Fare Tiaia Beach</i> !).
-      </div>
-      <div class="hrule-col">
-        <b>★ Numéros de bungalows Lonely Planet &amp; adresses fermées :</b> demander les <b>n°1 ou n°6</b> au <i>Village Temanuata</i> (seuls sur plage), un des <b>5 bungalows plage</b> chez <i>Atiapiti</i>, un des <b>3 vue lagon</b> à <i>Opoa Beach</i> ou un <b>Pilotis Premium</b> au <i>Maitai Bora</i>. Écarter <i>Kia Ora Rangiroa</i>, <i>IC Thalasso</i> et <i>Sofitel Bora</i> (fermés).
-      </div>
+      <span>Total logement simulé</span>
+      <b id="hkpi-current">5 359 €</b>
+      <small id="hkpi-delta">Budget sur place : 9 709 € (+1 091 € vs 10 800 €)</small>
     </div>
   </div>
 
   <div id="hotels-stages-list"></div>
 </section>
 <div class="pagenav">
-  <a href="index.html"><b>À réserver</b><span>Les 20 réservations et arbitrages</span></a>
-  <a href="programme.html"><b>Carte & programme</b><span>Parcours des 6 îles et 21 journées détaillées</span></a>
-  <a href="savoir.html"><b>À savoir & budget</b><span>Scénarios EUR/XPF, pratique et achats</span></a>
-  <a href="bagage.html"><b>Check-list bagage</b><span>Cabine 5 kg, soute 23 kg, sac plongée</span></a>
+  <a href="programme.html"><b>Programme (J1–J21)</b><span>Planning visuel anti-rush avec accès par île et filtres temps forts</span></a>
+  <a href="index.html"><b>À réserver</b><span>Appels du mar. 22 déc. (19h30–21h30), devis Pearl et verrou Air Tahiti</span></a>
+  <a href="savoir.html"><b>Budget & Infos</b><span>Matrice actualisée vs 10 800 €, tables Moorea, plongée et achats</span></a>
+  <a href="bagage.html"><b>Check-list bagage</b><span>Sac souple 23 kg, cabine 5 kg, La Rosée et équipement lagon</span></a>
 </div>
 </main>
 <footer>
@@ -197,6 +170,7 @@
   </div>
 </footer>
 <div id="toast-msg" class="toast-msg" role="status" aria-live="polite"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

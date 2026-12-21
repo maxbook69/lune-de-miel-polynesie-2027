@@ -176,328 +176,277 @@
   const BASE_COUNTS = { resa: 20, buy: 20, bag: 15 };
 
   const BUDGET_SCENARIOS = {
-    1: { name: '1 · Fare Tiaia + Pilotis Maitai', total: 10264, margin: 536, desc: 'Fare Tiaia Beach (1 288 €) + 2n Pilotis Maitai Bora (2 030 €) + Reef Lodge (✓) + Takava (✓) + hélico 20 min & Tetiaroa.' },
-    2: { name: '2 · Temanoha + Pearl 5★ (-25 %)', total: 10686, margin: 114, desc: 'Village Temanoha (580 €) + 2n Pilotis Le Bora Bora Pearl -25 % (3 160 €) + Le Tahiti -25 % + Reef Lodge (✓) & Takava (✓).' },
-    3: { name: '3 · Confort Plage (hors pilotis)', total: 8984, margin: 1816, desc: 'Fare Tiaia Beach (1 288 €) + 3n Matira Bora (750 €) + Reef Lodge (✓) & Takava (✓) — ou 8 276 € (+2 524 €) avec Temanoha !' }
+    1: { name: '1 · Temanoha + Maitai Pilotis std', total: 9709, margin: 1091, desc: 'Temanoha (580 €) + 2n Maitai Pilotis std (2 233 €) + 1n île (272 €) + base autres îles (2 274 €) + hors logement (4 350 €).' },
+    2: { name: '2 · Temanoha + Pearl 5★ (-25 %)', total: 10364, margin: 436, desc: 'Temanoha (580 €) + Bora Pearl -25 % estimé (3 160 € avec 1n île) + base autres îles (2 274 €) + hors logement (4 350 €).' },
+    3: { name: '3 · Fare Tiaia + Maitai Pilotis std', total: 10417, margin: 383, desc: 'Fare Tiaia Beach (1 288 €) + 2n Maitai Pilotis std (2 233 €) + 1n île (272 €) + base autres îles (2 274 €) + hors logement (4 350 €).' }
   };
   const DIVE_OPTIONS = {
-    'A': { name: 'Option A · 5 plongées/pers', cost: 746, detail: '1 Pass Te Moana (10 pl. concentrées sur Tiputa, Garuae & Tumakohua)' },
-    'B': { name: 'Option B · 7–8 plongées/pers', cost: 1173, detail: 'Pass Te Moana (746 €) + appoint 4–6 pl. (échauffement Moorea + passes Tuamotu)' },
-    'C': { name: 'Option C · 10 plongées/pers', cost: 1492, detail: '2 × Pass Te Moana (20 plongées : Moorea + Tiputa + 4 pl. Garuae + 4 pl. Tumakohua)' }
+    'A': { name: 'Option A · 1 Pass Te Moana (10 pl.)', cost: 746, detail: '10 plongées à deux concentrées sur Rangiroa (Tiputa) & Fakarava (Garuae, Tumakohua)' },
+    'B': { name: 'Option B · 14–15 plongées à deux', cost: 1173, detail: 'Pass Te Moana (746 €) + appoint 4–5 plongées aux Tuamotu' },
+    'C': { name: 'Option C · 2 Pass Te Moana (20 pl.)', cost: 1492, detail: '20 plongées à deux (10 plongées/pers. sur Tiputa, Garuae & Tumakohua)' }
   };
-  const PASS_AIR_TAHITI_EUR = 1460; // Pass Fenua 4 îles basse saison (~730 € × 2)
+  const PASS_AIR_TAHITI_EUR = 1460; // Pass Fenua 4 îles basse saison (730 € × 2)
 
-  // Verified island coordinates & Société + Tuamotu circuit metadata
   const ESCALES = [
     {
-      key: 'Moorea',
-      labelDir: 'dir-sw',
-      step: 1,
-      status: '⚖️ 2 finalistes : Temanoha (580 €) vs Fare Tiaia (1 288 €)',
-      label: '1 · Moorea',
-      nights: '4 nuits',
-      dates: 'Ven. 21 → Mar. 25 mai (J1–J5)',
-      color: '#2f7d4f',
-      lat: -17.5333,
-      lng: -149.8333,
-      zoom: 11,
-      transport: 'Arrivée AF026 (21 mai 05h30) → taxi port + ferry piéton Aremiti / Vaeara’i / Tauati (30–55 min) · Voiture prise à Vaiare & rendue à Temae J5',
-      highlights: 'Vallée d’Opunohu (Te Fare Natura, Lycée agricole, marae, Col des 3 Pinus), Toatea & Temae, Vaapiti / Captain Taina, Coco Beach, Montagne Magique & Lézard Jaune.',
-      vigilance: 'Route des Ananas exclue par les loueurs ! Permis physique original obligatoire. Vérifier conditions « Offre flexible » de Fare Tiaia (pénalités J-90 en direct).'
+      key: 'Moorea', labelDir: 'dir-sw', step: 1,
+      status: '🟠 Trio à départager : Temanoha (580 €), Fare Tiaia (1 288 €), Fare Oaoa',
+      label: '1 · Moorea', nights: '4 nuits', dates: 'Ven. 21 → Mar. 25 mai (J1–J4)', color: '#2f7d4f',
+      lat: -17.5333, lng: -149.8333, zoom: 11,
+      transport: 'Arrivée AF026 05h30 → ferry piéton (30–50 min) · Voiture prise à Vaiare & rendue à Temae J5',
+      highlights: 'Trois Pinus (~9h30), paréo Pareomana, plage Ta’ahiamanu, sortie Captain Taina (9h30/12h30) ou kayaks Tipaniers, plage Temae, massage Aux Colorées & Coco Beach.',
+      vigilance: 'Rythme 100 % Cool. Route des Ananas exclue par les loueurs ; permis physique original obligatoire ; réserver Coco Beach des mois à l’avance.'
     },
     {
-      key: 'Raiatea',
-      labelDir: 'dir-sw',
-      step: 2,
-      status: '📞 À appeler : Sunset Beach (+689 40 66 33 47 · ~830 €) ou Atiapiti',
-      label: '2 · Raiatea & Taha’a',
-      nights: '3 nuits',
-      dates: 'Mar. 25 → Ven. 28 mai (J5–J8)',
-      color: '#3d6392',
-      lat: -16.7333,
-      lng: -151.4333,
-      zoom: 10,
-      transport: 'Vol 1 Pass Fenua : Moorea → Raiatea (< 1er juin = tarif basse saison verrouillé ~1 460 € à deux) · Excursion bateau A/R Taha’a · Vol 2 Bora J8',
-      highlights: 'Kayak rivière Faaroa (Are Tour), ferme familiale Vairua Perles (~2× moins chère que Bora), Marae Taputapuatea (UNESCO) et journée Taha’a (Vallée de la Vanille + Pari Pari + jardin de corail).',
-      vigilance: 'Appeler Sunset Beach entre 19h30 et 21h30 (FR) lun–ven ; fin mai = haute saison sur plusieurs grilles. Toutes les fermes perlières sont ouvertes du mardi au vendredi.'
+      key: 'Raiatea', labelDir: 'dir-sw', step: 2,
+      status: '🔴 Appel mar. 22 déc. : Sunset Beach (+689 40 66 33 47) + Plans B ~540–668 €',
+      label: '2 · Raiatea & Taha’a', nights: '3 nuits', dates: 'Mar. 25 → Ven. 28 mai (J5–J7)', color: '#3d6392',
+      lat: -16.7333, lng: -151.4333, zoom: 10,
+      transport: 'Vol 1 Pass Fenua (< 1er juin = tarif bas) · Journée bateau Taha’a J7 (~8h15, Tôt #1)',
+      highlights: 'Marae Taputapuatea (UNESCO), kayak rivière Faaroa (~9h30), ferme Vairua Perles (lun–ven) et journée Taha’a (jardin de corail, Vallée de la Vanille, perles & Pari Pari).',
+      vigilance: 'Appeler Sunset Beach mar. 22 déc. (19h30–21h30 FR). Plans B annulables : Fare Oviri (~572 €), Te Fare Manulani (~540 €), Raiatea Sur Mer (~668 €).'
     },
     {
-      key: 'Bora Bora',
-      labelDir: 'dir-n',
-      step: 3,
-      status: '✉️ Devis Pearl (-25 %) envoyé · Maitai ou Matira en plan B',
-      label: '3 · Bora Bora',
-      nights: '3 nuits',
-      dates: 'Ven. 28 → Lun. 31 mai (J8–J11)',
-      color: '#b07a2c',
-      lat: -16.5033,
-      lng: -151.7417,
-      zoom: 11,
-      transport: 'Vol 2 Pass Fenua : Raiatea → Bora Bora (20 min, navette bateau Air Tahiti Vaitape incluse ; bateau motu ~168 € A/R pour 2 si Pearl)',
-      highlights: 'Plage de Matira, 2 nuits pilotis (Le Bora Bora by Pearl -25 % ou Maitai Pilotis Premium), raies mantas d’Anau & jardin de Toopua, Mont Popoti (2 h) et hélicoptère Bora / Tupai.',
-      vigilance: 'Eau 100 % potable. IC Thalasso (futur Regent) et Sofitel fermés en 2027. Taxe de séjour 2027 relevée à 13 €/pers/nuit en 5★.'
+      key: 'Bora Bora', labelDir: 'dir-n', step: 3,
+      status: '🟡 Devis Pearl (-25 %) en attente · ou Maitai Pilotis + 1n île',
+      label: '3 · Bora-Bora', nights: '3 nuits', dates: 'Ven. 28 → Lun. 31 mai (J8–J10)', color: '#b07a2c',
+      lat: -16.5033, lng: -151.7417, zoom: 11,
+      transport: 'Vol 2 Pass Fenua (20 min) · Navette Vaitape gratuite',
+      highlights: '1n île principale & coucher de soleil Matira (J8), canons US & entrée sur pilotis samedi après-midi (J9), journée ZÉRO RÉVEIL sur pilotis & option hélico dimanche (J10).',
+      vigilance: 'Règle d’or : zéro réveil imposé pendant les 2 nuits sur pilotis ! Dimanche 30 mai à Bora évite les fermetures dominicales des fermes perlières ailleurs.'
     },
     {
-      key: 'Rangiroa',
-      labelDir: 'dir-n',
-      step: 4,
-      status: '✓ Réservé : Rangiroa Reef Lodge (387 € annulable · espèces)',
-      label: '4 · Rangiroa',
-      nights: '3 nuits',
-      dates: 'Lun. 31 mai → Jeu. 3 juin (J11–J14)',
-      color: '#0a6c8c',
-      lat: -14.9650,
-      lng: -147.6550,
-      zoom: 10,
-      transport: 'Vol 3 Pass Fenua : Bora Bora → Rangiroa (~1h10, cap sur les Tuamotu) · Vol 4 vers Fakarava J14 (40 min)',
-      highlights: 'Studio 25 m² climatisé réservé au Rangiroa Reef Lodge ! Dauphins et plongées dérivantes à Tiputa, journée « Le Triangle » (Lagon Bleu + Île aux Récifs), Gauguin’s Pearl & Vin de Tahiti.',
-      vigilance: 'Paiement du Rangiroa Reef Lodge (387 €) et d’Orava Excursions en ESPÈCES uniquement ! Eau 0 % potable (gourdes filtrantes). Hotel Kia Ora fermé.'
+      key: 'Rangiroa', labelDir: 'dir-n', step: 4,
+      status: '🟢 Réservé annulable : Rangiroa Reef Lodge (387 € · espèces)',
+      label: '4 · Rangiroa', nights: '3 nuits', dates: 'Lun. 31 mai → Jeu. 3 juin (J11–J13)', color: '#0a6c8c',
+      lat: -14.9650, lng: -147.6550, zoom: 10,
+      transport: 'Vol 3 Pass Fenua (~1h10) · Combiné Le Triangle J12 (~8h, Tôt #2)',
+      highlights: 'Snorkeling/plongée Tiputa 14h & dauphins (J11), combiné Le Triangle : Lagon Bleu + Île aux Récifs + Tiputa (J12), Lagon Vert ou plongée + Gauguin’s Pearl & Vin de Tahiti à vélo (J13).',
+      vigilance: 'Paiement Reef Lodge (387 €) et Le Triangle en espèces XPF (DAB présents à Rangiroa). Eau non potable : gourdes filtrantes.'
     },
     {
-      key: 'Fakarava',
-      labelDir: 'dir-e',
-      step: 5,
-      status: '✓ Tampon réservé : Takava Lodge (~971 €) + Havaiki / Fafapiti',
-      label: '5 · Fakarava',
-      nights: '5 nuits',
-      dates: 'Jeu. 3 → Mar. 8 juin (J14–J19)',
-      color: '#a63a64',
-      lat: -16.2200,
-      lng: -145.5600,
-      zoom: 9,
-      transport: 'Vol 4 Pass Fenua : Rangiroa → Fakarava (40 min) · Vélos gratuits & bateaux lagon Nord / Passe Sud · Vol 5 retour Tahiti J19 (~1h10)',
-      highlights: 'Takava Lodge sécurisé (plage privée, clim, PDJ & vélos). Plage du PK 9 & phare Topaka, loterie perle Havaiki (ven. 9h), Passe Nord Garuae, Lagon Bleu (Tehatea), Passe Sud Tumakohua & Sables Roses.',
-      vigilance: 'Appeler Havaiki (+689 40 93 40 15, 19h30–21h30 FR) et relancer Fafapiti du 16 au 20 janv. (fermé jusqu’au 15/01, apporter serviettes de plage + kit PMT personnel).'
+      key: 'Fakarava', labelDir: 'dir-e', step: 5,
+      status: '🟢 Tampon Takava (~971 €) + suivi Havaiki / KoriKori / Fafapiti',
+      label: '5 · Fakarava', nights: '5 nuits', dates: 'Jeu. 3 → Mar. 8 juin (J14–J18)', color: '#a63a64',
+      lat: -16.2200, lng: -145.5600, zoom: 9,
+      transport: 'Vol 4 Pass Fenua (40 min) · Double plongée Nord J15 (Tôt #3) & Passe Sud J17 (Tôt #4)',
+      highlights: 'Vélo quai aux requins dormeurs (J14), double plongée Passe Nord Garuae (J15), loterie perle Havaiki 9h & lagon (J16), Passe Sud Tumakohua + Sables roses (J17), phare Topaka & plage PK 9 (J18).',
+      vigilance: 'Appel Havaiki mar. 22 déc. (+689 40 93 40 15) ; KoriKori 5n en cours ; Fafapiti libre 5–8 juin (~835 € DP, acompte non remboursable).'
     },
     {
-      key: 'Tahiti',
-      labelDir: 'dir-se',
-      step: 6,
-      status: '✉️ Devis Le Tahiti Pearl (-25 %) envoyé + dernière nuit Faa’a',
-      label: '6 · Tahiti',
-      nights: '2 nuits fin',
-      dates: 'Transit J1 + Mar. 8 → Jeu. 10 juin (J19–J21)',
-      color: '#0b6f72',
-      lat: -17.5373,
-      lng: -149.5665,
-      zoom: 10,
-      transport: 'Transit ferry J1 matin · Vol 5 Pass Fenua : Fakarava → Tahiti le 8 juin · Départ international AF019 le 10 juin à 07h40',
-      highlights: 'Marché couvert de Papeete, cascades de Faaurumai, nuit détente au Le Tahiti by Pearl Resorts (Arue, débloque les -25 % à Bora !), roulottes de Vaiete et catamaran Tetiaroa le 9 juin.',
-      vigilance: 'Nuit du 9 → 10 juin proche de Faa’a recommandée (Tahiti Airport Motel ~119 € ou Fare Suisse ~99 €) avant l’enregistrement de 05h15.'
+      key: 'Tahiti', labelDir: 'dir-se', step: 6,
+      status: '🟡 Devis Le Tahiti Pearl + nuit proche aéroport (9–10 juin)',
+      label: '6 · Tahiti', nights: '2 nuits', dates: 'Mar. 8 → Jeu. 10 juin (J19–J21)', color: '#0b6f72',
+      lat: -17.5373, lng: -149.5665, zoom: 10,
+      transport: 'Vol 5 Pass Fenua (8 juin) · Vol international retour AF019 le 10 juin à 07h40',
+      highlights: 'Zéro plongée, marché couvert de Papeete ou piscine (J19), tour de l’île libre ou option Tetiaroa + nuit proche aéroport (J20), décollage AF019 07h40 (J21).',
+      vigilance: 'Si 1 seule nuit à Arue (8–9 juin), bloquer Airport Motel (~119 €) ou Fare Suisse (~99 €) le 9–10 juin.'
     }
   ];
 
-  // Verified Day-by-Day Stops (J1..J21) — 100% tool-verified WGS84 coordinates
   const DAY_ROUTES = [
     {
-      id: 'j1', num: 1, island: 'Moorea', stayLabel: 'Moorea · Nuit 1/4 (✓ Ferry direct)', shortLabel: 'J1 Ven. 21 · Arrivée 05h30 → Ferry Moorea',
-      date: 'Ven. 21 mai 2027', title: 'Atterrissage 05h30 & ferry direct vers Moorea', color: '#2f7d4f',
+      id: 'j1', num: 1, island: 'Moorea', stayLabel: 'Moorea · Cool', shortLabel: 'J1 Ven. 21 · Arrivée, ferry & sunset Moorea',
+      date: 'Ven. 21 mai 2027', title: 'Arrivée 05h30, ferry direct & coucher de soleil', color: '#2f7d4f',
       stops: [
-        { time: '05h30', name: 'Aéroport de Tahiti-Faa’a', detail: 'Atterrissage AF026, formalités et taxi vers le port (~20 min).', lat: -17.55959, lng: -149.61078, dir: 'alt-left' },
-        { time: '07h00', name: 'Gare maritime de Papeete', detail: 'Embarquement ferry piéton Aremiti (30 min) / Vaeara’i / Tauati (le Terevau n’opère plus).', lat: -17.53730, lng: -149.56650, dir: 'alt-top' },
-        { time: '08h30', name: 'Quai de Vaiare (Moorea)', detail: 'Arrivée à Moorea et prise de la voiture louée sur place (dépose prévue à Temae J5).', lat: -17.52000, lng: -149.77879, dir: 'alt-bottom' },
-        { time: '10h00', name: 'Belvédère Toatea & Plage de Temae', detail: 'Premier lagon (voiture vide !), puis dépôt bagages, sieste et soirée douce (Vaiaare Pizza open mic).', lat: -17.49819, lng: -149.76065, dir: '' }
+        { time: '05h30', name: 'Aéroport Tahiti-Faa’a', detail: 'Atterrissage AF026 & taxi vers le port (~20 min).', lat: -17.55959, lng: -149.61078, dir: 'alt-left' },
+        { time: '07h00', name: 'Gare maritime Papeete', detail: 'Ferry piéton Aremiti / Vaeara’i / Tauati vers Moorea.', lat: -17.53730, lng: -149.56650, dir: 'alt-top' },
+        { time: '08h30', name: 'Port de Vaiare (Moorea)', detail: 'Prise de la voiture de location (rendue à Temae J5).', lat: -17.52000, lng: -149.77879, dir: 'alt-bottom' },
+        { time: 'Aprem', name: 'Belvédère Toatea & Installation', detail: 'Installation, grande sieste et coucher de soleil.', lat: -17.49819, lng: -149.76065, dir: '' }
       ]
     },
     {
-      id: 'j2', num: 2, island: 'Moorea', stayLabel: 'Moorea · Nuit 2/4 (✓ Opunohu)', shortLabel: 'J2 Sam. 22 · Vallée d’Opunohu & 3 Pinus',
-      date: 'Sam. 22 mai 2027', title: 'Vallée d’Opunohu complète & Col des Trois Pinus', color: '#2f7d4f',
+      id: 'j2', num: 2, island: 'Moorea', stayLabel: 'Moorea · Cool (~9h30)', shortLabel: 'J2 Sam. 22 · Trois Pinus, Pareomana & Ta’ahiamanu',
+      date: 'Sam. 22 mai 2027', title: 'Trois Pinus (~9h30), Pareomana & plage Ta’ahiamanu', color: '#2f7d4f',
       stops: [
-        { time: '07h30', name: 'Belvédère & Col des Trois Pinus', detail: 'Rando 3 Pinus (2 h, balançoire panoramique) ou 3 Cocotiers (3h30 A/R).', lat: -17.54038, lng: -149.82682, dir: 'alt-bottom' },
-        { time: '10h30', name: 'Marae Titiroa & Lycée agricole d’Opunohu', detail: 'Marae sous les mape + glaces/confitures (lun–sam 9h–16h ; éviter la route des Ananas !).', lat: -17.53633, lng: -149.82950, dir: 'alt-left' },
-        { time: '12h00', name: 'Te Fare Natura & Snack Mahana', detail: 'Écomusée (mer–dim 9h–16h) et déjeuner Snack Mahana (mar–sam) ou Pura Vida.', lat: -17.50005, lng: -149.85157, dir: '' },
-        { time: '15h00', name: 'Plage de Ta’ahiamanu', detail: 'Snorkeling raies et requins-citrons sur le tombant.', lat: -17.49173, lng: -149.85081, dir: 'alt-top' },
-        { time: '19h30', name: 'Casa Vincenzo (PK 27) ou Manava', detail: 'Dîner réservé chez Casa Vincenzo (mar–sam soir) ou spectacle danse samedi.', lat: -17.49352, lng: -149.89917, dir: 'alt-left' }
+        { time: '09h30', name: 'Belvédère & Col des Trois Pinus', detail: 'Rando panoramique (~1h30 A/R) au départ du Belvédère.', lat: -17.54038, lng: -149.82682, dir: 'alt-bottom' },
+        { time: '11h30', name: 'Lycée agricole d’Opunohu', detail: 'Pause glace/fruits sur la descente (éviter la route des Ananas !).', lat: -17.53633, lng: -149.82950, dir: 'alt-left' },
+        { time: '< 14h', name: 'Atelier Pareomana', detail: 'Fabrication de paréo peint au soleil avant 14h.', lat: -17.49454, lng: -149.87211, dir: 'alt-bottom' },
+        { time: '15h30', name: 'Plage de Ta’ahiamanu', detail: 'Baignade, snorkeling raies/requins-citrons et coucher de soleil.', lat: -17.49173, lng: -149.85081, dir: 'alt-top' }
       ]
     },
     {
-      id: 'j3', num: 3, island: 'Moorea', stayLabel: 'Moorea · Nuit 3/4 (✓ Lagon)', shortLabel: 'J3 Dim. 23 · Pirogue/Kayak, Coco Beach & Lézard Jaune',
-      date: 'Dim. 23 mai 2027', title: 'Sortie lagon, Coco Beach & Montagne Magique', color: '#2f7d4f',
+      id: 'j3', num: 3, island: 'Moorea', stayLabel: 'Moorea · Cool', shortLabel: 'J3 Dim. 23 · Lagon Captain Taina ou kayaks Tipaniers',
+      date: 'Dim. 23 mai 2027', title: 'Sortie lagon Captain Taina (9h30/12h30) ou kayaks Tipaniers', color: '#2f7d4f',
       stops: [
-        { time: '08h30', name: 'Motus Tiahura & Fareone', detail: 'Pirogue à voile Vaapiti / Captain Taina ou kayak Tipaniers (jamais à la nage : courants !).', lat: -17.48737, lng: -149.91210, dir: 'alt-top' },
-        { time: '12h30', name: 'Coco Beach (ou Ma’a Tahiti)', detail: 'Déjeuner pieds dans l’eau sur le motu (réserver des mois à l’avance !) ou Moorea Tropical Garden.', lat: -17.49204, lng: -149.90562, dir: 'alt-left' },
-        { time: '16h30', name: 'Montagne Magique (209 m)', detail: 'Montée 40 min (200 CFP espèces + fruits) ou massage Aux Colorées.', lat: -17.49827, lng: -149.86832, dir: 'alt-bottom' },
-        { time: '19h30', name: 'Le Lézard Jaune Café (PK 27,3)', detail: 'Dîner romantique réservé (ouvert mer–dim soir).', lat: -17.49352, lng: -149.89917, dir: 'alt-left' }
+        { time: '9h30/12h30', name: 'Plage des Tipaniers', detail: 'Départ sortie Captain Taina ou location de kayaks.', lat: -17.49050, lng: -149.91420, dir: 'alt-left' },
+        { time: 'Midi', name: 'Motus Tiahura & Fareone', detail: 'Lagon turquoise, raies et motus (jamais à la nage : courants !).', lat: -17.48737, lng: -149.91210, dir: 'alt-top' },
+        { time: '19h00', name: 'Secteur Haapiti / Tiahura', detail: 'Soirée douce bord de lagon (ex. Lézard Jaune sur réservation).', lat: -17.49352, lng: -149.89917, dir: 'alt-bottom' }
       ]
     },
     {
-      id: 'j4', num: 4, island: 'Moorea', stayLabel: 'Moorea · Nuit 4/4 (✓ Lundi)', shortLabel: 'J4 Lun. 24 · Plongées ou Motu Ahi & Côte Ouest',
-      date: 'Lun. 24 mai 2027', title: 'Plongées d’échauffement (ou Motu Ahi), paréo & côte sud-ouest', color: '#2f7d4f',
+      id: 'j4', num: 4, island: 'Moorea', stayLabel: 'Moorea · Cool', shortLabel: 'J4 Lun. 24 · Plage Temae, massage & Coco Beach / roulottes',
+      date: 'Lun. 24 mai 2027', title: 'Plage Temae, massage Aux Colorées & Coco Beach ou roulottes', color: '#2f7d4f',
       stops: [
-        { time: '07h30', name: 'Tiki & Aquarium (ou Motu Ahi)', detail: '2 plongées d’échauffement (Blue Diving / Scubapiti / Fun Dive) ou snorkeling Motu Ahi.', lat: -17.48737, lng: -149.91210, dir: 'alt-top' },
-        { time: '12h30', name: 'Pura Vida ou À l’Heure du Sud', detail: 'Tables ouvertes le lundi midi.', lat: -17.51863, lng: -149.82193, dir: 'alt-bottom' },
-        { time: '14h00', name: 'Temple de Papetoai & Pareomana', detail: 'Atelier paréo peint (avant 14h) et temple octogonal de 1822.', lat: -17.49454, lng: -149.87211, dir: 'alt-top' },
-        { time: '17h00', name: 'Toatea Crêperie & Bar (Sofitel)', detail: 'Apéro sur pilotis au-dessus des requins pointes noires.', lat: -17.49819, lng: -149.76065, dir: '' },
-        { time: '19h30', name: 'Chez Irène ou La Grand Voile', detail: 'Ouverts le lundi soir (kaveu chez Irène ; espèces uniquement à La Grand Voile).', lat: -17.48531, lng: -149.79875, dir: 'alt-top' }
+        { time: 'Matin', name: 'Plage de Temae', detail: 'Grande plage de sable blanc et jardin de corail face à Tahiti.', lat: -17.49819, lng: -149.76065, dir: '' },
+        { time: 'Midi', name: 'Coco Beach (motu) ou Maharepa', detail: 'Coco Beach (à réserver des mois à l’avance, vérifier jour d’ouverture) ou snack.', lat: -17.49204, lng: -149.90562, dir: 'alt-top' },
+        { time: 'Aprem', name: 'Aux Colorées & Roulottes (Maharepa)', detail: 'Massage duo Aux Colorées puis roulottes (espèces à La Grand Voile).', lat: -17.48531, lng: -149.79875, dir: 'alt-bottom' }
       ]
     },
     {
-      id: 'j5', num: 5, island: 'Raiatea', stayLabel: 'Moorea → Raiatea · Nuit 1/3', shortLabel: 'J5 Mar. 25 · Vol 1 Pass Fenua → Raiatea',
-      date: 'Mar. 25 mai 2027', title: '1er vol du Pass Fenua 4 îles vers Raiatea', color: '#3d6392',
+      id: 'j5', num: 5, island: 'Raiatea', stayLabel: 'Transit · Vol 1', shortLabel: 'J5 Mar. 25 · Vol Raiatea & Marae Taputapuatea',
+      date: 'Mar. 25 mai 2027', title: 'Vol vers Raiatea & Marae Taputapuatea', color: '#3d6392',
       stops: [
-        { time: '09h00', name: 'Plage de Temae (Moorea)', detail: 'Dernier bain matinal sans plongée.', lat: -17.49819, lng: -149.76065, dir: 'alt-bottom' },
-        { time: 'Départ', name: 'Aéroport de Moorea-Temae', detail: 'Vol 1 du Pass Fenua (< 1er juin = tarif basse saison verrouillé sur tout le pass !).', lat: -17.48984, lng: -149.76134, dir: '' },
-        { time: 'Arrivée', name: 'Aéroport de Raiatea', detail: 'Atterrissage et voiture de location.', lat: -16.72520, lng: -151.46682, dir: 'alt-left' },
-        { time: '15h00', name: 'Quai & Marché d’Uturoa', detail: 'Installation 3 nuits fixes (Sunset Beach Motel ~830 € à appeler, ou Hôtel Atiapiti ~894 €).', lat: -16.73330, lng: -151.43330, dir: 'alt-top' }
+        { time: 'Départ', name: 'Aéroport Moorea-Temae', detail: 'Restitution voiture & Vol 1 Pass Fenua (< 1er juin = tarif bas).', lat: -17.48984, lng: -149.76134, dir: '' },
+        { time: 'Arrivée', name: 'Aéroport de Raiatea', detail: 'Voiture de location & installation 3 nuits.', lat: -16.72520, lng: -151.46682, dir: 'alt-left' },
+        { time: 'Midi', name: 'Uturoa', detail: 'Courses, DAB et pause déjeuner.', lat: -16.73330, lng: -151.43330, dir: 'alt-top' },
+        { time: 'Aprem', name: 'Marae Taputapuatea (UNESCO)', detail: 'Grand sanctuaire sacré polynésien face à la passe d’Opoa.', lat: -16.84140, lng: -151.37240, dir: 'alt-bottom' }
       ]
     },
     {
-      id: 'j6', num: 6, island: 'Raiatea', stayLabel: 'Raiatea · Nuit 2/3', shortLabel: 'J6 Mer. 26 · Kayak Faaroa, Vairua Perles & Taputapuatea',
-      date: 'Mer. 26 mai 2027', title: 'Rivière Faaroa, ferme Vairua Perles & Marae Taputapuatea', color: '#3d6392',
+      id: 'j6', num: 6, island: 'Raiatea', stayLabel: 'Raiatea · Cool (~9h30)', shortLabel: 'J6 Mer. 26 · Kayak rivière Faaroa & Vairua Perles',
+      date: 'Mer. 26 mai 2027', title: 'Kayak rivière Faaroa (~9h30) & ferme Vairua Perles', color: '#3d6392',
       stops: [
-        { time: '08h30', name: 'Baie & Rivière de Faaroa', detail: 'Descente en kayak/canoë de la seule rivière navigable de Polynésie (Are Tour).', lat: -16.81667, lng: -151.41667, dir: 'alt-left' },
-        { time: '11h00', name: 'Vairua Perles (Taputapuatea)', detail: 'Visite guidée en semaine et perles direct producteur (~2× moins chères qu’à Bora).', lat: -16.83525, lng: -151.38500, dir: 'alt-top' },
-        { time: '14h00', name: 'Marae Taputapuatea (UNESCO)', detail: 'Plus grand centre sacré historique de Polynésie face à la passe.', lat: -16.84140, lng: -151.37240, dir: 'alt-bottom' }
+        { time: '09h30', name: 'Rivière de Faaroa', detail: 'Kayak au cœur de la forêt tropicale sur la seule rivière navigable.', lat: -16.81667, lng: -151.41667, dir: 'alt-left' },
+        { time: '13h30', name: 'Ferme Vairua Perles', detail: 'Visite guidée (lun–ven 9h–16h) & perles direct producteur.', lat: -16.83525, lng: -151.38500, dir: 'alt-top' },
+        { time: '16h30', name: 'Côte de Raiatea', detail: 'Baignade lagon & coucher de soleil.', lat: -16.84140, lng: -151.37240, dir: 'alt-bottom' }
       ]
     },
     {
-      id: 'j7', num: 7, island: 'Raiatea', stayLabel: 'Raiatea · Nuit 3/3 (Taha’a)', shortLabel: 'J7 Jeu. 27 · Excursion Taha’a (Vanille & Jardin corail)',
-      date: 'Jeu. 27 mai 2027', title: 'Journée complète en bateau sur Taha’a (vanille, perles & corail)', color: '#3d6392',
+      id: 'j7', num: 7, island: 'Raiatea', stayLabel: 'Taha’a · Tôt #1 (~8h15)', shortLabel: 'J7 Jeu. 27 · Bateau Taha’a : vanille, corail & perles',
+      date: 'Jeu. 27 mai 2027', title: 'Journée bateau Taha’a : jardin de corail, vanille, perles & Pari Pari', color: '#3d6392',
       stops: [
-        { time: '08h15', name: 'Quai d’Uturoa (Raiatea)', detail: 'Départ bateau petit groupe avec Are Tour ou Destination Lagon.', lat: -16.73330, lng: -151.43330, dir: 'alt-bottom' },
-        { time: '09h30', name: 'Vallée de la Vanille (Faaaha)', detail: 'Visite guidée gratuite des lianes & séchage + achat direct gousses.', lat: -16.62472, lng: -151.45972, dir: 'alt-right' },
-        { time: '11h30', name: 'Ha’amene / Ferme perlière & Pari Pari', detail: 'Distillerie Pari Pari et ferme perlière familiale (Champon / Iaorana).', lat: -16.63580, lng: -151.49148, dir: 'alt-left' },
-        { time: '14h00', name: 'Jardin de corail de Tautau', detail: 'Déjeuner motu et dérive snorkeling face à Bora Bora.', lat: -16.58430, lng: -151.49088, dir: 'alt-top' }
+        { time: '08h15', name: 'Quai d’Uturoa', detail: 'Départ bateau journée vers Taha’a (Are Tour / Destination Lagon).', lat: -16.73330, lng: -151.43330, dir: 'alt-bottom' },
+        { time: '10h00', name: 'Vallée de la Vanille (Faaaha)', detail: 'Visite guidée des lianes en saison de récolte & achat direct.', lat: -16.62472, lng: -151.45972, dir: 'alt-right' },
+        { time: '11h30', name: 'Ferme perlière & Domaine Pari Pari', detail: 'Perles familiales et rhumerie/huiles artisanales.', lat: -16.63580, lng: -151.49148, dir: 'alt-left' },
+        { time: '14h00', name: 'Jardin de corail de Tautau', detail: 'Déjeuner motu et snorkeling dérivant face à Bora-Bora.', lat: -16.58430, lng: -151.49088, dir: 'alt-top' }
       ]
     },
     {
-      id: 'j8', num: 8, island: 'Bora Bora', stayLabel: 'Bora Bora · Nuit 1/3', shortLabel: 'J8 Ven. 28 · Vol 2 Bora Bora & Plage de Matira',
-      date: 'Ven. 28 mai 2027', title: 'Vol 2 vers Bora Bora (20 min) & coucher de soleil à Matira', color: '#b07a2c',
+      id: 'j8', num: 8, island: 'Bora Bora', stayLabel: 'Bora · Cool', shortLabel: 'J8 Ven. 28 · Vol Bora-Bora & coucher de soleil Matira',
+      date: 'Ven. 28 mai 2027', title: 'Vol Bora-Bora (20 min), check-in île & coucher de soleil Matira', color: '#b07a2c',
       stops: [
-        { time: '09h30', name: 'Aéroport de Bora Bora (Motu Mute)', detail: 'Atterrissage sur le motu nord et navette bateau Air Tahiti gratuite.', lat: -16.44438, lng: -151.75129, dir: 'alt-top' },
-        { time: '10h15', name: 'Quai de Vaitape', detail: 'Débarquement sur l’île principale.', lat: -16.50652, lng: -151.74360, dir: 'alt-left' },
-        { time: '14h00', name: 'Plage de Matira', detail: 'Plage de Matira & installation (devis Le Bora Bora Pearl -25 %, Maitai Pilotis ou Temanuata/Le Royal).', lat: -16.53766, lng: -151.73948, dir: 'alt-bottom' }
+        { time: 'Matin', name: 'Aéroport Motu Mute', detail: 'Arrivée aérienne sur le lagon (hublot gauche) & navette Vaitape.', lat: -16.44438, lng: -151.75129, dir: 'alt-top' },
+        { time: 'Midi', name: 'Quai de Vaitape', detail: 'Transfert vers le sud de l’île principale.', lat: -16.50652, lng: -151.74360, dir: 'alt-left' },
+        { time: 'Aprem', name: 'Plage de Matira', detail: 'Check-in 1 nuit île principale, baignade & coucher de soleil.', lat: -16.53766, lng: -151.73948, dir: 'alt-bottom' }
       ]
     },
     {
-      id: 'j9', num: 9, island: 'Bora Bora', stayLabel: 'Bora Bora · Nuit 2/3', shortLabel: 'J9 Sam. 29 · Mantas Anau, Toopua & Mont Popoti',
-      date: 'Sam. 29 mai 2027', title: 'Lagon de Bora Bora (Anau & Toopua) et randonnée Mont Popoti', color: '#b07a2c',
+      id: 'j9', num: 9, island: 'Bora Bora', stayLabel: 'Bora · Entrée pilotis', shortLabel: 'J9 Sam. 29 · Tour tranquille, canons & entrée sur pilotis',
+      date: 'Sam. 29 mai 2027', title: 'Tour tranquille / canons / plage & entrée sur pilotis', color: '#b07a2c',
       stops: [
-        { time: '08h30', name: 'Lagon d’Anau (Raies mantas)', detail: 'Sortie lagon (ou bateau sans permis) vers la station des mantas.', lat: -16.50588, lng: -151.72369, dir: '' },
-        { time: '11h00', name: 'Îlot Toopua (Jardin de corail)', detail: 'Snorkeling jardin de corail et raies léopards.', lat: -16.51667, lng: -151.76667, dir: 'alt-left' },
-        { time: '13h00', name: 'Plage de Matira', detail: 'Déjeuner bord de plage.', lat: -16.53766, lng: -151.73948, dir: 'alt-bottom' },
-        { time: '16h00', name: 'Crête du Mont Popoti (210 m)', detail: 'Randonnée accessible 2 h A/R pour la vue à 360° sur Otemanu.', lat: -16.48007, lng: -151.74499, dir: 'alt-top' }
+        { time: 'Matin', name: 'Canons US & Tour côtier', detail: 'Balade tranquille sans réveil vers les points de vue du lagon.', lat: -16.48007, lng: -151.74499, dir: 'alt-top' },
+        { time: 'Midi', name: 'Plage de Matira', detail: 'Déjeuner léger face au lagon.', lat: -16.53766, lng: -151.73948, dir: 'alt-bottom' },
+        { time: '15h00', name: 'Bungalow sur Pilotis (Pearl ou Maitai)', detail: 'Entrée sur pilotis pour 2 nuits de rêve sans réveil !', lat: -16.47615, lng: -151.77242, dir: 'alt-left' }
       ]
     },
     {
-      id: 'j10', num: 10, island: 'Bora Bora', stayLabel: 'Bora Bora · Nuit 3/3', shortLabel: 'J10 Dim. 30 · Hélicoptère Tupai & Tour à vélo',
-      date: 'Dim. 30 mai 2027', title: 'Survol hélicoptère (Bora & Tupai) et tour de l’île à vélo', color: '#b07a2c',
+      id: 'j10', num: 10, island: 'Bora Bora', stayLabel: 'Pilotis · Zéro réveil', shortLabel: 'J10 Dim. 30 · Zéro réveil pilotis, lagon & option hélico',
+      date: 'Dim. 30 mai 2027', title: 'Zéro réveil sur pilotis : kayak, snorkeling & option hélico', color: '#b07a2c',
       stops: [
-        { time: '08h30', name: 'Survol du Mont Otemanu (727 m)', detail: 'Décollage hélicoptère (20 min lagon ou 30 min avec Tupai).', lat: -16.50161, lng: -151.73327, dir: '' },
-        { time: '08h45', name: 'Atoll de Tupai (cœur corallien)', detail: 'Survol de l’atoll en forme de cœur à 20 km au nord.', lat: -16.25764, lng: -151.81804, dir: 'alt-top' },
-        { time: '14h00', name: 'Pointe Matira (32 km à vélo)', detail: 'Tour côtier à vélo/scooter et farniente (zéro plongée avant vol J11).', lat: -16.53766, lng: -151.73948, dir: 'alt-bottom' }
+        { time: 'Libre', name: 'Lagon depuis votre Pilotis', detail: 'Grasse matinée, kayak et snorkeling direct depuis la terrasse.', lat: -16.47615, lng: -151.77242, dir: 'alt-left' },
+        { time: 'Option', name: 'Survol Mont Otemanu (20 min)', detail: 'Hélicoptère Tahiti Nui (~704 € à deux).', lat: -16.50161, lng: -151.73327, dir: '' },
+        { time: 'Option +', name: 'Cœur de Tupai (30 min)', detail: 'Extension survol de l’atoll cœur (+350 €).', lat: -16.25764, lng: -151.81804, dir: 'alt-top' }
       ]
     },
     {
-      id: 'j11', num: 11, island: 'Rangiroa', stayLabel: 'Rangiroa · Nuit 1/3', shortLabel: 'J11 Lun. 31 · Vol 3 Rangiroa & Dauphins Tiputa',
-      date: 'Lun. 31 mai 2027', title: 'Arrivée aux Tuamotu (Rangiroa) & dauphins de Tiputa', color: '#0a6c8c',
+      id: 'j11', num: 11, island: 'Rangiroa', stayLabel: 'Rangiroa · Cool', shortLabel: 'J11 Lun. 31 · Vol Rangiroa & Tiputa à 14h',
+      date: 'Lun. 31 mai 2027', title: 'Vol Rangiroa, check-in Reef Lodge & Tiputa à 14h', color: '#0a6c8c',
       stops: [
-        { time: 'Arrivée', name: 'Aéroport de Rangiroa', detail: 'Vol 3 du Pass Fenua depuis Bora Bora (~1h10).', lat: -14.95325, lng: -147.66446, dir: 'alt-left' },
-        { time: '13h00', name: 'Secteur Lagon / Tevaiohie', detail: '✓ Réservé : Rangiroa Reef Lodge (387 € les 3n, studio 25 m² climatisé, espèces sur place).', lat: -14.95319, lng: -147.66958, dir: 'alt-bottom' },
-        { time: '16h30', name: 'Passe de Tiputa (Dauphins)', detail: 'Observation des grands dauphins sautant dans les vagues du courant rentrant.', lat: -14.97118, lng: -147.62856, dir: 'alt-top' }
+        { time: 'Matin', name: 'Aéroport de Rangiroa', detail: 'Vol 3 depuis Bora-Bora (~1h10).', lat: -14.95325, lng: -147.66446, dir: 'alt-left' },
+        { time: 'Midi', name: 'Rangiroa Reef Lodge (✓ 387 €)', detail: 'Installation 3 nuits en studio climatisé (espèces XPF).', lat: -14.95150, lng: -147.67450, dir: 'alt-bottom' },
+        { time: '14h / 17h', name: 'Passe de Tiputa', detail: 'Plongée ou snorkeling à 14h + dauphins dans les vagues au sunset.', lat: -14.97118, lng: -147.62856, dir: 'alt-top' }
       ]
     },
     {
-      id: 'j12', num: 12, island: 'Rangiroa', stayLabel: 'Rangiroa · Nuit 2/3', shortLabel: 'J12 Mar. 1er · Plongées Tiputa, Perles & Vin de Tahiti',
-      date: 'Mar. 1er juin 2027', title: 'Plongées dérivantes à Tiputa, Gauguin’s Pearl & Vin de Tahiti', color: '#0a6c8c',
+      id: 'j12', num: 12, island: 'Rangiroa', stayLabel: 'Rangiroa · Tôt #2 (~8h)', shortLabel: 'J12 Mar. 1er · Combiné Le Triangle (Lagon Bleu & Récifs)',
+      date: 'Mar. 1er juin 2027', title: 'Combiné Le Triangle : Lagon Bleu, Île aux Récifs & Tiputa', color: '#0a6c8c',
       stops: [
-        { time: '07h30', name: 'Passe de Tiputa (2 plongées)', detail: 'Plongées dérivantes mythiques avec dauphins et requins gris (adaptées N1).', lat: -14.97118, lng: -147.62856, dir: 'alt-top' },
-        { time: '14h00', name: 'Gauguin’s Pearl', detail: 'Visite guidée en semaine (lun–ven 9h30/14h, 1 000 XPF/pers).', lat: -14.95319, lng: -147.66958, dir: 'alt-bottom' },
-        { time: '16h30', name: 'Cave Vin de Tahiti & Rhum Mana’o', detail: 'Dégustation 4 vins de corail + rhum blanc (2 500 XPF, fermé dimanche).', lat: -14.94678, lng: -147.68879, dir: 'alt-top' },
-        { time: '18h00', name: 'Port & Village d’Avatoru', detail: 'Requins dormeurs au quai et retrait DAB Socredo.', lat: -14.94581, lng: -147.70594, dir: 'alt-left' }
+        { time: '08h00', name: 'Départ Passe / Quai Tiputa', detail: 'Embarquement journée Le Triangle (prévoir espèces XPF).', lat: -14.97118, lng: -147.62856, dir: 'alt-top' },
+        { time: '09h30', name: 'Lagon Bleu de Rangiroa', detail: 'Lagune turquoise irréelle et bébés requins pointes noires.', lat: -15.10019, lng: -147.92793, dir: 'alt-left' },
+        { time: '13h30', name: 'Île aux Récifs (feo)', detail: 'Barbecue motu & piscines naturelles dans le corail fossilisé.', lat: -15.12500, lng: -147.64500, dir: 'alt-bottom' }
       ]
     },
     {
-      id: 'j13', num: 13, island: 'Rangiroa', stayLabel: 'Rangiroa · Nuit 3/3', shortLabel: 'J13 Mer. 2 · Le Triangle (Lagon Bleu & Île aux Récifs)',
-      date: 'Mer. 2 juin 2027', title: 'Excursion « Le Triangle » : Lagon Bleu, Île aux Récifs & Tiputa', color: '#0a6c8c',
+      id: 'j13', num: 13, island: 'Rangiroa', stayLabel: 'Rangiroa · Cool', shortLabel: 'J13 Mer. 2 · Lagon Vert / plongée, Gauguin’s Pearl & Vin',
+      date: 'Mer. 2 juin 2027', title: 'Lagon Vert (ou plongée), Gauguin’s Pearl & Vin de Tahiti', color: '#0a6c8c',
       stops: [
-        { time: '08h00', name: 'Départ Quai Ohotu / Tiputa', detail: 'Embarquement journée complète (~16 000–18 000 XPF, prévoir espèces).', lat: -14.97118, lng: -147.62856, dir: 'alt-top' },
-        { time: '09h30', name: 'Lagon Bleu de Rangiroa', detail: 'Lagune turquoise et pouponnière de requins pointes noires.', lat: -15.10019, lng: -147.92793, dir: 'alt-left' },
-        { time: '13h30', name: 'Île aux Récifs (feo) & Otepipi', detail: 'Barbecue motu, coraux fossilisés lunaires et piscines naturelles (0 plongée >24 h avant vol).', lat: -15.12500, lng: -147.64500, dir: 'alt-bottom' }
+        { time: 'Matin/14h', name: 'Lagon Vert ou Passe Tiputa', detail: 'Sortie douce Lagon Vert (ou plongée ≥18–24h avant vol J14).', lat: -14.97118, lng: -147.62856, dir: 'alt-top' },
+        { time: '14h00', name: 'Ferme Gauguin’s Pearl', detail: 'Visite guidée à vélo (ouverte lun–ven à 14h).', lat: -14.95319, lng: -147.66958, dir: 'alt-bottom' },
+        { time: '16h30', name: 'Cave Vin de Tahiti & Rhum Mana’o', detail: 'Dégustation des vins de corail près d’Avatoru (fermé dim.).', lat: -14.94678, lng: -147.68879, dir: 'alt-top' },
+        { time: '18h00', name: 'Village & DAB Avatoru', detail: 'Retrait espèces XPF pour Fakarava.', lat: -14.94581, lng: -147.70594, dir: 'alt-left' }
       ]
     },
     {
-      id: 'j14', num: 14, island: 'Fakarava', stayLabel: 'Fakarava · Nuit 1/5 (✓ Consolidé)', shortLabel: 'J14 Jeu. 3 · Vol 4 Fakarava, Phare Topaka & PK 9',
-      date: 'Jeu. 3 juin 2027', title: 'Arrivée à Fakarava (5 nuits !), phare de Topaka & plage du PK 9', color: '#a63a64',
+      id: 'j14', num: 14, island: 'Fakarava', stayLabel: 'Transit · Vol 4', shortLabel: 'J14 Jeu. 3 · Vol Fakarava & quai aux requins dormeurs',
+      date: 'Jeu. 3 juin 2027', title: 'Vol vers Fakarava & vélo calme au quai aux requins dormeurs', color: '#a63a64',
       stops: [
-        { time: 'Matin', name: 'Aéroport de Fakarava', detail: 'Vol 4 Pass Fenua depuis Rangiroa (40 min).', lat: -16.05407, lng: -145.65642, dir: 'alt-left' },
-        { time: '11h30', name: 'Village de Rotoava', detail: '✓ Réservé en tampon : Takava Lodge (~971 € PDJ & vélos inclus ; suivi Havaiki & Fafapiti).', lat: -16.05638, lng: -145.61859, dir: 'alt-right' },
-        { time: '15h00', name: 'Ancien phare pyramidal de Topaka', detail: 'Balade à vélo vers ce phare historique en corail.', lat: -16.04861, lng: -145.64222, dir: 'alt-top' },
-        { time: '16h00', name: 'Secteur Nord / Plage du PK 9', detail: 'Sable corallien blanc abrité, désert en semaine ! Dîner O2 Coco ou Rotoava Grill.', lat: -16.06429, lng: -145.68220, dir: 'alt-bottom' }
+        { time: 'Matin', name: 'Aérodrome de Fakarava', detail: 'Vol 4 depuis Rangiroa (40 min).', lat: -16.05407, lng: -145.65642, dir: 'alt-left' },
+        { time: 'Midi', name: 'Installation Fakarava Nord', detail: 'Tampon Takava Lodge (~971 €) ou Havaiki / KoriKori / split.', lat: -16.12668, lng: -145.57933, dir: 'alt-bottom' },
+        { time: '16h30', name: 'Quai de Rotoava (Requins dormeurs)', detail: 'Balade vélo & requins dormeurs au quai (glace/dîner O2 Coco).', lat: -16.05638, lng: -145.61859, dir: 'alt-right' }
       ]
     },
     {
-      id: 'j15', num: 15, island: 'Fakarava', stayLabel: 'Fakarava · Nuit 2/5 (✓ Consolidé)', shortLabel: 'J15 Ven. 4 · Loterie perle Havaiki & Passe Nord Garuae',
-      date: 'Ven. 4 juin 2027', title: 'Loterie de la perle Havaiki (9h) & 2 plongées Passe Nord (Garuae)', color: '#a63a64',
+      id: 'j15', num: 15, island: 'Fakarava', stayLabel: 'Fakarava · Tôt #3 (~8h)', shortLabel: 'J15 Ven. 4 · Double plongée Passe Nord (Garuae) & sieste',
+      date: 'Ven. 4 juin 2027', title: 'Double plongée Passe Nord (Garuae) & sieste plage', color: '#a63a64',
       stops: [
-        { time: '09h00', name: 'Ferme perlière Havaiki (Rotoava)', detail: 'Démonstration lun/mer/ven 9h + loterie de l’huître à 3 700 XPF (~31 €).', lat: -16.05638, lng: -145.61859, dir: 'alt-right' },
-        { time: '10h30', name: 'Passe Nord de Garuae (1,6 km)', detail: '2 plongées dans la plus large passe de Polynésie (requins gris, mantas, canyon Ali Baba).', lat: -16.06429, lng: -145.68220, dir: 'alt-left' },
-        { time: '15h00', name: 'Plage & Lagon de Rotoava', detail: 'Après-midi hamac, lecture et snorkeling libre devant la pension.', lat: -16.05638, lng: -145.61859, dir: 'alt-bottom' }
+        { time: '08h00', name: 'Départ Club Rotoava', detail: 'Embarquement plongée (O2 Fakarava / Topdive / Kaina).', lat: -16.05638, lng: -145.61859, dir: 'alt-right' },
+        { time: '09h00', name: 'Passe Nord de Garuae (1,6 km)', detail: 'Double plongée dans la plus grande passe de Polynésie.', lat: -16.06429, lng: -145.68220, dir: 'alt-left' },
+        { time: 'Aprem', name: 'Plage de votre pension', detail: 'Après-midi 100 % repos, hamac et baignade.', lat: -16.12668, lng: -145.57933, dir: 'alt-bottom' }
       ]
     },
     {
-      id: 'j16', num: 16, island: 'Fakarava', stayLabel: 'Fakarava · Nuit 3/5 (✓ Consolidé)', shortLabel: 'J16 Sam. 5 · Lagon Bleu (Tehatea) & Lagon Vert',
-      date: 'Sam. 5 juin 2027', title: 'Excursion Lagon Bleu (motu Tehatea), Lagon Vert & île aux Oiseaux', color: '#a63a64',
+      id: 'j16', num: 16, island: 'Fakarava', stayLabel: 'Fakarava · Cool (9h)', shortLabel: 'J16 Sam. 5 · Loterie perle Havaiki (9h) & lagon libre',
+      date: 'Sam. 5 juin 2027', title: 'Loterie perle Havaiki (9h), transfert si split & lagon libre', color: '#a63a64',
       stops: [
-        { time: '08h30', name: 'Quai de Rotoava', detail: 'Départ bateau petit groupe (≤ 12 pers., emporter ses propres palmes/masque/tuba !).', lat: -16.05638, lng: -145.61859, dir: 'alt-right' },
-        { time: '09h15', name: 'Lagon Bleu (Motu Tehatea) & Lagon Vert', detail: '30 min de traversée : île aux Oiseaux, baignade émeraude et pique-nique sous les cocotiers.', lat: -16.06429, lng: -145.68220, dir: 'alt-left' },
-        { time: '16h00', name: 'Retour Rotoava (ou bascule Sud)', detail: 'Soirée calme au Nord (ou transfert pension Sud si option 3n Nord + 2n Sud).', lat: -16.05638, lng: -145.61859, dir: 'alt-bottom' }
+        { time: '09h00', name: 'Ferme perlière Havaiki', detail: 'Loterie de la perle (3 700 XPF — vérifier ouverture sam. vs ven.).', lat: -16.07266, lng: -145.61489, dir: 'alt-right' },
+        { time: '13h00', name: 'Option transfert PK 15 (Fafapiti)', detail: 'Uniquement si option split 3–5 + 5–8 juin retenue.', lat: -16.17233, lng: -145.54928, dir: 'alt-bottom' },
+        { time: 'Aprem', name: 'Lagon de Fakarava Nord', detail: 'Kayak, paddle et snorkeling en liberté.', lat: -16.12668, lng: -145.57933, dir: 'alt-left' }
       ]
     },
     {
-      id: 'j17', num: 17, island: 'Fakarava', stayLabel: 'Fakarava · Nuit 4/5 (✓ Consolidé)', shortLabel: 'J17 Dim. 6 · Passe Sud Tumakohua, Tetamanu & Sables Roses',
-      date: 'Dim. 6 juin 2027', title: 'Passe Sud (mur de requins gris), Tetamanu & Sables Roses / Hirifa', color: '#a63a64',
+      id: 'j17', num: 17, island: 'Fakarava', stayLabel: 'Fakarava · Tôt #4 (~8h30)', shortLabel: 'J17 Dim. 6 · Passe Sud (Tumakohua) & Sables roses',
+      date: 'Dim. 6 juin 2027', title: 'Excursion Passe Sud (mur de requins) & Sables roses', color: '#a63a64',
       stops: [
-        { time: '08h00', name: 'Départ Rotoava (ou sur place Sud)', detail: 'Traversée du grand lagon vers le Sud (~1h30 depuis Rotoava).', lat: -16.05638, lng: -145.61859, dir: 'alt-top' },
-        { time: '10h00', name: 'Passe Sud Tumakohua & Tetamanu', detail: '2 plongées (ou snorkeling) face au mur de requins gris (accessible N1) + église en corail de 1874.', lat: -16.51431, lng: -145.45958, dir: 'alt-bottom' },
-        { time: '13h00', name: 'Sables Roses & Plage d’Hirifa', detail: 'Pique-nique et baignade sur les langues de sable rose bordées de cocotiers (dernière plongée du voyage !).', lat: -16.44966, lng: -145.36670, dir: 'alt-right' }
+        { time: '08h30', name: 'Départ bateau Nord → Sud', detail: 'Traversée du lagon (~1h30, bateau ≤ 12 pers.).', lat: -16.05638, lng: -145.61859, dir: 'alt-top' },
+        { time: '10h00', name: 'Passe Sud Tumakohua & Tetamanu', detail: 'Mur de requins gris (plongée ou snorkeling) & église en corail 1874.', lat: -16.51431, lng: -145.45958, dir: 'alt-bottom' },
+        { time: '13h00', name: 'Sables Roses & Hirifa', detail: 'Pique-nique et baignade sur les bancs de sable rose.', lat: -16.44966, lng: -145.36670, dir: 'alt-right' }
       ]
     },
     {
-      id: 'j18', num: 18, island: 'Fakarava', stayLabel: 'Fakarava · Nuit 5/5 (✓ Tampon)', shortLabel: 'J18 Lun. 7 · Journée tampon farniente & Zéro plongée',
-      date: 'Lun. 7 juin 2027', title: 'Journée tampon Robinson sans plongée (marge 24 h & joker météo)', color: '#a63a64',
+      id: 'j18', num: 18, island: 'Fakarava', stayLabel: 'Fakarava · Cool', shortLabel: 'J18 Lun. 7 · Phare de Topaka & plage PK 9 à vélo',
+      date: 'Lun. 7 juin 2027', title: 'Phare de Topaka & plage du PK 9 à vélo', color: '#a63a64',
       stops: [
-        { time: 'Matin', name: 'Plages & Lagon de Rotoava', detail: 'Grasse matinée, kayak/snorkeling doux et zéro plongée bouteille avant le vol de demain.', lat: -16.05638, lng: -145.61859, dir: 'alt-right' },
-        { time: '16h30', name: 'Côte Nord / Phare de Topaka', detail: 'Dernier tour à vélo et coucher de soleil face à l’horizon des Tuamotu.', lat: -16.04861, lng: -145.64222, dir: 'alt-left' }
+        { time: 'Matin', name: 'Ancien phare de Topaka', detail: 'Balade à vélo (ou dernière plongée matin ≥ 18–24 h pré-vol).', lat: -16.04861, lng: -145.64222, dir: 'alt-top' },
+        { time: 'Midi', name: 'Plage sauvage du PK 9', detail: 'Baignade et détente sur le plus beau sable blanc du Nord.', lat: -16.06429, lng: -145.68220, dir: 'alt-left' },
+        { time: '18h00', name: 'Coucher de soleil Fakarava', detail: 'Dernière soirée paisible aux Tuamotu.', lat: -16.05638, lng: -145.61859, dir: 'alt-right' }
       ]
     },
     {
-      id: 'j19', num: 19, island: 'Tahiti', stayLabel: 'Tahiti fin · Nuit 1/2', shortLabel: 'J19 Mar. 8 · Vol 5 Tahiti, Marché, Côte & Roulottes',
-      date: 'Mar. 8 juin 2027', title: 'Retour à Tahiti, marché de Papeete, cascades & roulottes', color: '#0b6f72',
+      id: 'j19', num: 19, island: 'Tahiti', stayLabel: 'Transit · Vol 5', shortLabel: 'J19 Mar. 8 · Vol Tahiti, piscine ou marché de Papeete',
+      date: 'Mar. 8 juin 2027', title: 'Zéro plongée, vol vers Tahiti, piscine ou marché de Papeete', color: '#0b6f72',
       stops: [
-        { time: 'Matin', name: 'Aéroport de Tahiti-Faa’a', detail: 'Arrivée du Vol 5 (Fakarava → Tahiti) · Nuit 1 en devis au Le Tahiti by Pearl Resorts (-25 %).', lat: -17.55959, lng: -149.61078, dir: 'alt-left' },
-        { time: '11h00', name: 'Marché de Papeete & Vaiete', detail: 'Achats vanille/monoï/souvenirs et dîner le soir aux roulottes.', lat: -17.53730, lng: -149.56650, dir: 'alt-top' },
-        { time: '14h00', name: 'Cascades de Faaurumai (Tiarei)', detail: 'Balade fraîcheur vers la cascade Vaimahuta.', lat: -17.52838, lng: -149.39536, dir: 'alt-top' },
-        { time: '16h00', name: 'Teahupo’o (ou Plage PK18)', detail: 'Presqu’île sauvage de Tahiti Iti (ou baignade sable noir au PK18).', lat: -17.85742, lng: -149.25099, dir: 'alt-bottom' }
+        { time: 'Matin', name: 'Aéroport Tahiti-Faa’a', detail: 'Arrivée Vol 5 depuis Fakarava (~1h10).', lat: -17.55959, lng: -149.61078, dir: 'alt-left' },
+        { time: 'Midi', name: 'Marché couvert de Papeete & Vaiete', detail: 'Souvenirs, vanille, monoï & roulottes le soir.', lat: -17.53730, lng: -149.56650, dir: 'alt-top' },
+        { time: 'Aprem', name: 'Le Tahiti by Pearl Resorts (Arue)', detail: 'Détente piscine et plage de sable noir (devis Pearl en cours).', lat: -17.51791, lng: -149.50666, dir: 'alt-right' }
       ]
     },
     {
-      id: 'j20', num: 20, island: 'Tahiti', stayLabel: 'Tahiti fin · Nuit 2/2', shortLabel: 'J20 Mer. 9 · Croisière catamaran Tetiaroa',
-      date: 'Mer. 9 juin 2027', title: 'Croisière journée en catamaran à l’atoll de Tetiaroa', color: '#0b6f72',
+      id: 'j20', num: 20, island: 'Tahiti', stayLabel: 'Tahiti · Cool (ou Tôt #5)', shortLabel: 'J20 Mer. 9 · Tour de l’île (ou Tetiaroa) & nuit aéroport',
+      date: 'Mer. 9 juin 2027', title: 'Tour de l’île libre (ou sortie Tetiaroa) & nuit proche aéroport', color: '#0b6f72',
       stops: [
-        { time: '07h00', name: 'Port de Papeete', detail: 'Embarquement catamaran pour la journée (~209–221 €/pers).', lat: -17.53730, lng: -149.56650, dir: '' },
-        { time: '10h00', name: 'Atoll de Tetiaroa', detail: 'Île aux Oiseaux, lagon cristallin et déjeuner sur motu.', lat: -17.00584, lng: -149.56121, dir: 'alt-top' },
-        { time: '19h00', name: 'Hôtel proche Faa’a', detail: 'Nuit 2 à 5 min du Terminal 1 (Tahiti Airport Motel ~119 € ou Fare Suisse ~99 €).', lat: -17.55959, lng: -149.61078, dir: 'alt-left' }
+        { time: 'Option A', name: 'Cascades Faaurumai / Tour libre', detail: 'Journée cool autour de Tahiti sans réveil matinal.', lat: -17.52838, lng: -149.39536, dir: 'alt-right' },
+        { time: 'Option B', name: 'Atoll de Tetiaroa (catamaran)', detail: 'Excursion journée selon budget (~430 € à deux, Tôt #5).', lat: -17.00584, lng: -149.56121, dir: 'alt-top' },
+        { time: 'Soir', name: 'Tahiti Airport Motel / Fare Suisse', detail: 'Nuit stratégique proche Faa’a avant le vol de 07h40.', lat: -17.55983, lng: -149.60912, dir: 'alt-left' }
       ]
     },
     {
-      id: 'j21', num: 21, island: 'Vol retour', stayLabel: 'Départ 07h40', shortLabel: 'J21 Jeu. 10 · Départ AF019 07h40 → Paris → Bordeaux',
-      date: 'Jeu. 10 juin 2027', title: 'Vol retour AF019 Papeete → LAX → Paris-CDG T5 → Bordeaux', color: '#6a5086',
+      id: 'j21', num: 21, island: 'Vol retour', stayLabel: 'Vol 07h40', shortLabel: 'J21 Jeu. 10 · Vol retour AF019 à 07h40',
+      date: 'Jeu. 10 juin 2027', title: 'Vol international retour AF019 à 07h40', color: '#6a5086',
       stops: [
-        { time: '05h15', name: 'Aéroport international de Tahiti-Faa’a', detail: 'Enregistrement Terminal 1 et décollage AF019 à 07h40 (arrivée ven. 11 juin 16h45).', lat: -17.55959, lng: -149.61078, dir: 'alt-top' }
+        { time: '05h15', name: 'Terminal 1 Tahiti-Faa’a (AF019 07h40)', detail: 'Décollage 07h40 → transit LAX (ESTA) → CDG T5 ven. 11/06 16h45 → Bordeaux.', lat: -17.55959, lng: -149.61078, dir: 'alt-top' }
       ]
     }
   ];
   const DAY_ROUTE_BY_ID = {};
   DAY_ROUTES.forEach(d => { DAY_ROUTE_BY_ID[d.id] = d; });
 
-  // Secondary Excursion Spots (100% tool-verified coordinates across Société & Tuamotu)
   const EXCURSION_SPOTS = [
-    { name: 'Taha’a & Vallée de la Vanille', day: 'J7', desc: 'Excursion bateau depuis Raiatea : vanilleraie Faaaha, perles & jardin de corail.', lat: -16.6247, lng: -151.4597, fromLat: -16.7333, fromLng: -151.4333 },
-    { name: 'Atoll de Tupai', day: 'J10', desc: 'Atoll en forme de cœur survolé en hélicoptère depuis Bora Bora.', lat: -16.2576, lng: -151.8180, fromLat: -16.5033, fromLng: -151.7417 },
-    { name: 'Lagon Bleu (Rangiroa)', day: 'J13', desc: 'Combiné Le Triangle : Lagon Bleu + Île aux Récifs (feo) + Tiputa.', lat: -15.1002, lng: -147.9279, fromLat: -14.9650, fromLng: -147.6550 },
-    { name: 'Passe Sud & Sables Roses (Hirifa)', day: 'J17', desc: 'Tumakohua (mur de requins gris), Tetamanu & Sables Roses au sud de Fakarava.', lat: -16.5143, lng: -145.4596, fromLat: -16.2200, fromLng: -145.5600 },
-    { name: 'Atoll de Tetiaroa', day: 'J20', desc: 'Croisière catamaran à la journée au départ de Papeete.', lat: -17.0058, lng: -149.5612, fromLat: -17.5373, fromLng: -149.5665 }
+    { name: 'Taha’a & Vallée de la Vanille', day: 'J7', desc: 'Journée bateau (Tôt #1) : jardin de corail, vanille, perles & Pari Pari.', lat: -16.6247, lng: -151.4597, fromLat: -16.7333, fromLng: -151.4333 },
+    { name: 'Atoll de Tupai (option hélico)', day: 'J10', desc: 'Survol hélicoptère 20 ou 30 min depuis Bora-Bora.', lat: -16.2576, lng: -151.8180, fromLat: -16.5033, fromLng: -151.7417 },
+    { name: 'Lagon Bleu & Île aux Récifs', day: 'J12', desc: 'Combiné Le Triangle (Tôt #2) à Rangiroa.', lat: -15.1002, lng: -147.9279, fromLat: -14.9650, fromLng: -147.6550 },
+    { name: 'Passe Sud & Sables Roses', day: 'J17', desc: 'Excursion Tumakohua + Sables roses (Tôt #4) à Fakarava.', lat: -16.5143, lng: -145.4596, fromLat: -16.2200, fromLng: -145.5600 },
+    { name: 'Atoll de Tetiaroa (option)', day: 'J20', desc: 'Option catamaran à la journée depuis Papeete.', lat: -17.0058, lng: -149.5612, fromLat: -17.5373, fromLng: -149.5665 }
   ];
 
   // Main transport legs across Société -> Tuamotu -> Tahiti (indices refer to ESCALES 0..5)
@@ -591,7 +540,7 @@
     const budVal = document.getElementById('stat-budget-val');
     const budSub = document.getElementById('stat-budget-sub');
     if (budVal) budVal.textContent = fmtEur(scen.total);
-    if (budSub) budSub.textContent = 'Scénario ' + appState.budgetScenario + ' (+' + scen.margin + ' € marge)';
+    if (budSub) budSub.textContent = 'Scénario ' + appState.budgetScenario + ' (' + (scen.margin >= 0 ? '+' : '−') + Math.abs(scen.margin) + ' € marge)';
 
     // Nav badges & home overview strip
     const resaTotal = BASE_COUNTS.resa + appState.custom.resa.length;
@@ -1004,7 +953,7 @@
     const grandTotal = scen.total + PASS_AIR_TAHITI_EUR + dive.cost;
     if (elTerrain) elTerrain.textContent = fmtEur(scen.total);
     if (elTerrainXpf) elTerrainXpf.textContent = '≈ ' + fmtXpf(scen.total) + ' sur place';
-    if (elMargin) elMargin.textContent = '+' + fmtEur(scen.margin);
+    if (elMargin) elMargin.textContent = (scen.margin >= 0 ? '+' : '−') + fmtEur(Math.abs(scen.margin));
     if (elMarginDesc) elMarginDesc.textContent = 'sur l’enveloppe de 10 800 €';
     if (elGrand) elGrand.textContent = fmtEur(grandTotal);
     if (elGrandSub) elGrandSub.textContent = 'Terrain + Pass Fenua 4 îles (1 460 €) + ' + dive.name.split('·')[0].trim() + ' (' + fmtEur(dive.cost) + ')';
@@ -1056,8 +1005,12 @@
       if (ok) shown++;
     });
 
+    document.querySelectorAll('#programme .island-chapter').forEach(ch => {
+      const anyVis = Array.from(ch.querySelectorAll('article.day')).some(d => d.style.display !== 'none');
+      ch.style.display = anyVis ? '' : 'none';
+    });
     const cnt = document.getElementById('prog-match-count');
-    if (cnt) cnt.textContent = shown + (shown > 1 ? ' journées affichées' : ' journée affichée');
+    if (cnt) cnt.textContent = shown + (shown > 1 ? ' jours affichés' : ' jour affiché');
   }
 
   function setIslandFilter(island, scrollToProgramme) {
@@ -1121,7 +1074,7 @@
           const btn = d.querySelector('.day-collapse-btn');
           if (btn) btn.setAttribute('aria-expanded', String(!allCollapsed));
         });
-        collapseAllBtn.textContent = allCollapsed ? 'Tout déplier' : 'Vue condensée';
+        collapseAllBtn.textContent = allCollapsed ? 'Tout déplier' : 'Titres seuls';
       });
     }
 
@@ -1141,7 +1094,13 @@
         const isl = jumpBtn.dataset.jumpIsland;
         if (window.__focusMapEscale) window.__focusMapEscale(isl, true);
         setIslandFilter(isl, false);
-        document.getElementById('carte')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const gDr = document.getElementById('global-map-drawer');
+        if (gDr && gDr.hasAttribute('hidden')) {
+          gDr.removeAttribute('hidden');
+          document.getElementById('btn-toggle-global-map')?.classList.add('on');
+          if (window.__ldmMap) window.__ldmMap.invalidateSize();
+        }
+        gDr?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     });
   }
@@ -1574,8 +1533,16 @@
 
       const focusBig = e.target.closest('[data-focus-daymap]');
       if (focusBig && window.__focusMapDay) {
-        window.__focusMapDay(focusBig.dataset.focusDaymap, true);
-        document.getElementById('carte')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const gDrawer = document.getElementById('global-map-drawer');
+        if (gDrawer && gDrawer.hasAttribute('hidden')) {
+          gDrawer.removeAttribute('hidden');
+          document.getElementById('btn-toggle-global-map')?.classList.add('on');
+          if (window.__ldmMap) window.__ldmMap.invalidateSize();
+        }
+        setTimeout(() => {
+          window.__focusMapDay(focusBig.dataset.focusDaymap, true);
+          gDrawer?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
         return;
       }
 
@@ -1927,11 +1894,11 @@
       }
     });
     const titles = {
-      reserver:  { h1: 'À réserver', sub: 'Les vingt réservations, dans l’ordre, du plus urgent au dernier moment.' },
-      hotels:    { h1: 'Hôtels à réserver', sub: 'Vos 20 nuits île par île : options repérées, règle d’un seul hôtel par île, arbitrages pilotis et suivi des devis.' },
-      programme: { h1: 'Carte & programme', sub: 'Parcours complet des 6 îles, cartes jour par jour et 21 journées détaillées.' },
-      savoir:    { h1: 'À savoir & budget', sub: 'Simulateur budget EUR/XPF, vols et pass, plongée, météo et achats avant départ.' },
-      bagage:    { h1: 'Check-list bagage', sub: 'Trois semaines, 1 ferry et 5 vols intérieurs Air Tahiti : cabine (5 kg), soute (23 kg) et sac plongée.' }
+      programme: { h1: 'Programme anti-rush (J1–J21)', sub: 'Lecture visuelle en un coup d’œil : accès direct par île et filtres temps forts (plongées, vanille, pilotis, lagons).' },
+      hotels:    { h1: 'Hôtels encore à choisir', sub: 'Cartes interactives par île et fiches comparatives (mise à jour du 21 décembre 2026).' },
+      reserver:  { h1: 'À réserver & appels du 22 déc.', sub: 'Appels Sunset Beach & Havaiki (19h30–21h30), suivi devis Pearl / KoriKori et verrou Air Tahiti.' },
+      savoir:    { h1: 'Budget actualisé & infos pratiques', sub: 'Matrice réelle vs 10 800 €, tables de Moorea, stratégie plongée Tuamotu et achats.' },
+      bagage:    { h1: 'Check-list bagage', sub: 'Sac souple 23 kg soute, 5 kg cabine, solaires La Rosée, gourdes filtrantes et kit PMT.' }
     };
     const meta = titles[tabId];
     if (meta) {
@@ -1942,9 +1909,15 @@
     }
     if (tabId === 'programme' && window.__ldmMap) {
       setTimeout(() => {
-        window.__ldmMap.invalidateSize();
-        if (window.__ldmEnsureFitted) window.__ldmEnsureFitted();
+        const dr = document.getElementById('global-map-drawer');
+        if (dr && !dr.hasAttribute('hidden')) {
+          window.__ldmMap.invalidateSize();
+          if (window.__ldmEnsureFitted) window.__ldmEnsureFitted();
+        }
       }, 120);
+    }
+    if (tabId === 'hotels' && typeof refreshAllHotelMaps === 'function') {
+      setTimeout(() => refreshAllHotelMaps(false), 120);
     }
     if (fromUser) {
       persistFromUserAction();
@@ -1994,8 +1967,8 @@
   }
 
 
-  // --- Grounded Hotel & Pension Bookings, Pending Quotes & Options (Updated Dec 21, 2026) ---
-  const HOTEL_SCENARIO_TARGETS = { 1: 5914, 2: 6336, 3: 4634 };
+  // --- Grounded Hotel Candidates, Verified Coordinates & Interactive Island Maps (v10 Dec 21 evening) ---
+  const HOTEL_SCENARIO_TARGETS = { 1: 5359, 2: 6014, 3: 6067 };
   const HOTEL_STAGE_BY_ISLAND = {
     'Moorea': 'moorea',
     'Raiatea': 'raiatea',
@@ -2004,262 +1977,501 @@
     'Fakarava': 'fakarava',
     'Tahiti': 'tahiti_retour'
   };
+
+  let hotelFilterMode = 'pending'; // 'pending' = 5 islands with active choices; 'all' = all 6
+  let expandedBookedStages = {};
+  const hotelMapRegistry = {};
+
   const HOTEL_STAGES = [
     {
       id: 'moorea',
-      step: 'Étape 1 · Ven. 21 → Mar. 25 mai 2027',
-      title: 'Moorea — 4 nuits (duo finaliste Temanoha vs Fare Tiaia Beach)',
+      shortNav: '1 · Moorea (4n)',
+      needsChoice: true,
+      step: 'Étape 1 · Ven. 21 → Mar. 25 mai 2027 (4 nuits)',
+      title: 'Moorea — Trio à départager (rien de réservé)',
       nights: 4,
       pillClass: 'moorea',
-      statusBadgeClass: 'todo',
-      islandStatus: '⚖️ 2 finalistes (selon devis Pearl)',
+      islandStatus: '🟠 À trancher (3 pistes + 1 plan B)',
       defaultStatus: 'todo',
-      defaultRef: 'Arbitrage lié au retour Pearl Bora : Temanoha (580 €) si Pearl retenu, ou Fare Tiaia Beach (1 288 €) si Maitai / Matira. (Beach Lodge & Fare Edith–Fare Miti épuisés)',
-      advice: 'Le choix de Moorea commande directement vos pilotis à Bora Bora dans les 10 800 € ! Arrivée à Vaiare vers 08h30 le 21 mai : louez la voiture directement sur Moorea (prise Vaiare → dépose aéroport Temae). Taxe de séjour Moorea 2027 : 600 XPF (~5 €)/pers/nuit (~40 € à deux).',
-      defaultCostByScen: { 1: 1288, 2: 580, 3: 1288 },
-      defaultOptByScen: { 1: 'moo_tiaia', 2: 'moo_temanoha', 3: 'moo_tiaia' },
+      defaultRef: 'Trio ouvert : Temanoha (580 € Genius, choisir « Bungalow » 1 canapé-lit), Fare Tiaia (1 288 €, vérifier offre flexible) ou Fare Oaoa (vérifier en 4n).',
+      advice: 'Moorea Beach Lodge et Fare Edith / Fare Miti sont complets. Taxe Moorea-Maiao 2027 à anticiper si non incluse : 600 XPF/pers./nuit (~40 € à deux sur 4 nuits).',
+      defaultCostByScen: { 1: 580, 2: 580, 3: 1288 },
+      defaultOptByScen: { 1: 'moo_temanoha', 2: 'moo_temanoha', 3: 'moo_tiaia' },
+      landmarks: [
+        { name: '⛴️ Ferry Vaiare', lat: -17.52000, lng: -149.77879 },
+        { name: '✈️ Aéroport Temae', lat: -17.48984, lng: -149.76134 },
+        { name: '🏖️ Plage Ta’ahiamanu', lat: -17.49173, lng: -149.85081 },
+        { name: '⛰️ Belvédère & 3 Pinus', lat: -17.54038, lng: -149.82682 }
+      ],
       options: [
         {
           id: 'moo_temanoha',
-          name: 'Eco Lodge Village Temanoha (Choix rationnel vallée · 9,3/10 Booking)',
-          zone: 'Vallée de Paopao (baie de Cook · ~7 km plage Ta’ahiamanu · ~26 min ferry Vaiare)',
-          price: '145 € / nuit (580 € les 4 nuits)',
+          num: 1,
+          pinLabel: '1 · Temanoha (580 €)',
+          lat: -17.51863,
+          lng: -149.82193,
+          labelDir: 'dir-bottom',
+          stateTag: '🟠 -10 % Genius · Budget #1',
+          stateClass: 'open',
+          name: 'Eco Lodge Village Temanoha',
+          zone: 'Vallée de Paopao (au lieu de 644 € · direct 19 000 XPF/n ≈ 637 €)',
+          price: '580 € les 4n',
           estTotal: 580,
-          desc: 'Bungalow bois 45 m² avec kitchenette, terrasse montagne et piscine. Libère ~1 420 € pour financer Le Bora Bora by Pearl (-25 %) ! Voiture indispensable dès J1 ; vérifier clim vs ventilateur, petit-déjeuner, taxe (~40 €) et dépôt bagages/piscine le 21 mai matin.'
+          specs: ['🛋️ Choisir « Bungalow » (1 canapé-lit, 45 m²)', '🌬️ Sans clim (ventilo + moustiquaires)', '🌿 Sans plage · Piscine', '🛡️ Annulable 21/04/2027'],
+          pro: 'Économise 708 € vs Fare Tiaia ; le « Bungalow » (1 canapé-lit) laisse un salon plus spacieux que le « Standard » (2 canapés-lits).',
+          con: '2 derniers km sur chemin de terre, pas de clim ; petit-déjeuner 13 € (1 500 XPF direct).'
         },
         {
           id: 'moo_tiaia',
-          name: 'Fare Tiaia Beach — Bungalow Tropical Poeiti (Coup de cœur LP « Robinsons amoureux »)',
-          zone: 'Teavaro · Domaine privé 2 ha sur plage de sable blanc (~5 km ferry · ~2 km aéroport)',
-          price: '~322 € / nuit (1 288 € les 4 nuits)',
+          num: 2,
+          pinLabel: '2 · Fare Tiaia (1 288 €)',
+          lat: -17.47583,
+          lng: -149.77526,
+          labelDir: 'dir-left',
+          stateTag: '🟠 Plage privée Motu Tiaia',
+          stateClass: 'open',
+          name: 'Fare Tiaia Beach (Bungalow Tropical Poeiti)',
+          zone: 'Teavaro / Motu Tiaia (~2 km aéroport · ~5 km ferry)',
+          price: '1 288 € (~322 €/n)',
           estTotal: 1288,
-          desc: 'Plage privée, clim, Wi-Fi, vélos, kayaks, paddles et cuisine partagée gratuits (4,9/5). ⚠️ Vérifier le détail de l’« Offre flexible » avant paiement (en direct : acompte 50 %, pénalités 30 % dès J-90, 60 % J-60, 100 % J-30 ; PDJ optionnel 2 500 XPF/pers ≈ 168 € ; caution espèces 10 000 XPF ; retard >17h : 8 000 XPF).'
+          specs: ['🏖️ Plage privée', '❄️ Climatisation', '🚲 Vélos / kayaks / paddles incl.', '⚠️ Vérifier « offre flexible »'],
+          pro: 'Pieds dans le sable, coup de cœur Lonely Planet, ultra-pratique à l’arrivée ferry et au départ avion.',
+          con: 'Vérifier l’offre flexible avant paiement (CGV directes : acompte 50 %, pénalités J-90), PDJ 2 500 XPF/pers (~168 € / 4 matins) + caution 10 000 XPF (~84 €).'
+        },
+        {
+          id: 'moo_oaoa',
+          num: 3,
+          pinLabel: '3 · Fare Oaoa (~1 030 € est.)',
+          lat: -17.56171,
+          lng: -149.87137,
+          labelDir: 'dir-right',
+          stateTag: '🟠 À vérifier en 4 nuits',
+          stateClass: 'open',
+          name: 'Fare Oaoa Haapiti',
+          zone: 'Côte ouest · Haapiti PK 23,9 côté mer',
+          price: '~1 030 € est. (1 287 € / 5n)',
+          estTotal: 1030,
+          specs: ['🏖️ Bord de lagon', '❄️ Clim & cuisine', '🥐 PDJ, piscine & jacuzzi', '⚠️ Repéré sur 5 nuits'],
+          pro: 'Compromis plage + équipements pile entre Temanoha (580 €) et Fare Tiaia (1 288 €).',
+          con: '5 nuits décaleraient la suite du voyage : vérifier la dispo en 4 nuits (~257 €/n) et l’annulation gratuite.'
         },
         {
           id: 'moo_maatea',
-          name: 'Moorea Maatea Tahatai Lodge (Meilleure piste plage LP €€ encore ouverte)',
-          zone: 'Côte sud-ouest · Plage privée de sable (4,8/5)',
-          price: '~222 € / nuit (~889 € les 4 nuits)',
+          num: 4,
+          pinLabel: '4 · Maatea Tahatai (~889 €)',
+          lat: -17.58523,
+          lng: -149.81085,
+          labelDir: 'dir-right',
+          stateTag: 'Plan B plage LP €€',
+          stateClass: 'open',
+          name: 'Moorea Maatea Tahatai Lodge (plan B)',
+          zone: 'Sud-Est · Maatea PK 14,2 côté mer (4,8/5)',
+          price: '~889 € (~222 €/n)',
           estTotal: 889,
-          desc: 'Compromis plage privée + recommandation Lonely Planet + budget maîtrisé. Autres pistes encore ouvertes : Tema’e Beach House (~522 €), Moorea Tiki Lodge (~1 110 €), Moorea Sunset Beach (~1 152 €), Poerani Moorea (~1 163 €). (Moorea Beach Lodge et Fare Edith – Fare Miti sont épuisés).'
+          specs: ['🏖️ Plage privée sable', '❄️ Climatisation', '🍳 Kitchenette', '🛡️ 4 nuits sans décaler'],
+          pro: 'Adresse plage €€ du Lonely Planet encore ouverte directement sur vos 4 nuits.',
+          con: 'Plus éloigné des deux baies du nord (~20 min en voiture).'
         }
       ]
     },
     {
       id: 'raiatea',
-      step: 'Étape 2 · Mar. 25 → Ven. 28 mai 2027',
-      title: 'Raiatea (& journée Taha’a) — 3 nuits (seule étape sans tampon)',
+      shortNav: '2 · Raiatea (3n)',
+      needsChoice: true,
+      step: 'Étape 2 · Mar. 25 → Ven. 28 mai 2027 (3 nuits)',
+      title: 'Raiatea — Priorité (aucun tampon · appel le 22 déc. + 3 plans B)',
       nights: 3,
       pillClass: 'raiatea',
-      statusBadgeClass: 'quote',
-      islandStatus: '📞 À appeler (19h30–21h30 FR)',
+      islandStatus: '🔴 Appel mar. 22 déc. (19h30–21h30)',
       defaultStatus: 'quote',
-      defaultRef: 'Appeler Sunset Beach Motel au +689 40 66 33 47 (resa@sunset-raiatea.com, ~830 €) lun–ven entre 19h30 et 21h30 heure de France. Alternative sable fin : Hôtel Atiapiti (~894 €).',
-      advice: 'Attention : fin mai est classée en haute saison sur plusieurs grilles de Raiatea (et plus aucun hôtel de Raiatea n’a de pilotis). Bloquez 1 adresse fixe en annulable pour rayonner en voiture et faire Taha’a en bateau à la journée.',
-      defaultCostByScen: { 1: 894, 2: 894, 3: 894 },
-      defaultOptByScen: { 1: 'rai_sunset', 2: 'rai_sunset', 3: 'rai_sunset' },
+      defaultRef: 'Mail envoyé à resa@sunset-raiatea.com ; appel prévu mar. 22 déc. (19h30–21h30) au +689 40 66 33 47. Plans B : Fare Oviri (~572 €), Manulani (~540 €), Raiatea Sur Mer (~668 €).',
+      advice: 'Aucune réservation tampon sur Raiatea : vérifier la mention « annulation gratuite » avant de bloquer un plan B, et vérifier la facturation du +689 sur ton forfait mobile.',
+      defaultCostByScen: { 1: 572, 2: 572, 3: 572 },
+      defaultOptByScen: { 1: 'rai_oviri', 2: 'rai_oviri', 3: 'rai_oviri' },
+      landmarks: [
+        { name: '✈️ Aéroport Raiatea', lat: -16.72520, lng: -151.46682 },
+        { name: '⛴️ Quai Uturoa (départ Taha’a)', lat: -16.73330, lng: -151.43330 },
+        { name: '🏛️ Marae Taputapuatea', lat: -16.84140, lng: -151.37240 },
+        { name: '🌿 Vallée Vanille (Taha’a)', lat: -16.62472, lng: -151.45972 }
+      ],
       options: [
         {
           id: 'rai_sunset',
-          name: 'Sunset Beach Motel — Bungalow Plage (Priorité appel · +689 40 66 33 47)',
-          zone: 'Côte ouest · Couchers de soleil & long ponton (sans plage de sable)',
-          price: '33 000 XPF / nuit HS mai (~830 € les 3n)',
+          num: 1,
+          pinLabel: '1 · Sunset Beach (~830 €)',
+          lat: -16.73237,
+          lng: -151.48209,
+          labelDir: 'dir-left',
+          stateTag: '📞 Appel mar. 22 déc.',
+          stateClass: 'quote',
+          name: 'Sunset Beach Motel',
+          zone: 'Apooiti (~5 min aéroport · +689 40 66 33 47)',
+          price: '~830 € (99 000 XPF)',
           estTotal: 830,
-          desc: 'Grille officielle 2027 (99 000 XPF les 3n en mai), cuisine équipée, kayaks et snorkeling gratuits ; petit-déjeuner optionnel à 3 200 XPF (~27 €)/pers. Bureau fermé sam–dim : appeler en semaine entre 19h30 et 21h30 (heure de France).'
+          specs: ['🌅 Ponton coucher de soleil', '🍳 Cuisine équipée', '🛶 Kayaks gratuits', '✉️ Mail envoyé'],
+          pro: 'Tout près d’Uturoa et des bateaux pour Taha’a (J7 ~8h15) ; couchers de soleil réputés.',
+          con: 'Sans plage de sable ; ajoute ~+258 € par rapport au plan B Fare Oviri (~572 €).'
+        },
+        {
+          id: 'rai_oviri',
+          num: 2,
+          pinLabel: '2 · Fare Oviri (~572 €)',
+          lat: -16.84766,
+          lng: -151.36059,
+          labelDir: 'dir-right',
+          stateTag: '🟢 Plan B #1 (base budget)',
+          stateClass: 'open',
+          name: 'Fare Oviri Lodge (Plan B annulable)',
+          zone: 'Sud-Est · Opoa PK 35,2 côté mer (proche Taputapuatea)',
+          price: '~572 € les 3n',
+          estTotal: 572,
+          specs: ['🌊 Bord de lagon Opoa', '🏡 Bungalow polynésien', '💰 Base budget 21 déc.', '🛡️ Vérifier « annulation gratuite »'],
+          pro: 'Excellent tarif côté mer tout près du Marae Taputapuatea et de Vairua Perles.',
+          con: 'À ~35 min de route d’Uturoa le matin du bateau Taha’a ; bien cocher le tarif annulable.'
+        },
+        {
+          id: 'rai_surmer',
+          num: 3,
+          pinLabel: '3 · Raiatea Sur Mer (~668 €)',
+          lat: -16.84985,
+          lng: -151.36210,
+          labelDir: 'dir-bottom',
+          stateTag: '🟢 Plan B plage (9,7/10)',
+          stateClass: 'open',
+          name: 'Raiatea Sur Mer (Plan B bord de mer)',
+          zone: 'Sud-Est · Est PK 35,5 Opoa - Taputapuatea',
+          price: '~668 € les 3n',
+          estTotal: 668,
+          specs: ['🏖️ Plage privée & vue mer', '🥐 PDJ continental inclus', '💵 Espèces uniquement', '🛡️ Vérifier annulation'],
+          pro: 'Noté 9,7/10 sur Booking (accueil Gilles & Henriette adoré), plage privée et petit-déjeuner inclus.',
+          con: 'Règlement en espèces XPF uniquement ; à ~35 min d’Uturoa.'
+        },
+        {
+          id: 'rai_manulani',
+          num: 4,
+          pinLabel: '4 · Te Fare Manulani (~540 €)',
+          lat: -16.74740,
+          lng: -151.44026,
+          labelDir: 'dir-right',
+          stateTag: '🟢 Plan B Uturoa',
+          stateClass: 'open',
+          name: 'Te Fare Manulani (Plan B économique)',
+          zone: 'Uturoa · Tepua Aratia Mane (2,1 km centre · 9,2/10)',
+          price: '~540 € les 3n',
+          estTotal: 540,
+          specs: ['🏊 Piscine & jardin (sans plage)', '🍳 Cuisine & Wi-Fi 10/10', '💵 Espèces uniquement', '⛴️ 5 min quai Taha’a'],
+          pro: 'Le moins cher (~180 €/n) et tout près du quai d’Uturoa pour le départ Taha’a de 8h15.',
+          con: 'Sans accès mer, espèces uniquement et restriction d’accès nocturne (20h–6h30) mentionnée sur Booking.'
         },
         {
           id: 'rai_atiapiti',
-          name: 'Hôtel Atiapiti — Bungalow Plage 52 m² (Plage de sable fin · PK 32)',
-          zone: 'Côte est · Proche Marae Taputapuatea & passe Teavapiti',
-          price: '35 600 XPF / nuit (~894 € les 3n)',
+          num: 5,
+          pinLabel: '5 · Atiapiti (~894 €)',
+          lat: -16.83846,
+          lng: -151.35827,
+          labelDir: 'dir-top',
+          stateTag: 'Repère plage LP',
+          stateClass: 'open',
+          name: 'Hôtel Atiapiti (ou Opoa Beach ~1 609 € DP)',
+          zone: 'Opoa PK 32 (5/6 bungalows sur sable fin)',
+          price: '~894 € les 3n',
           estTotal: 894,
-          desc: 'Conseil LP : 5 des 6 bungalows donnent directement sur une vraie plage de sable fin (cuisine équipée, ventilateur sans clim ; ou Jardin Luxe climatisé à ~1 128 €). Petit-déj dès 2 240 XPF (19 €)/pers, kayaks 2 000 CFP.'
-        },
-        {
-          id: 'rai_opoa',
-          name: 'Opoa Beach Hotel 3★ (Demi-pension gastronomique incluse)',
-          zone: 'Sud-Est · Plage privée & ponton lagon (resa@opoabeach.com)',
-          price: '64 000 XPF / nuit HS (~1 609 € les 3n DP incluse)',
-          estTotal: 1609,
-          desc: 'Inclut 3 petits-déjeuners + 3 dîners 3 plats pour deux (équivaut à ~1 050–1 150 € hors repas). Conseil LP : demander l’un des 3 bungalows vue lagon et tester Booking Genius 3. (Aussi : Apatoa Beach 4★ ~1 956 € DP ; Raiatea Lodge ~1 494 € DP n°1/n°2).'
-        },
-        {
-          id: 'rai_irivai',
-          name: 'Pistes amis (Pension Irivai / Fare Vai Uteute) & option 1n Le Taha’a',
-          zone: 'Raiatea (~618–795 €) · ou Motu Tautau (nuit du jeu. 27 → ven. 28 mai)',
-          price: '~690 € (pension) · ou 1 993 € Genius (1n pilotis Le Taha’a)',
-          estTotal: 690,
-          desc: 'Pensions simples saluées par vos amis (Irivai, Fare Vai Uteute, Le Neliza). Si folie d’une nuit pilotis 90 m² au Le Taha’a by Pearl (+ ~251 € bateau A/R), viser la dernière nuit (27–28 mai) — ou déjeuner simplement pieds dans le sable à son restaurant Titiraina !'
+          specs: ['🏖️ Plage de sable fin', '🍽️ Resto sur place', '🌬️ Ventilateur', '⚠️ +322 € vs Fare Oviri'],
+          pro: 'Valeur sûre plage du Lonely Planet face aux tortues et raies.',
+          con: 'Ajoute ~+322 € sur la base budget actuelle.'
         }
       ]
     },
     {
       id: 'borabora',
-      step: 'Étape 3 · Ven. 28 → Lun. 31 mai 2027',
-      title: 'Bora Bora — 3 nuits (devis Pearl -25 % en cours vs Maitai vs Matira)',
+      shortNav: '3 · Bora-Bora (3n)',
+      needsChoice: true,
+      step: 'Étape 3 · Ven. 28 → Lun. 31 mai 2027 (3 nuits)',
+      title: 'Bora-Bora — Attente devis Pearl (-25 %) vs Maitai Pilotis + 1n île',
       nights: 3,
       pillClass: 'bora',
-      statusBadgeClass: 'quote',
-      islandStatus: '✉️ Devis Pearl (-25 %) envoyé',
+      islandStatus: '🟡 Devis Pearl en attente',
       defaultStatus: 'quote',
-      defaultRef: 'Mail envoyé à reservations@pearlresorts.com : offre Island Dream (-25 %) pour 2n pilotis (29–31 mai) vs 3n Stay Longer & Save + souplesse Air Tahiti + célébration juin 2026.',
-      advice: 'Idéal sur 3 nuits : 1re nuit le vendredi 28 mai à Matira (~240 €) puis 2 nuits sur pilotis (sam. 29 → lun. 31 mai), ou 3 nuits au même endroit. Adresses fermées en 2027 : IC Thalasso (futur Regent fin 2027) et Sofitel Marara / Private Island. Taxe 2027 : 13 €/pers/n en 5★.',
-      defaultCostByScen: { 1: 2030, 2: 3160, 3: 750 },
-      defaultOptByScen: { 1: 'bor_maitai_combo', 2: 'bor_motu_pearl', 3: 'bor_matira3' },
+      defaultRef: 'Devis demandé à reservations@pearlresorts.com : Island Dream (-25 %) 2n pilotis 29–31 mai (ou 28–30 + comparatif 3n Stay Longer) + Le Tahiti.',
+      advice: 'Formule retenue dans le budget : 1re nuit le ven. 28 mai sur l’île principale (~272 €) + 2 nuits sur pilotis (sam. 29 → lun. 31 mai, zéro réveil !).',
+      defaultCostByScen: { 1: 2505, 2: 3160, 3: 2505 },
+      defaultOptByScen: { 1: 'bor_maitai_std', 2: 'bor_motu_pearl', 3: 'bor_maitai_std' },
+      landmarks: [
+        { name: '✈️ Aéroport Motu Mute', lat: -16.44438, lng: -151.75129 },
+        { name: '⛴️ Quai Vaitape (navette gratuite)', lat: -16.50652, lng: -151.74360 },
+        { name: '⛰️ Mont Otemanu', lat: -16.50161, lng: -151.73327 }
+      ],
       options: [
-        {
-          id: 'bor_maitai_combo',
-          name: 'Maitai Polynesia : 1n plage/jardin + 2n Pilotis Premium (Scénario 1)',
-          zone: 'Sud Île principale · Proche Matira (zéro navette bateau payante)',
-          price: '1n (~250 €) + 2n pilotis (~889 €/n) ≈ 2 030 €',
-          estTotal: 2030,
-          desc: 'Les pilotis les plus accessibles de Bora Bora, au sein du même hôtel sans bateau motu payant : viser les Pilotis Premium (conseil LP). Tient confortablement sous les 10 800 € même avec Fare Tiaia à Moorea (+536 € de marge) !'
-        },
         {
           id: 'bor_motu_pearl',
-          name: 'Le Bora Bora by Pearl Resorts 5★ — Offre Island Dream -25 % (Devis envoyé)',
-          zone: 'Motu Tevairoa · Relais & Châteaux face au Mont Otemanu (n°1 LP)',
-          price: '1n Matira (~240 €) + 2n pilotis -25 % + bateau/taxes ≈ 3 160 €',
+          num: 1,
+          pinLabel: '1 · Le Bora Bora Pearl (~3 160 €)',
+          lat: -16.47615,
+          lng: -151.77242,
+          labelDir: 'dir-left',
+          stateTag: '✉️ Devis -25 % en cours',
+          stateClass: 'quote',
+          name: 'Le Bora Bora by Pearl Resorts 5★ (-25 % + 1n île)',
+          zone: 'Motu Tevairoa · Face à l’Otemanu (reservations@pearlresorts.com)',
+          price: '~3 160 € est. (272 € + 2n Pearl)',
           estTotal: 3160,
-          desc: 'Pilotis ≥ 79 m², petit-déjeuner américain et minibar sans alcool quotidien inclus, navette journée gratuite vers l’île principale (bateau aéroport ~168 € A/R à deux + taxe 5★ 25 €/n ; annulable J-15). Rentre dans les 10 800 € en gardant Temanoha à Moorea (10 686 € hors dîners motu).'
+          specs: ['🏝️ 2n Pilotis motu 5★', '🥐 PDJ & navette Vaitape incl.', '📊 Comparé vs 3n Stay Longer', '🛡️ Annulable J-15'],
+          pro: 'Le rêve 5★ face à l’Otemanu : passe à ~10 364 € sur place (+436 € de marge) avec Temanoha à Moorea !',
+          con: 'Avec Fare Tiaia à Moorea, monte à ~11 072 € (−272 € hors dîners sur le motu).'
         },
         {
-          id: 'bor_matira3',
-          name: '3 nuits 100 % Hors Pilotis à Matira (Temanuata n°1/n°6 ou Le Royal · Scénario 3)',
-          zone: 'Pointe Matira · Navette Air Tahiti Vaitape gratuite',
-          price: '~205–344 € / nuit (~750 à 990 € les 3n)',
-          estTotal: 750,
-          desc: 'Conseil LP précis : au Village Temanuata (~226–268 €/n), demander uniquement les bungalows n°1 ou n°6 sur le sable ; sinon Le Royal Bora Bora (~319–344 €/n, piscine plage, route à traverser) ou Chez Nono. (Éviter Hôtel Matira sans clim ni porte SDB). Option Day Pass St. Regis (22 000 XPF) ou Westin (15 000 XPF).'
+          id: 'bor_maitai_std',
+          num: 2,
+          pinLabel: '2 · Maitai Pilotis std (~2 505 €)',
+          lat: -16.53617,
+          lng: -151.73619,
+          labelDir: 'dir-right',
+          stateTag: '🟠 131 459 XPF/n direct',
+          stateClass: 'open',
+          name: 'Maitai Polynesia — Pilotis Standard (2n + 1n île)',
+          zone: 'Sud Île principale · Matira (2 233 € TTC/2n + 272 € 1n île)',
+          price: '~2 505 € les 3n',
+          estTotal: 2505,
+          specs: ['🏝️ 2n Pilotis (1 101,63 €/n)', '🧾 Taxe 3★ 900 XPF/pers incl.', '🍽️ Restos Matira proches', '🚐 Minibus 1 970 XPF/pers'],
+          pro: 'Rentre sous 10 800 € aussi bien avec Temanoha (~9 709 €, +1 091 €) qu’avec Fare Tiaia (~10 417 €, +383 €) !',
+          con: 'Tarif direct hors petit-déjeuner et hors transfert minibus aéroport (1 970 XPF/pers./trajet).'
         },
         {
-          id: 'bor_moana_amb',
-          name: 'InterContinental Le Moana 4★ (Piste week-end Ambassador) ou Bloody Mary’s',
-          zone: 'Pointe Matira (Le Moana) ou Baie de Povai (Bloody Mary’s 4★, sept. 2026)',
-          price: 'Le Moana ~1 846 € (si 2e nuit Ambassador) / Bloody Mary’s ~1 173 €/n',
-          estTotal: 2100,
-          desc: 'IC Le Moana (1 635 €/n brut) n’est rentable que si le certificat Complimentary Weekend Night (adhésion Ambassador ~211 €) passe du ven. 28 au dim. 30 mai. Nouveau Bloody Mary’s Hotel ouvert en sept. 2026 (pilotis 140 000 XPF/n + resort fee).'
-        }
-      ]
-    },
-    {
-      id: 'rangiroa',
-      step: 'Étape 4 · Lun. 31 mai → Jeu. 3 juin 2027',
-      title: 'Rangiroa — 3 nuits (✓ Rangiroa Reef Lodge réservé à 387 €)',
-      nights: 3,
-      pillClass: 'rangiroa',
-      statusBadgeClass: 'booked',
-      islandStatus: '✓ Réservé annulable (387 €)',
-      defaultStatus: 'booked',
-      defaultCost: 387,
-      defaultRef: '✓ Réservé sur Booking : Rangiroa Reef Lodge (387 € les 3n, studio 25 m² climatisé) · Annulation gratuite avant le 30/05/2027 · Paiement ESPÈCES uniquement sur place (repas en sus).',
-      advice: 'Étape verrouillée sans aucun risque (annulation gratuite jusqu’au 30 mai 2027, zéro prépaiement) : économise ~393 € face à la cible initiale de 780 € malgré la fermeture de l’Hotel Kia Ora depuis le 1er nov. 2026 ! Pensez à retirer les espèces XPF.',
-      defaultCostByScen: { 1: 387, 2: 387, 3: 387 },
-      defaultOptByScen: { 1: 'rgi_reef', 2: 'rgi_reef', 3: 'rgi_reef' },
-      options: [
-        {
-          id: 'rgi_reef',
-          name: 'Rangiroa Reef Lodge — Studio 25 m² climatisé (✓ Réservé en annulable)',
-          zone: 'Rangiroa · Annulable sans frais jusqu’au 30 mai 2027',
-          price: '129 € / nuit (387 € les 3n · espèces uniquement)',
-          estTotal: 387,
-          desc: 'Sécurisé sans prépaiement : climatisation incluse, facile à décaler d’un jour si nécessaire à la sortie des vols Air Tahiti été 2027. Prévoir le règlement en espèces sur place et les petits-déjeuners/repas en sus.'
+          id: 'bor_maitai_prem',
+          num: 3,
+          pinLabel: '3 · Maitai Premium (~3 011 €)',
+          lat: -16.53840,
+          lng: -151.73720,
+          labelDir: 'dir-bottom',
+          stateTag: '🟠 161 653 XPF/n direct',
+          stateClass: 'open',
+          name: 'Maitai Polynesia — Pilotis Premium (2n + 1n île)',
+          zone: 'Sud Île principale · Bout de ponton (2 739 € TTC/2n + 272 €)',
+          price: '~3 011 € les 3n',
+          estTotal: 3011,
+          specs: ['🏝️ 2n Premium (1 354,65 €/n)', '🌊 Meilleure vue lagon', '🧾 Taxe 3★ incluse', '🥐 Hors petit-déjeuner'],
+          pro: 'Catégorie recommandée par le Lonely Planet chez Maitai (+585 € de marge avec Temanoha).',
+          con: 'Très proche du tarif estimé du Pearl 5★ (-25 %, PDJ inclus) : arbitrer à réception du devis Pearl.'
         },
         {
-          id: 'rgi_pension',
-          name: 'Pistes pensions de secours (Pension Bounty, Raira Lagon, Tiputa Lodge)',
-          zone: 'Entre Avatoru et la passe de Tiputa',
-          price: '~503 € (Bounty PDJ, sans clim) à 1 140 € (Tiputa Lodge)',
-          estTotal: 660,
-          desc: 'Pour mémoire uniquement : Pension Bounty (~503 € tarif non-résident avec petit-déjeuner, sans clim), Raira Lagon (~624–885 €), Tiputa Lodge (1 140 € PDJ & transferts inclus).'
-        },
-        {
-          id: 'rgi_maitai',
-          name: 'Alternatives hôtelières 3★ (Le Maitai Rangiroa ou Le Coconut Lodge)',
-          zone: 'Bord de lagon entre Avatoru et Tiputa',
-          price: '~920 à 1 233 € les 3 nuits',
-          estTotal: 980,
-          desc: 'Le Maitai Rangiroa (~306–367 €/n, piscine et ponton lagon) ou Le Coconut Lodge (~1 233 € plage privée et petit-déjeuner inclus).'
+          id: 'bor_ile_nuit1',
+          num: 4,
+          pinLabel: '4 · Nuit 1 île : Royal / Temanuata (~272 €)',
+          lat: -16.53334,
+          lng: -151.73518,
+          labelDir: 'dir-top',
+          stateTag: '🟠 Nuit du ven. 28 mai',
+          stateClass: 'open',
+          name: 'Nuit du ven. 28 mai : Royal Bora / Temanuata / Matira',
+          zone: 'Secteur Plage de Matira (navette Air Tahiti Vaitape gratuite)',
+          price: '~272 € / 1n (~816 € / 3n)',
+          estTotal: 816,
+          specs: ['🏖️ Plage Matira', '❄️ Royal Bora ~272 €/n', '★ Temanuata : n°1 ou n°6', '🛏️ Ou Maitai chambre jardin'],
+          pro: 'Absorbe l’arrivée du vendredi sans payer une 3e nuit pilotis ni un transfert motu immédiat.',
+          con: 'Vérifier la dispo sur 1 nuit isolée (Royal Bora Bora, Maitai jardin, ou demande directe Temanuata / Matira).'
         }
       ]
     },
     {
       id: 'fakarava',
-      step: 'Étape 5 · Jeu. 3 → Mar. 8 juin 2027',
-      title: 'Fakarava Nord — 5 nuits (✓ Takava réservé en tampon + 2 demandes DP)',
+      shortNav: '5 · Fakarava (5n)',
+      needsChoice: true,
+      step: 'Étape 5 · Jeu. 3 → Mar. 8 juin 2027 (5 nuits)',
+      title: 'Fakarava Nord — Tampon actif + 3 pistes parallèles',
       nights: 5,
       pillClass: 'fakarava',
-      statusBadgeClass: 'booked',
-      islandStatus: '✓ Tampon réservé + 2 demandes',
+      islandStatus: '🟢 Tampon Takava + arbitrages',
       defaultStatus: 'booked',
       defaultCost: 971,
-      defaultRef: '✓ Takava Lodge réservé en tampon annulable (~971 € PDJ inclus). En suivi : appeler Havaiki (+689 40 93 40 15, 19h30–21h30 FR) & relancer Fafapiti du 16 au 20 janv. (fermé jusqu’au 15/01).',
-      advice: 'Vos 5 nuits sont couvertes par Takava Lodge (~971 €, zéro pression !). Reste à comparer avec les retours en demi-pension d’Havaiki (tél. +689 40 93 40 15) et de Fafapiti (en congés annuels du 10 déc. au 15 janv.). Fareana Lodge a répondu complet du 3 au 7 juin.',
+      defaultRef: '✓ Takava Lodge réservé (~971 €, vérifier date limite Booking). Demandes KoriKori (5n) & Havaiki (appel mar. 22 déc. +689 40 93 40 15) + Fafapiti libre 5–8 juin.',
+      advice: 'Option Sud (3–5 juin) écartée : Motu Aito & Raimiti imposent 3 nuits min., et Tetamanu Village est rustique (douche froide, ~419 € + 1h30 bateau). Tout se joue tranquillement au Nord !',
       defaultCostByScen: { 1: 971, 2: 971, 3: 971 },
       defaultOptByScen: { 1: 'fak_takava', 2: 'fak_takava', 3: 'fak_takava' },
+      landmarks: [
+        { name: '✈️ Aérodrome Fakarava', lat: -16.05407, lng: -145.65642 },
+        { name: '🏘️ Rotoava (clubs & quai requins)', lat: -16.05638, lng: -145.61859 },
+        { name: '🏖️ Plage PK 9 & Passe Garuae', lat: -16.06429, lng: -145.68220 }
+      ],
       options: [
         {
           id: 'fak_takava',
-          name: 'Takava Lodge — 5 nuits plage privée & clim (✓ Réservé en tampon annulable)',
-          zone: 'Fakarava Nord (~9 km Rotoava / ~11 km aéroport) · 9,1/10 Booking',
-          price: '~194 € / nuit (~971 € les 5n · PDJ inclus)',
+          num: 1,
+          pinLabel: '1 · Takava Lodge (✓ ~971 €)',
+          lat: -16.12668,
+          lng: -145.57933,
+          labelDir: 'dir-right',
+          stateTag: '✓ Tampon sécurisé',
+          stateClass: 'booked',
+          name: 'Takava Lodge (5 nuits réservées)',
+          zone: 'Motu Est · ~9 km au sud de Rotoava (relevés récents ~1 051 €)',
+          price: '~971 € (PDJ inclus)',
           estTotal: 971,
-          desc: 'Plage privée de sable blanc, climatisation, vue lagon, petit-déjeuner continental inclus, vélos gratuits et location de trottinettes électriques. Compter ~200–300 € pour les 5 dîners (~1 200–1 350 € tout compris).'
+          specs: ['🏖️ Plage privée calme', '❄️ Climatisation', '🥐 Petit-déjeuner inclus', '⚠️ Vérifier date annulation'],
+          pro: 'Bungalow plage climatisé et intime déjà verrouillé à bon prix sur les 5 nuits.',
+          con: 'Vérifier la date limite d’annulation Booking ; prévoir ~200–300 € pour les 5 dîners.'
         },
         {
-          id: 'fak_fafapiti',
-          name: 'Fafapiti Lodge — 5 nuits Demi-Pension (Mail envoyé · Relance 16–20 janv.)',
-          zone: 'Fakarava Nord · PK 15 (Valérie & René · +689 87 24 01 21)',
-          price: '33 000 XPF / nuit DP (~1 383 € les 5n + taxe 100 XPF/p/n)',
-          estTotal: 1383,
-          desc: 'Demi-pension incluse (+412 € bruts vs Takava mais couvre 5 dîners !), navette aéroport, vélos, kayaks et Wi-Fi gratuits (sans clim ; apporter ses serviettes de plage). ⚠️ Fermé du 10 déc. au 15 janv. (fafapiticontact@gmail.com). Voisin Fareana Lodge (22 000 XPF/n) dispo uniquement la dernière nuit 7–8 juin.'
+          id: 'fak_korikori',
+          num: 2,
+          pinLabel: '2 · KoriKori Lodge (demande 5n)',
+          lat: -16.08864,
+          lng: -145.60437,
+          labelDir: 'dir-left',
+          stateTag: '✉️ Demande 5n envoyée',
+          stateClass: 'quote',
+          name: 'KoriKori Lodge Fakarava',
+          zone: 'Motu Est · 4 km de Rotoava (korikorilodge@gmail.com)',
+          price: 'Attente tarif 5n DP (House ~309 €/2n)',
+          estTotal: 1150,
+          specs: ['🍽️ Demi-pension conviviale', '🌬️ Ventilateurs', '🛶 Kayaks gratuits', '🚐 Transfert 2 202 XPF/pers'],
+          pro: 'Plus proche du village que Takava (4 km), kayaks gratuits et table demi-pension recommandée par le LP.',
+          con: 'Lodge ventilé sans clim (NB : Korikori House ~309 €/2n est climatisée en location autonome).'
         },
         {
           id: 'fak_havaiki',
-          name: 'Havaiki Lodge — 5 nuits Demi-Pension (Mail envoyé · Appeler +689 40 93 40 15)',
-          zone: 'Fakarava Nord · Proche Rotoava & ferme perlière sur place (info@havaiki.com)',
-          price: '~1 219 € (Jardin s/clim), ~1 489 € (Jardin clim) ou ~1 704 € (Plage clim)',
+          num: 3,
+          pinLabel: '3 · Havaiki (appel 22 déc.)',
+          lat: -16.07266,
+          lng: -145.61489,
+          labelDir: 'dir-right',
+          stateTag: '📞 Appel mar. 22 déc.',
+          stateClass: 'quote',
+          name: 'Havaiki Lodge (5 nuits Demi-Pension)',
+          zone: '1,9 km de Rotoava (info@havaiki.com · +689 40 93 40 15)',
+          price: '~1 219 à 1 704 € DP',
           estTotal: 1489,
-          desc: 'Demi-pension incluse, plage corallienne blanche, loterie de la perle sur place (lun/mer/ven 9h) et clubs de plongée tout proches (+ transfert ~34 €). Appeler entre 19h30 et 21h30 FR. (Plan B autonome : Korikori house ~883 €).'
+          specs: ['🏖️ Plage & ponton', '🍽️ Demi-pension incluse', '🦪 Loterie perle sur place', '📞 19h30–21h30 FR'],
+          pro: 'Confort tout-en-un près du village et des centres de plongée.',
+          con: 'Plus fréquenté le midi ; Bungalow Beach climatisé nettement plus cher que Takava.'
+        },
+        {
+          id: 'fak_fafapiti',
+          num: 4,
+          pinLabel: '4 · Fafapiti PK 15 (5–8/06 · ~835 €)',
+          lat: -16.17233,
+          lng: -145.54928,
+          labelDir: 'dir-right',
+          stateTag: '⚠️ Complet 3–4 · Libre 5–8/06',
+          stateClass: 'warn',
+          name: 'Fafapiti Lodge (3 nuits du 5 au 8 juin)',
+          zone: 'Motu Est · PK 15 (René, fermé du 10 déc. au 15 janv.)',
+          price: '~835 € DP / 3n (vs 1 108 € web)',
+          estTotal: 1152,
+          specs: ['🍽️ Demi-pension (33 000 XPF/n)', '🏖️ Plage PK 15', '🌬️ Sans climatisation', '🚫 Acompte non remboursable'],
+          pro: 'Tarif direct 2027 intéressant (~835 € TTC + taxe pour 3n DP) ; relance vers le 16–20 janvier.',
+          con: 'Impose un split les 3–5 juin, sans clim, et acompte non remboursable risqué avant Air Tahiti.'
+        },
+        {
+          id: 'fak_split_2n',
+          num: 5,
+          pinLabel: '5 · Pacific Lodge PK 8,5 (~317 €/2n)',
+          lat: -16.07066,
+          lng: -145.69408,
+          labelDir: 'dir-bottom',
+          stateTag: '🟠 Si split 3–5 juin',
+          stateClass: 'open',
+          name: 'Options Split 3–5 juin : Pacific Lodge / Fare Moana',
+          zone: 'Pacific Lodge PK 8,5 (~317 €) · Fare Moana Rotoava (~338 €) · Korikori House (~309 €)',
+          price: '~309 à 338 € les 2n',
+          estTotal: 1152,
+          specs: ['🏖️ Pacific : 10 min à pied PK 9', '❄️ Fare Moana : Rotoava clim+PDJ', '❄️ Korikori House : ~309 €', '🔄 Complète Fafapiti 5–8/06'],
+          pro: 'Trois bases Nord propres (~309–338 €) si vous choisissez le combiné 2n (3–5 juin) + 3n Fafapiti (5–8 juin).',
+          con: 'Pacific Lodge s’entend hors frais Airbnb ; Fare Moana est à 1,1 km du centre de Rotoava.'
         }
       ]
     },
     {
       id: 'tahiti_retour',
-      step: 'Étape 6 · Mar. 8 → Jeu. 10 juin 2027',
-      title: 'Tahiti (fin de séjour) — 2 nuits (devis Le Tahiti Pearl -25 % + nuit Faa’a)',
+      shortNav: '6 · Tahiti (2n)',
+      needsChoice: true,
+      step: 'Étape 6 · Mar. 8 → Jeu. 10 juin 2027 (2 nuits)',
+      title: 'Tahiti — Attente devis Pearl (1n ou 2n) + nuit aéroport',
       nights: 2,
       pillClass: 'tahiti',
-      statusBadgeClass: 'quote',
-      islandStatus: '✉️ Devis Pearl (-25 %) envoyé',
+      islandStatus: '🟡 Devis Pearl en cours',
       defaultStatus: 'quote',
-      defaultRef: 'Mail envoyé à reservations@pearlresorts.com : chiffrage 1n (8–9 juin, ~225 € -25 % qui débloque Bora) vs 2n (comparé aux 1 233 € Booking). Nuit 9–10 juin : Airport Motel (~119 €) ou Fare Suisse (~99 €).',
-      advice: 'Astuce clé du devis Pearl : 1 nuit au Le Tahiti by Pearl Resorts (8 → 9 juin, ~225 €) suffit à débloquer les -25 % Island Dream à Bora Bora ! Pour la nuit du 9 → 10 juin avant le vol AF019 de 07h40, dormez à 5 min du Terminal 1 (sauf tarif direct Pearl 2n imbattable). Taxe Tahiti 2027 : 3,02 €/pers/n.',
+      defaultRef: 'Booking affiche 1 233 € pour 2n au Tahiti Pearl — attente tarif direct remisé. Si 1n Arue (8–9 juin), bloquer Airport Motel (~119 €) ou Fare Suisse (~99 €) le 9–10 juin.',
+      advice: 'Vol retour jeudi 10 juin à 07h40 : si le devis Pearl 2 nuits reste cher, ne gardez qu’1 nuit à Arue (8–9 juin, ~225 € qui débloque -25 % à Bora) et dormez face à l’aéroport le 9–10 juin.',
       defaultCostByScen: { 1: 344, 2: 344, 3: 344 },
       defaultOptByScen: { 1: 'tah2_pearl_split', 2: 'tah2_pearl_split', 3: 'tah2_pearl_split' },
+      landmarks: [
+        { name: '✈️ Aéroport Faa’a (AF019 07h40)', lat: -17.55959, lng: -149.61078 },
+        { name: '🛍️ Marché & Quai Papeete', lat: -17.53730, lng: -149.56650 }
+      ],
       options: [
         {
           id: 'tah2_pearl_split',
-          name: 'Duo optimisé : 1n Le Tahiti by Pearl (-25 %) + 1n proche aéroport Faa’a',
-          zone: '8–9 juin Arue (plage sable noir Lafayette) + 9–10 juin Faa’a (5 min T1)',
-          price: '~225 € (Le Tahiti -25 %) + ~99–119 € (Fare Suisse / Airport Motel) ≈ 344 €',
+          num: 1,
+          pinLabel: '1 · Le Tahiti Pearl (~225 € · 8–9/06)',
+          lat: -17.51791,
+          lng: -149.50666,
+          labelDir: 'dir-right',
+          stateTag: '✉️ Devis direct attendu',
+          stateClass: 'quote',
+          name: 'Le Tahiti by Pearl Resorts (1n 8–9 juin ou 2n)',
+          zone: 'Arue · Plage sable noir (1 233 € / 2n sur Booking hors remise)',
+          price: '~225 € est. (1n) + Nuit 2 ≈ 344 €',
           estTotal: 344,
-          desc: 'Débloque la remise Island Dream (-25 %) sur Le Bora Bora tout en sécurisant un réveil serein à 5 min de l’aéroport le 10 juin matin (Tahiti Airport Motel ~119 € ou Fare Suisse ~99 €). Devis 2 nuits également demandé pour comparer aux 1 233 € vus sur Booking.'
+          specs: ['🔑 Active -25 % Island Dream Bora', '🏖️ Piscine & plage Lafayette', '📊 Comparer 1n vs 2n direct', '🛡️ Annulable'],
+          pro: '1 seule nuit suffit à activer la remise combinée Pearl Resorts tout en gardant un budget Tahiti à ~344 €.',
+          con: 'À ~25 min de Faa’a : moins pratique que l’Airport Motel pour le réveil à 04h45 le jeudi 10 juin.'
         },
         {
-          id: 'tah2_papeete',
-          name: '2 nuits fixes secteur Faa’a / Papeete (InterContinental, Te Moana ou Kon Tiki)',
-          zone: 'Entre marina Papeete (catamaran Tetiaroa) et aéroport Faa’a',
-          price: '~220–324 € / nuit (~440–650 € les 2n)',
-          estTotal: 480,
-          desc: 'Option sans changement d’hôtel si l’offre Pearl n’est pas retenue à Bora Bora (Kon Tiki face au quai Tetiaroa et aux roulottes ; attention aux ~17,6 % de taxes + taxe de séjour chez InterContinental).'
-        },
+          id: 'tah2_airport',
+          num: 2,
+          pinLabel: '2 · Airport Motel / Fare Suisse (~99–119 €)',
+          lat: -17.55983,
+          lng: -149.60912,
+          labelDir: 'dir-left',
+          stateTag: '🟠 Nuit du 9–10 juin',
+          stateClass: 'open',
+          name: 'Nuit veille de vol (9–10 juin) : Airport Motel ou Fare Suisse',
+          zone: 'Face au Terminal 1 Faa’a (~119 €) ou Papeete avec navette (~99 €)',
+          price: '~99 à 119 € la nuit',
+          estTotal: 344,
+          specs: ['✈️ 2 min à pied du T1', '❄️ Climatisé', '🚐 Fare Suisse : navette incl.', '🛡️ Annulable Booking'],
+          pro: 'Zéro stress taxi le matin du vol international AF019 de 07h40.',
+          con: 'Étape fonctionnelle pour la dernière courte nuit.'
+        }
+      ]
+    },
+    {
+      id: 'rangiroa',
+      shortNav: '✓ Rangiroa (réservé)',
+      needsChoice: false,
+      step: 'Étape 4 · Lun. 31 mai → Jeu. 3 juin 2027 (3 nuits)',
+      title: 'Rangiroa — ✓ Sécurisé (Rangiroa Reef Lodge · 387 €)',
+      nights: 3,
+      pillClass: 'rangiroa',
+      islandStatus: '🟢 Réservé annulable (387 €)',
+      defaultStatus: 'booked',
+      defaultCost: 387,
+      defaultRef: '✓ Rangiroa Reef Lodge réservé : 387 € les 3 nuits, studio 25 m² climatisé, annulable jusqu’au 30 mai 2027, repas en sus, espèces uniquement.',
+      advice: 'Étape 100 % réglée : prévoir les 387 € (~46 200 XPF) en espèces sur place (DAB présents à Rangiroa).',
+      defaultCostByScen: { 1: 387, 2: 387, 3: 387 },
+      defaultOptByScen: { 1: 'rgi_reef', 2: 'rgi_reef', 3: 'rgi_reef' },
+      landmarks: [
+        { name: '✈️ Aéroport Rangiroa', lat: -14.95325, lng: -147.66446 },
+        { name: '🐬 Passe de Tiputa', lat: -14.97118, lng: -147.62856 },
+        { name: '🏧 DAB Avatoru', lat: -14.94581, lng: -147.70594 }
+      ],
+      options: [
         {
-          id: 'tah2_lagoon_pilotis',
-          name: 'Alternative « Bouquet final Pilotis » : 1n Tahiti Lagoon Resort + 1n Faa’a',
-          zone: '8–9 juin Punaauia face à Moorea + 9–10 juin Tahiti Airport Motel',
-          price: '~754 € (1n pilotis 56 m² TTC) + ~119 € (Airport Motel) ≈ 873 €',
-          estTotal: 873,
-          desc: 'Si vous choisissez l’option hors pilotis à Bora Bora (~750 €, Scénario 3), permet de vivre 1 vraie nuit sur pilotis face au coucher de soleil sur Moorea le 8 juin tout en restant ~1 300 € sous le plafond de 10 800 € !'
+          id: 'rgi_reef',
+          num: 1,
+          pinLabel: '1 · Rangiroa Reef Lodge (✓ 387 €)',
+          lat: -14.95150,
+          lng: -147.67450,
+          labelDir: 'dir-bottom',
+          stateTag: '✓ Réservé annulable',
+          stateClass: 'booked',
+          name: 'Rangiroa Reef Lodge (Studio 25 m²)',
+          zone: '1 km aéroport (9,5/10 Booking · annulable jusqu’au 30/05/2027)',
+          price: '387 € les 3n (espèces)',
+          estTotal: 387,
+          specs: ['❄️ Climatisation', '🍳 Kitchenette & vélos', '🛡️ Annulable 30/05/2027', '💵 Espèces uniquement'],
+          pro: 'Tarif imbattable avec climatisation et vélos gratuits.',
+          con: 'Repas en sus et paiement en espèces XPF uniquement.'
         }
       ]
     }
@@ -2312,8 +2524,108 @@
       quoteStages,
       quoteNights,
       estimatedSum,
-      targetSum: HOTEL_SCENARIO_TARGETS[scen] || 5914
+      targetSum: HOTEL_SCENARIO_TARGETS[scen] || 5359
     };
+  }
+
+  function destroyHotelMaps() {
+    Object.keys(hotelMapRegistry).forEach(k => {
+      try { hotelMapRegistry[k].map.remove(); } catch (e) {}
+      delete hotelMapRegistry[k];
+    });
+  }
+
+  function mountHotelStageMaps() {
+    if (typeof L === 'undefined') return;
+    HOTEL_STAGES.forEach(st => {
+      const el = document.getElementById('hmap-' + st.id);
+      if (!el) return;
+      const stState = getStageState(st);
+
+      const map = L.map(el, { zoomControl: true, scrollWheelZoom: false, attributionControl: true });
+      const topoLayer = L.tileLayer(
+        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+        { maxZoom: 17, attribution: 'Tiles &copy; Esri' }
+      );
+      const satImagery = L.tileLayer(
+        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+        { maxZoom: 17, attribution: 'Tiles &copy; Esri' }
+      );
+      const satLabels = L.tileLayer(
+        'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
+        { maxZoom: 17 }
+      );
+      const satLayer = L.layerGroup([satImagery, satLabels]);
+      satLayer.addTo(map);
+
+      const boundsPts = [];
+
+      (st.landmarks || []).forEach(lm => {
+        boundsPts.push([lm.lat, lm.lng]);
+        const lmIcon = L.divIcon({
+          className: '',
+          html: '<span class="lmark-pill">' + escapeHtml(lm.name) + '</span>',
+          iconSize: [16, 16],
+          iconAnchor: [8, 8]
+        });
+        L.marker([lm.lat, lm.lng], { icon: lmIcon, zIndexOffset: 100 })
+          .bindPopup('<b>Repère :</b> ' + escapeHtml(lm.name))
+          .addTo(map);
+      });
+
+      const markersByOpt = {};
+      st.options.forEach(opt => {
+        boundsPts.push([opt.lat, opt.lng]);
+        const isSel = opt.id === stState.selectedOpt;
+        const hIcon = L.divIcon({
+          className: '',
+          html:
+            '<div class="hpin-node ' + (opt.labelDir || '') + (isSel ? ' is-selected' : '') + '">' +
+              '<span class="hpin-circle">' + (isSel ? '★' : opt.num) + '</span>' +
+              '<span class="hpin-lbl">' + escapeHtml(opt.pinLabel) + '</span>' +
+            '</div>',
+          iconSize: [28, 28],
+          iconAnchor: [14, 14]
+        });
+        const mk = L.marker([opt.lat, opt.lng], { icon: hIcon, zIndexOffset: isSel ? 900 : 500 })
+          .bindPopup(
+            '<b>' + opt.num + '. ' + escapeHtml(opt.name) + '</b><br>' +
+            '<span style="color:#0b6f72;font-weight:700">' + escapeHtml(opt.price) + '</span> · ' + escapeHtml(opt.stateTag) + '<br>' +
+            '<small>' + escapeHtml(opt.zone) + '</small>'
+          )
+          .addTo(map);
+        mk.on('click', () => {
+          const cardEl = document.getElementById('hopt-' + opt.id);
+          if (cardEl) {
+            cardEl.classList.remove('flash-highlight');
+            void cardEl.offsetWidth;
+            cardEl.classList.add('flash-highlight');
+            setTimeout(() => cardEl.classList.remove('flash-highlight'), 1800);
+          }
+        });
+        markersByOpt[opt.id] = mk;
+      });
+
+      const bounds = boundsPts.length ? L.latLngBounds(boundsPts) : null;
+      const entry = { map, satLayer, topoLayer, mode: 'sat', markersByOpt, bounds, fitted: false, el };
+      hotelMapRegistry[st.id] = entry;
+
+      if (el.offsetWidth > 0 && el.offsetHeight > 0 && bounds && bounds.isValid()) {
+        map.fitBounds(bounds, { padding: [46, 46], maxZoom: 13 });
+        entry.fitted = true;
+      }
+    });
+  }
+
+  function refreshAllHotelMaps(forceRefit) {
+    Object.values(hotelMapRegistry).forEach(entry => {
+      if (!entry.el || entry.el.offsetWidth === 0 || entry.el.offsetHeight === 0) return;
+      entry.map.invalidateSize();
+      if ((forceRefit || !entry.fitted) && entry.bounds && entry.bounds.isValid()) {
+        entry.map.fitBounds(entry.bounds, { padding: [46, 46], maxZoom: 13 });
+        entry.fitted = true;
+      }
+    });
   }
 
   function renderHotelsSection() {
@@ -2335,11 +2647,11 @@
     const elCurr = document.getElementById('hkpi-current');
     const elDelta = document.getElementById('hkpi-delta');
 
-    if (elBooked) elBooked.textContent = totals.bookedStages + ' / ' + HOTEL_STAGES.length + ' étapes réservées';
+    if (elBooked) elBooked.textContent = totals.bookedStages + ' / ' + HOTEL_STAGES.length + ' étapes sécurisées';
     if (elNights) {
       elNights.textContent =
         totals.bookedNights + ' / 20 nuits sécurisées · ' +
-        totals.quoteStages + ' en devis/attente (' + totals.quoteNights + 'n)';
+        totals.quoteStages + ' en devis/appel (' + totals.quoteNights + 'n)';
     }
     if (elTarget) elTarget.textContent = fmtEur(totals.targetSum);
     if (elScenLbl) elScenLbl.textContent = scenInfo.name;
@@ -2348,19 +2660,26 @@
       const terrainEst = totals.estimatedSum + 4350;
       const capMargin = 10800 - terrainEst;
       if (capMargin >= 0) {
-        elDelta.textContent = 'Total terrain estimé : ' + fmtEur(terrainEst) + ' (+' + fmtEur(capMargin) + ' sous les 10 800 €)';
+        elDelta.textContent = 'Budget sur place : ' + fmtEur(terrainEst) + ' (+' + fmtEur(capMargin) + ' vs 10 800 €)';
       } else {
-        elDelta.textContent = 'Total terrain estimé : ' + fmtEur(terrainEst) + ' (-' + fmtEur(Math.abs(capMargin)) + ' vs 10 800 €)';
+        elDelta.textContent = 'Budget sur place : ' + fmtEur(terrainEst) + ' (−' + fmtEur(Math.abs(capMargin)) + ' vs 10 800 €)';
       }
     }
 
-    // Preserve focus if user is currently typing inside cost or ref input
+    document.querySelectorAll('[data-hfilter]').forEach(btn => {
+      btn.classList.toggle('on', btn.dataset.hfilter === hotelFilterMode);
+    });
+
     const activeEl = document.activeElement;
     if (activeEl && host.contains(activeEl) && activeEl.tagName === 'INPUT') {
       return;
     }
 
-    let html = '';
+    destroyHotelMaps();
+
+    let compactBookedHtml = '';
+    let cardsHtml = '';
+
     HOTEL_STAGES.forEach(st => {
       const stState = getStageState(st);
       const isBooked = stState.status === 'booked';
@@ -2369,28 +2688,49 @@
       const placeholderCost = optChosen ? optChosen.estTotal : st.defaultCostByScen[scen];
       const pillTone = isBooked ? ' booked' : (isQuote ? ' quote' : ' todo');
 
+      if (hotelFilterMode === 'pending' && !st.needsChoice && isBooked && !expandedBookedStages[st.id]) {
+        compactBookedHtml +=
+          '<div class="booked-compact-strip" id="hstage-' + st.id + '">' +
+            '<div><b>✓ Déjà sécurisé :</b> ' + escapeHtml(st.step) + ' — <b>' + escapeHtml(optChosen.name) + '</b> (' + escapeHtml(optChosen.price) + ', annulable 30/05/2027)</div>' +
+            '<button type="button" class="btn-sm" data-expand-booked="' + st.id + '">🗺️ Carte &amp; détails</button>' +
+          '</div>';
+        return;
+      }
+
       let optsHtml = '';
       st.options.forEach(opt => {
         const sel = opt.id === stState.selectedOpt;
+        const specsHtml = (opt.specs || []).map(sp => '<span class="hspec-chip">' + escapeHtml(sp) + '</span>').join('');
         optsHtml +=
-          '<div class="hopt-card' + (sel ? ' selected' : '') + '">' +
+          '<div class="hopt-card' + (sel ? ' selected' : '') + '" id="hopt-' + opt.id + '">' +
             '<div>' +
               '<div class="hopt-top">' +
-                '<b>' + escapeHtml(opt.name) + '</b>' +
+                '<div class="hopt-title-wrap">' +
+                  '<span class="hopt-num-badge">' + (sel ? '★' : opt.num) + '</span>' +
+                  '<b>' + escapeHtml(opt.name) + '</b>' +
+                '</div>' +
                 '<span class="hopt-price">' + escapeHtml(opt.price) + '</span>' +
               '</div>' +
-              '<div class="hopt-zone">' + escapeHtml(opt.zone) + '</div>' +
-              '<p class="hopt-desc">' + escapeHtml(opt.desc) + '</p>' +
+              '<div class="hopt-status-row">' +
+                '<span class="hopt-zone" style="margin:0">' + escapeHtml(opt.zone) + '</span>' +
+                '<span class="hopt-state-tag ' + (opt.stateClass || 'open') + '">' + escapeHtml(opt.stateTag || '') + '</span>' +
+              '</div>' +
+              '<div class="hopt-specs">' + specsHtml + '</div>' +
+              '<ul class="hopt-bullets">' +
+                '<li><b class="pro">✓</b> ' + escapeHtml(opt.pro || '') + '</li>' +
+                '<li><b class="con">⚠️</b> ' + escapeHtml(opt.con || '') + '</li>' +
+              '</ul>' +
             '</div>' +
             '<div class="hopt-foot">' +
+              '<button type="button" class="hopt-locate-btn" data-locate-hotel="' + st.id + ':' + opt.id + '">📍 Voir sur carte</button>' +
               '<button type="button" class="hopt-pick" data-pick-hotel="' + st.id + ':' + opt.id + '">' +
-                (sel ? '★ Option retenue' : 'Choisir cette option') +
+                (sel ? '★ Option retenue' : 'Retenir cette piste') +
               '</button>' +
             '</div>' +
           '</div>';
       });
 
-      html +=
+      cardsHtml +=
         '<article class="hstage-card' + (isBooked ? ' is-booked' : (isQuote ? ' is-quote' : '')) + '" id="hstage-' + st.id + '">' +
           '<div class="hstage-head">' +
             '<div>' +
@@ -2403,37 +2743,202 @@
             '</div>' +
             '<div class="hstatus-group" role="group" aria-label="Statut réservation">' +
               '<button type="button" class="hstatus-btn' + (stState.status === 'todo' ? ' on' : '') + '" data-set-hstatus="' + st.id + ':todo" data-hstatus-val="todo">À trancher</button>' +
-              '<button type="button" class="hstatus-btn' + (stState.status === 'quote' ? ' on' : '') + '" data-set-hstatus="' + st.id + ':quote" data-hstatus-val="quote">⏳ Devis / Attente</button>' +
+              '<button type="button" class="hstatus-btn' + (stState.status === 'quote' ? ' on' : '') + '" data-set-hstatus="' + st.id + ':quote" data-hstatus-val="quote">⏳ En cours</button>' +
               '<button type="button" class="hstatus-btn' + (stState.status === 'booked' ? ' on' : '') + '" data-set-hstatus="' + st.id + ':booked" data-hstatus-val="booked">✓ Réservé</button>' +
             '</div>' +
           '</div>' +
+
+          '<div class="hmap-box">' +
+            '<div class="hmap-toolbar">' +
+              '<div class="hmap-legend">' +
+                '<span><i class="hmap-dot-sample" style="background:#1d7a4c"></i>★ Piste retenue</span>' +
+                '<span><i class="hmap-dot-sample" style="background:#c96a2b"></i>1–' + st.options.length + ' Hôtels comparés</span>' +
+                '<span><i class="hmap-dot-sample" style="background:#12302e"></i>Repères île</span>' +
+              '</div>' +
+              '<div class="day-nav-btns">' +
+                '<button type="button" class="chip-btn mini" data-hmap-layer="' + st.id + '">Carte &amp; Relief</button>' +
+                '<button type="button" class="chip-btn mini" data-hmap-fit="' + st.id + '">Recadrer</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="hstage-map" id="hmap-' + st.id + '" aria-label="Carte des hôtels ' + escapeHtml(st.title) + '"></div>' +
+          '</div>' +
+
           '<div class="hoptions-grid">' + optsHtml + '</div>' +
           '<div class="hstage-tracker">' +
             '<div class="htrack-field">' +
-              '<label for="hcost-' + st.id + '">Coût total étape (€)</label>' +
+              '<label for="hcost-' + st.id + '">Coût étape (€)</label>' +
               '<input id="hcost-' + st.id + '" type="number" inputmode="decimal" data-hotel-cost="' + st.id + '" placeholder="Estimé : ' + placeholderCost + ' €" value="' + escapeHtml(stState.cost) + '">' +
             '</div>' +
             '<div class="htrack-field">' +
-              '<label for="href-' + st.id + '">Statut, contact / relance &amp; conditions d’annulation</label>' +
-              '<input id="href-' + st.id + '" type="text" data-hotel-ref="' + st.id + '" placeholder="Ex : Réservé annulable, tél. +689…, relance 16–20 janv.…" value="' + escapeHtml(stState.ref) + '">' +
+              '<label for="href-' + st.id + '">Suivi contact, relance &amp; conditions d’annulation</label>' +
+              '<input id="href-' + st.id + '" type="text" data-hotel-ref="' + st.id + '" placeholder="Ex : Appel 22 déc., devis Pearl, date limite annulation…" value="' + escapeHtml(stState.ref) + '">' +
             '</div>' +
           '</div>' +
         '</article>';
     });
-    host.innerHTML = html;
+
+    host.innerHTML = compactBookedHtml + cardsHtml;
+    mountHotelStageMaps();
+    setTimeout(() => refreshAllHotelMaps(false), 90);
+  }
+
+  function initStickyJumpMenus() {
+    document.addEventListener('click', (e) => {
+      const pJump = e.target.closest('[data-prog-jump]');
+      if (pJump) {
+        e.preventDefault();
+        const anchorId = pJump.dataset.progJump;
+        if (typeof setIslandFilter === 'function' && activeIslandFilter !== 'Tout') {
+          setIslandFilter('Tout', false);
+        }
+        if (activeTagFilter !== 'all') {
+          activeTagFilter = 'all';
+          document.querySelectorAll('#tag-filters button[data-tag]').forEach(x => x.classList.toggle('on', x.dataset.tag === 'all'));
+          applyProgrammeFilters();
+        }
+        document.querySelectorAll('[data-prog-jump]').forEach(b => b.classList.toggle('active', b === pJump));
+        document.getElementById(anchorId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+
+      const hJump = e.target.closest('[data-hotel-jump]');
+      if (hJump) {
+        e.preventDefault();
+        const stageId = hJump.dataset.hotelJump;
+        if (stageId === 'rangiroa' && hotelFilterMode === 'pending' && !expandedBookedStages['rangiroa']) {
+          expandedBookedStages['rangiroa'] = true;
+          renderHotelsSection();
+        }
+        document.querySelectorAll('[data-hotel-jump]').forEach(b => b.classList.toggle('active', b === hJump));
+        setTimeout(() => {
+          document.getElementById('hstage-' + stageId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 40);
+        return;
+      }
+
+      const gMapToggle = e.target.closest('#btn-toggle-global-map');
+      if (gMapToggle) {
+        const drawer = document.getElementById('global-map-drawer');
+        if (drawer) {
+          const willOpen = drawer.hasAttribute('hidden');
+          if (willOpen) {
+            drawer.removeAttribute('hidden');
+            gMapToggle.classList.add('on');
+            setTimeout(() => {
+              if (window.__ldmMap) {
+                window.__ldmMap.invalidateSize();
+                if (window.__ldmEnsureFitted) window.__ldmEnsureFitted();
+              }
+            }, 90);
+          } else {
+            drawer.setAttribute('hidden', '');
+            gMapToggle.classList.remove('on');
+          }
+        }
+      }
+    });
+
+    const chapters = Array.from(document.querySelectorAll('.island-chapter[id]'));
+    if (chapters.length && 'IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(ent => {
+          if (ent.isIntersecting) {
+            const id = ent.target.id;
+            document.querySelectorAll('[data-prog-jump]').forEach(b => {
+              b.classList.toggle('active', b.dataset.progJump === id);
+            });
+          }
+        });
+      }, { rootMargin: '-135px 0px -68% 0px', threshold: 0 });
+      chapters.forEach(ch => obs.observe(ch));
+    }
   }
 
   function initHotelsControls() {
+    initStickyJumpMenus();
+
+    window.addEventListener('resize', () => {
+      refreshAllHotelMaps(false);
+    });
+
     document.addEventListener('click', (e) => {
+      const filterBtn = e.target.closest('[data-hfilter]');
+      if (filterBtn) {
+        hotelFilterMode = filterBtn.dataset.hfilter;
+        renderHotelsSection();
+        return;
+      }
+
+      const expandBtn = e.target.closest('[data-expand-booked]');
+      if (expandBtn) {
+        const stId = expandBtn.dataset.expandBooked;
+        expandedBookedStages[stId] = true;
+        renderHotelsSection();
+        setTimeout(() => {
+          document.getElementById('hstage-' + stId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 70);
+        return;
+      }
+
+      const locateBtn = e.target.closest('[data-locate-hotel]');
+      if (locateBtn) {
+        const [stageId, optId] = locateBtn.dataset.locateHotel.split(':');
+        const entry = hotelMapRegistry[stageId];
+        const stObj = HOTEL_STAGES.find(x => x.id === stageId);
+        const optObj = stObj ? stObj.options.find(o => o.id === optId) : null;
+        if (entry && optObj) {
+          document.getElementById('hmap-' + stageId)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          entry.map.invalidateSize();
+          entry.map.flyTo([optObj.lat, optObj.lng], 14, { duration: 0.55 });
+          const mk = entry.markersByOpt[optId];
+          if (mk) setTimeout(() => mk.openPopup(), 350);
+        }
+        return;
+      }
+
+      const layerBtn = e.target.closest('[data-hmap-layer]');
+      if (layerBtn) {
+        const stId = layerBtn.dataset.hmapLayer;
+        const entry = hotelMapRegistry[stId];
+        if (entry) {
+          if (entry.mode === 'sat') {
+            entry.map.removeLayer(entry.satLayer);
+            entry.topoLayer.addTo(entry.map);
+            entry.mode = 'topo';
+            layerBtn.textContent = 'Satellite & Lagons';
+          } else {
+            entry.map.removeLayer(entry.topoLayer);
+            entry.satLayer.addTo(entry.map);
+            entry.mode = 'sat';
+            layerBtn.textContent = 'Carte & Relief';
+          }
+        }
+        return;
+      }
+
+      const fitBtn = e.target.closest('[data-hmap-fit]');
+      if (fitBtn) {
+        const stId = fitBtn.dataset.hmapFit;
+        const entry = hotelMapRegistry[stId];
+        if (entry && entry.bounds && entry.bounds.isValid()) {
+          entry.map.invalidateSize();
+          entry.map.fitBounds(entry.bounds, { padding: [46, 46], maxZoom: 13 });
+        }
+        return;
+      }
+
       const jumpHotelBtn = e.target.closest('[data-jump-hotel-island]');
       if (jumpHotelBtn) {
         const isl = jumpHotelBtn.dataset.jumpHotelIsland;
         const stId = HOTEL_STAGE_BY_ISLAND[isl] || 'moorea';
+        if (stId === 'rangiroa') expandedBookedStages['rangiroa'] = true;
         if (IS_CANVAS) {
           setActiveTab('hotels', true);
+          renderHotelsSection();
           setTimeout(() => {
+            refreshAllHotelMaps(false);
             document.getElementById('hstage-' + stId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }, 120);
+          }, 140);
         } else {
           window.location.href = 'hotels.html#hstage-' + stId;
         }
@@ -2454,7 +2959,7 @@
         appState.hotels[stageId] = nextStage;
         persistFromUserAction();
         renderAll();
-        showToast('Option hébergement sélectionnée !');
+        showToast('Piste hébergement retenue !');
         return;
       }
 
@@ -2466,7 +2971,7 @@
         persistFromUserAction();
         renderAll();
         if (statusVal === 'booked') showToast('Étape marquée comme réservée ✓');
-        else if (statusVal === 'quote') showToast('Étape marquée en devis / attente ⏳');
+        else if (statusVal === 'quote') showToast('Étape marquée en cours ⏳');
       }
     });
 
