@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hôtels encore à choisir & Cartes · Lune de miel en Polynésie 2027</title>
+  <title>Hébergements B2 : Réservé vs Options B · Lune de miel en Polynésie 2027</title>
   <meta name="description" content="Cartes interactives par île et fiches comparatives des hôtels encore à choisir pour nos 20 nuits en Polynésie.">
   <meta name="theme-color" content="#052f33">
   <link rel="manifest" href="manifest.webmanifest">
@@ -33,8 +33,8 @@
         <span id="offline-status-text">Hors-ligne prêt ✓</span>
       </button>
     </div>
-    <h1 id="hero-title">Hôtels encore à choisir</h1>
-    <p class="sub" id="hero-sub">Cartes interactives par île et fiches comparatives (mise à jour du 21 décembre 2026).</p>
+    <h1 id="hero-title">Hébergements : Réservé vs Options B</h1>
+    <p class="sub" id="hero-sub">6/6 confirmés Booking (7 551,71 € bruts) — comparez vos réservations aux Options B avec cartes et échéances d’annulation.</p>
     <div class="stats">
       <div class="stat clickable" id="stat-countdown" title="Aller au programme">
         <b id="stat-countdown-val">21 jours</b>
@@ -58,10 +58,10 @@
 <nav class="topnav" aria-label="Navigation principale">
   <div class="wrap">
     <div class="nav-links">
-      <a href="programme.html" class="nav-link">Programme (J1–J21)</a>
-      <a href="hotels.html" class="nav-link active">Hôtels & Cartes<span class="nav-badge" data-nav-count="hotels">2/6</span></a>
-      <a href="index.html" class="nav-link">À réserver<span class="nav-badge" data-nav-count="resa">2/20</span></a>
-      <a href="savoir.html" class="nav-link">Budget & Infos<span class="nav-badge" data-nav-count="buy">0/20</span></a>
+      <a href="programme.html" class="nav-link">Itinéraire & Jours</a>
+      <a href="hotels.html" class="nav-link active">Hôtels & Options B<span class="nav-badge" data-nav-count="hotels">6/6</span></a>
+      <a href="savoir.html" class="nav-link">Budget & Espèces<span class="nav-badge" data-nav-count="buy">0/20</span></a>
+      <a href="index.html" class="nav-link">To-do & Étapes<span class="nav-badge" data-nav-count="resa">1/20</span></a>
       <a href="bagage.html" class="nav-link">Bagage<span class="nav-badge" data-nav-count="bag">0/15</span></a>
     </div>
     <button type="button" class="tools-toggle" id="tools-toggle-btn" data-toggle-tools="1">
@@ -121,52 +121,106 @@
   </div>
 </div>
 <main class="wrap">
-<div class="island-jump-bar" id="hotels-island-nav" role="navigation" aria-label="Accès rapide aux hôtels par île">
+<div class="island-jump-bar" id="hotels-island-nav" role="navigation" aria-label="Filtrer les hébergements par île et mode d’affichage">
   <div class="ijump-pills">
-    <a href="#hstage-moorea" class="ijump-btn active" data-hotel-jump="moorea">🟠 Moorea <small>4n</small></a>
-    <a href="#hstage-raiatea" class="ijump-btn" data-hotel-jump="raiatea">🔴 Raiatea <small>3n · appel 22/12</small></a>
-    <a href="#hstage-borabora" class="ijump-btn" data-hotel-jump="borabora">🟡 Bora-Bora <small>3n · devis</small></a>
-    <a href="#hstage-fakarava" class="ijump-btn" data-hotel-jump="fakarava">🟢 Fakarava <small>5n · tampon + pistes</small></a>
-    <a href="#hstage-tahiti_retour" class="ijump-btn" data-hotel-jump="tahiti_retour">🟡 Tahiti <small>2n · devis</small></a>
-    <a href="#hstage-rangiroa" class="ijump-btn" data-hotel-jump="rangiroa">✓ Rangiroa <small>387 €</small></a>
+    <button type="button" class="ijump-btn active" data-hisland="all">Toutes (6/6)</button>
+    <button type="button" class="ijump-btn" data-hisland="moorea">1 · Moorea <small>4n</small></button>
+    <button type="button" class="ijump-btn" data-hisland="raiatea">2 · Raiatea <small>3n 💵</small></button>
+    <button type="button" class="ijump-btn" data-hisland="borabora">3 · Bora-Bora <small>2n 🏝️</small></button>
+    <button type="button" class="ijump-btn" data-hisland="rangiroa">4 · Rangiroa <small>4n 💵</small></button>
+    <button type="button" class="ijump-btn" data-hisland="fakarava">5 · Fakarava <small>5n</small></button>
+    <button type="button" class="ijump-btn" data-hisland="tahiti_retour">6 · Tahiti <small>2n</small></button>
   </div>
   <div class="ijump-tools">
-    <button type="button" class="chip-btn mini on" data-hfilter="pending">À choisir (5 îles)</button>
-    <button type="button" class="chip-btn mini" data-hfilter="all">Toutes (6)</button>
+    <button type="button" class="chip-btn mini on" data-hview="compare">⚖️ Réservé vs Options B</button>
+    <button type="button" class="chip-btn mini" data-hview="booked_only">✅ Plan réservé seul</button>
   </div>
 </div>
 
 <section id="hotels-sec" style="padding-top:4px">
   <div class="hotel-kpi-banner">
     <div class="hkpi">
-      <span>Statut hébergements</span>
-      <b id="hkpi-booked">2 / 6 étapes sécurisées</b>
-      <small id="hkpi-nights">8 / 20 nuits sécurisées · 3 en devis/appel (8n)</small>
+      <span>Statut Option B2 (4-3-2-4-5-2)</span>
+      <b id="hkpi-booked">6 / 6 réservés (B2)</b>
+      <small id="hkpi-nights">20 nuits sans split · 100 % annulables Booking</small>
     </div>
     <div class="hkpi">
-      <span>Cible logement (Scénario actif)</span>
-      <b id="hkpi-target">5 359 €</b>
-      <small id="hkpi-scen-lbl">1 · Temanoha + Maitai Pilotis std</small>
+      <span>Total réservations Booking (bruts)</span>
+      <b id="hkpi-target">7 551,71 €</b>
+      <small id="hkpi-scen-lbl">7 726,01 € (+navette Pearl) · 7 776,29 € (+taxe 5★)</small>
     </div>
     <div class="hkpi">
-      <span>Total logement simulé</span>
-      <b id="hkpi-current">5 359 €</b>
-      <small id="hkpi-delta">Budget sur place : 9 709 € (+1 091 € vs 10 800 €)</small>
+      <span>Simulation sélection active (avec extras Bora)</span>
+      <b id="hkpi-current">7 776,29 €</b>
+      <small id="hkpi-delta">Sur place sans hélico : ~11 426 € (−626 € vs 10 800 €)</small>
     </div>
   </div>
+
+  <div id="hsim-reset-wrap" style="margin:-6px 0 14px;text-align:right" hidden>
+    <button type="button" class="btn-sm primary" id="btn-reset-b2-hotels">↺ Revenir aux 6 réservations B2 actuelles (7 551,71 € bruts)</button>
+  </div>
+
+  <div class="cxl-timeline-box" aria-label="Chronologie des échéances d’annulation">
+  <div class="cxl-head">
+    <h3>🗓️ Timeline : Échéances d’annulation gratuite (ordre chronologique)</h3>
+    <span class="b2-tag">6/6 réservations annulables sans frais</span>
+  </div>
+  <div class="cxl-grid">
+    <button type="button" class="cxl-step cond" data-cxl-jump="moorea">
+      <span class="cxl-date"><span>20 févr. 2027</span><span>J-90 cond.</span></span>
+      <span class="cxl-name">Fare Tiaia Beach (Moorea)</span>
+      <span class="cxl-amt">Début pénalités 30 % si bascule Option B</span>
+    </button>
+    <button type="button" class="cxl-step" data-cxl-jump="moorea">
+      <span class="cxl-date"><span>21 avr. 2027</span><span>J-30</span></span>
+      <span class="cxl-name">1. Eco Lodge Village Temanoha</span>
+      <span class="cxl-amt">Moorea · 579,90 €</span>
+    </button>
+    <button type="button" class="cxl-step" data-cxl-jump="fakarava">
+      <span class="cxl-date"><span>3 mai 2027</span><span>J-31</span></span>
+      <span class="cxl-name">2. Takava Lodge</span>
+      <span class="cxl-amt">Fakarava · 972,18 €</span>
+    </button>
+    <button type="button" class="cxl-step" data-cxl-jump="tahiti_retour">
+      <span class="cxl-date"><span>9 mai 2027</span><span>J-30</span></span>
+      <span class="cxl-name">3. Fare D’hôtes Tutehau</span>
+      <span class="cxl-amt">Tahiti · 301,68 €</span>
+    </button>
+    <button type="button" class="cxl-step" data-cxl-jump="raiatea">
+      <span class="cxl-date"><span>11 mai 2027</span><span>J-14</span></span>
+      <span class="cxl-name">4. Raiatea sur Mer</span>
+      <span class="cxl-amt">Raiatea · 569,30 € (espèces)</span>
+    </button>
+    <button type="button" class="cxl-step" data-cxl-jump="borabora">
+      <span class="cxl-date"><span>14 mai 2027</span><span>J-14</span></span>
+      <span class="cxl-name">5. Le Bora Bora by Pearl Resorts</span>
+      <span class="cxl-amt">Bora-Bora · 4 612,44 € (réf. 5725615352)</span>
+    </button>
+    <button type="button" class="cxl-step cond" data-cxl-jump="tahiti_retour">
+      <span class="cxl-date"><span>25 mai 2027</span><span>Doublon</span></span>
+      <span class="cxl-name">Coco Fare Beach Tahiti</span>
+      <span class="cxl-amt">420,00 € (si doublon toujours actif)</span>
+    </button>
+    <button type="button" class="cxl-step" data-cxl-jump="rangiroa">
+      <span class="cxl-date"><span>28 mai 2027</span><span>J-2</span></span>
+      <span class="cxl-name">6. Rangiroa Reef Lodge</span>
+      <span class="cxl-amt">Rangiroa · 516,21 € (espèces)</span>
+    </button>
+  </div>
+</div>
 
   <div id="hotels-stages-list"></div>
 </section>
 <div class="pagenav">
-  <a href="programme.html"><b>Programme (J1–J21)</b><span>Planning visuel anti-rush avec accès par île et filtres temps forts</span></a>
-  <a href="index.html"><b>À réserver</b><span>Appels du mar. 22 déc. (19h30–21h30), devis Pearl et verrou Air Tahiti</span></a>
-  <a href="savoir.html"><b>Budget & Infos</b><span>Matrice actualisée vs 10 800 €, tables Moorea, plongée et achats</span></a>
-  <a href="bagage.html"><b>Check-list bagage</b><span>Sac souple 23 kg, cabine 5 kg, La Rosée et équipement lagon</span></a>
+  <a href="programme.html"><b>Itinéraire B2 (J1–J21)</b><span>4-3-2-4-5-2, horaires vols VT et jours d’ouverture vérifiés</span></a>
+  <a href="savoir.html"><b>Budget, Espèces & LCL</b><span>7 551,71 € Booking, 129 536 XPF d’espèces, LCL CityExplorer & achats</span></a>
+  <a href="index.html"><b>To-do Prochaines étapes</b><span>Maintenant, dès vols confirmés et plongée PADI en mars–avril 2027</span></a>
+  <a href="bagage.html"><b>Check-list bagage</b><span>Cabine 5 kg, soute souple 23 kg et équipement lagon</span></a>
 </div>
 </main>
 <footer>
   <div class="wrap">
-    Mis à jour le 21 décembre 2026 · Programme Société + Tuamotu (20 nuits : Moorea 4n, Raiatea/Taha’a 3n, Bora Bora 3n, Rangiroa 3n ✓, Fakarava 5n ✓, Tahiti 2n).
+    Maxime &amp; Elise · Lune de miel en Polynésie (21 mai – 10 juin 2027) · Option B2 validée (4-3-2-4-5-2 · 20 nuits · 6/6 réservés annulables).
   </div>
 </footer>
 <div id="toast-msg" class="toast-msg" role="status" aria-live="polite"></div>

@@ -2510,6 +2510,307 @@ details.dossier-acc .dossier-body {
   ul.timeline.compact-tl li { grid-template-columns: 76px 1fr !important; }
 }
 
+
+/* --- v11 Option B2 Flights Strip, Cancellation Timeline, Réservé vs Option B Cards & Finance Blocks --- */
+.b2-overview-box {
+  background: #fff;
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin: 0 0 14px;
+  box-shadow: 0 4px 14px rgba(5, 47, 51, 0.04);
+}
+.b2-ov-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.b2-ov-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--teal-dark);
+}
+.b2-ov-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.b2-tag {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #eef6f5;
+  color: var(--teal-dark);
+  border: 1px solid #cde2df;
+}
+.b2-tag.amber { background: #fef3df; color: #8f530a; border-color: #f2d39b; }
+.b2-tag.neutral { background: #f2efe8; color: #5c6663; border-color: #dfd8c8; }
+
+.b2-legs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+  gap: 8px;
+}
+.b2-leg {
+  background: #faf7f0;
+  border: 1px solid #e6decb;
+  border-radius: 11px;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.38;
+}
+.b2-leg-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  color: var(--teal-dark);
+  margin-bottom: 2px;
+}
+.b2-leg-code {
+  background: var(--teal-dark);
+  color: #fff;
+  font-size: 10.5px;
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+.b2-leg-code.ferry { background: #0e7c7b; }
+.b2-leg small { color: var(--ink-muted); display: block; font-size: 11px; }
+
+/* Extra Day Badge variants (No-Fly red & Off-Season grey) */
+.dbadge.danger {
+  background: #fde6e6 !important;
+  color: #9e1c1c !important;
+  border: 1px solid #f5bcbc !important;
+}
+.dbadge.offseason {
+  background: #ecebe6 !important;
+  color: #5e6462 !important;
+  border: 1px solid #d7d4cb !important;
+}
+
+/* Chronological Cancellation Timeline */
+.cxl-timeline-box {
+  background: #fff;
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin: 0 0 18px;
+}
+.cxl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.cxl-head h3 {
+  font-size: 16px;
+  margin: 0;
+  color: var(--teal-dark);
+}
+.cxl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 8px;
+}
+.cxl-step {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: #f5fbf7;
+  border: 1px solid #c5e6d2;
+  border-left: 4px solid #1d7a4c;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.cxl-step:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+.cxl-step.cond {
+  background: #fff8eb;
+  border-color: #f1d49b;
+  border-left-color: #d07b16;
+}
+.cxl-date {
+  font-size: 12px;
+  font-weight: 800;
+  color: #155c37;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+.cxl-step.cond .cxl-date { color: #965209; }
+.cxl-name { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+.cxl-amt { font-size: 11.5px; color: var(--ink-muted); font-weight: 600; }
+
+/* Side-by-Side RÉSERVÉ vs OPTION B Hotel Cards */
+.hopt-card.is-primary-booked {
+  background: linear-gradient(180deg, #f3fbf6 0%, #ffffff 38%);
+  border: 2px solid #1d7a4c !important;
+  box-shadow: 0 5px 16px rgba(29, 122, 76, 0.09);
+}
+.hopt-card.is-opt-b {
+  background: #fffdf9;
+  border: 1.5px solid #e5d8c0;
+}
+.hopt-role-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.hrole-pill {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.hrole-pill.booked {
+  background: #1d7a4c;
+  color: #fff;
+}
+.hrole-pill.optb {
+  background: #f5e6c8;
+  color: #7c4a08;
+  border: 1px solid #e6cb96;
+}
+.hrole-pill.repli {
+  background: #eceae3;
+  color: #4b5452;
+  border: 1px solid #d5d0c3;
+}
+.hdelta-pill {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.hdelta-pill.plus { background: #fdeee7; color: #a83e1f; }
+.hdelta-pill.minus { background: #e3f5eb; color: #17663c; }
+.hdelta-pill.neutral { background: #eef2f6; color: #36526e; }
+
+.halert-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0 0 8px;
+}
+.halert-badge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.halert-badge.cash {
+  background: #dc2626;
+  color: #fff;
+}
+.halert-badge.strict {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #f8b4b4;
+}
+.halert-badge.cxl {
+  background: #e6f6ec;
+  color: #166534;
+  border: 1px solid #b7e4c7;
+}
+.halert-badge.action {
+  background: #fff4db;
+  color: #92400e;
+  border: 1px solid #f5d08a;
+}
+
+/* Copyable Partner Promo Code Pills */
+.promo-codes-box {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: #f3f8f7;
+  border: 1px dashed #b9d7d3;
+  border-radius: 9px;
+  padding: 6px 9px;
+  margin: 0 0 9px;
+}
+.promo-codes-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--teal-dark);
+}
+.promo-copy-btn {
+  cursor: pointer;
+  border: 1px solid #0b6f72;
+  background: #fff;
+  color: #07474a;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.14s;
+}
+.promo-copy-btn:hover {
+  background: #0b6f72;
+  color: #fff;
+}
+
+/* Cash & LCL Card Dual Finance Highlight Cards */
+.finance-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+.fincard {
+  background: #fff;
+  border: 1.5px solid var(--card-border);
+  border-radius: 15px;
+  padding: 15px 17px;
+}
+.fincard.cash-card { border-left: 5px solid #dc2626; }
+.fincard.bank-card { border-left: 5px solid #0b6f72; }
+.fincard h3 {
+  font-size: 16.5px;
+  margin: 4px 0 8px;
+  color: var(--teal-dark);
+}
+.fincard-big {
+  font-size: 21px;
+  font-weight: 800;
+  color: #991b1b;
+  margin-bottom: 6px;
+}
+.fincard.bank-card .fincard-big { color: #07474a; }
+.fincard ul {
+  margin: 0;
+  padding-left: 17px;
+  font-size: 13px;
+  line-height: 1.48;
+  color: var(--ink-muted);
+}
+.fincard ul li { margin-bottom: 4px; }
+
 /* --- Responsive Breakpoints --- */
 @media (min-width: 720px) {
   .keypoints, .igrid, .prac { grid-template-columns: 1fr 1fr; }

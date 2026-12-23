@@ -57,10 +57,10 @@
 <nav class="topnav" aria-label="Navigation principale">
   <div class="wrap">
     <div class="nav-links">
-      <a href="programme.html" class="nav-link">Programme (J1–J21)</a>
-      <a href="hotels.html" class="nav-link">Hôtels & Cartes<span class="nav-badge" data-nav-count="hotels">2/6</span></a>
-      <a href="index.html" class="nav-link">À réserver<span class="nav-badge" data-nav-count="resa">2/20</span></a>
-      <a href="savoir.html" class="nav-link active">Budget & Infos<span class="nav-badge" data-nav-count="buy">0/20</span></a>
+      <a href="programme.html" class="nav-link">Itinéraire & Jours</a>
+      <a href="hotels.html" class="nav-link">Hôtels & Options B<span class="nav-badge" data-nav-count="hotels">6/6</span></a>
+      <a href="savoir.html" class="nav-link active">Budget & Espèces<span class="nav-badge" data-nav-count="buy">0/20</span></a>
+      <a href="index.html" class="nav-link">To-do & Étapes<span class="nav-badge" data-nav-count="resa">1/20</span></a>
       <a href="bagage.html" class="nav-link">Bagage<span class="nav-badge" data-nav-count="bag">0/15</span></a>
     </div>
     <button type="button" class="tools-toggle" id="tools-toggle-btn" data-toggle-tools="1">
@@ -121,81 +121,108 @@
 </div>
 <main class="wrap">
 <section id="budget" style="padding-top:18px">
-  <div class="eyebrow">Budget actualisé au 21 décembre 2026 · Enveloppe 10 800 € sur place</div>
-  <h2>Simulateur &amp; matrice Moorea × Bora-Bora</h2>
-  <p class="lead">Base retenue : <b>4 350 € hors logement</b> (repas ~1 500 €, activités majeures ~2 150 € avec hélico Bora 20 min, transports locaux ~700 €) et <b>~2 274 € hors Moorea/Bora</b> (<i>Fare Oviri</i> ~572 € + <i>Reef Lodge</i> 387 € + <i>Takava</i> ~971 € + <i>Tahiti</i> ~344 €). Bora-Bora compte <b>2 nuits pilotis + 1 nuit île principale (~272 €)</b>. Hors enveloppe : <b>Pass Fenua 1 460 €</b> et <b>Pass Plongée 746–1 492 €</b>.</p>
+  <div class="eyebrow">Budget &amp; Finances B2 · Cible sur place : 10 800 € (hors Pass Fenua &amp; Pass Plongée)</div>
+  <h2>Compteurs actualisés, Espèces XPF &amp; Carte LCL</h2>
+  <p class="lead">Vos <b>6 réservations Booking totalisent 7 551,71 € bruts</b> (<b>7 726,01 €</b> avec la navette bateau <i>Pearl</i> 2027 à +174,30 €, et <b>7 776,29 €</b> avec la taxe 5★ éventuelle à +50,28 €). Avec ~3 650 € d’autres postes sans hélico (~4 350 € avec hélico 20 min), le budget B2 sur place ressort à <b>~11 376 – 11 426 € sans hélico</b> (dépassement ~576 à 626 €) ou <b>~12 126 € avec hélico</b>. Hors enveloppe : <b>~2 206 €</b> (<i>Pass Fenua</i> 1 460 € + <i>Pass Plongée Te Moana</i> ~746 €).</p>
 
   <div class="budget-controls">
     <div class="bctrl-box">
-      <label class="bctrl-lbl">Scénario Moorea × Bora-Bora (sous 10 800 €)</label>
+      <label class="bctrl-lbl">Scénario B2 (20 nuits · 4-3-2-4-5-2)</label>
       <div class="seg-row">
-        <button type="button" class="seg-btn on" data-set-scenario="1">1 · Temanoha + Maitai std (~9 709 €)</button>
-        <button type="button" class="seg-btn" data-set-scenario="2">2 · Temanoha + Pearl -25 % (~10 364 €)</button>
-        <button type="button" class="seg-btn" data-set-scenario="3">3 · Fare Tiaia + Maitai std (~10 417 €)</button>
+        <button type="button" class="seg-btn on" data-set-scenario="1">1 · B2 Réservé sans hélico (~11 426 €)</button>
+        <button type="button" class="seg-btn" data-set-scenario="2">2 · B2 + Hélico 20 min (~12 126 €)</button>
+        <button type="button" class="seg-btn" data-set-scenario="3">3 · Repli Maitai Prem (~9 329 €)</button>
       </div>
     </div>
     <div class="bctrl-box">
-      <label class="bctrl-lbl">Pass Plongée Te Moana (hors enveloppe)</label>
+      <label class="bctrl-lbl">Pass Plongée Te Moana (hors 10 800 €)</label>
       <div class="seg-row">
-        <button type="button" class="seg-btn" data-set-dive="A">10 pl. (746 €)</button>
-        <button type="button" class="seg-btn on" data-set-dive="B">~15 pl. (1 173 €)</button>
-        <button type="button" class="seg-btn" data-set-dive="C">20 pl. (1 492 €)</button>
+        <button type="button" class="seg-btn on" data-set-dive="A">10 pl. partagées (~746 €)</button>
+        <button type="button" class="seg-btn" data-set-dive="B">14 pl. (~1 050 €)</button>
+        <button type="button" class="seg-btn" data-set-dive="C">20 pl. (~1 492 €)</button>
       </div>
     </div>
   </div>
 
   <div class="budget-summary-banner">
     <div class="bsum-item">
-      <span>Budget sur place</span>
-      <b id="bsum-terrain">9 709 €</b>
-      <small id="bsum-terrain-xpf">≈ 1 158 592 XPF sur place</small>
+      <span>Estimé sur place</span>
+      <b id="bsum-terrain">11 426 €</b>
+      <small id="bsum-terrain-xpf">≈ 1 363 484 XPF sur place</small>
     </div>
     <div class="bsum-item">
-      <span>Écart vs 10 800 €</span>
-      <b id="bsum-margin">+1 091 €</b>
+      <span>Écart vs cible 10 800 €</span>
+      <b id="bsum-margin">−626 €</b>
       <small id="bsum-margin-desc">sur l’enveloppe de 10 800 €</small>
     </div>
     <div class="bsum-item">
-      <span>Total consolidé avec Pass</span>
-      <b id="bsum-grand">12 342 €</b>
-      <small id="bsum-grand-sub">Terrain + Pass Fenua 4 îles (1 460 €) + Option B (1 173 €)</small>
+      <span>Total avec Pass (~2 206 €)</span>
+      <b id="bsum-grand">13 632 €</b>
+      <small id="bsum-grand-sub">Terrain + Pass Fenua 4 îles (1 460 €) + Pass Te Moana (746 €)</small>
     </div>
   </div>
 
   <div class="tablewrap">
     <table id="budget-table">
-      <thead><tr><th>Poste (2 adultes, 20 nuits)</th><th class="num">1 · Temanoha + Maitai std</th><th class="num">2 · Temanoha + Pearl -25 %</th><th class="num">3 · Fare Tiaia + Maitai std</th></tr></thead>
+      <thead><tr><th>Poste détaillé (2 adultes · 20 nuits B2)</th><th class="num">1 · B2 Réservé (sans hélico)</th><th class="num">2 · B2 Réservé (+ hélico 20 min)</th><th class="num">3 · Repli Bora Maitai Prem</th></tr></thead>
       <tbody>
-        <tr><td>Logement total 20 nuits (base autres îles ~2 274 € incluse)</td><td class="num">~5 359 €</td><td class="num">~6 014 €</td><td class="num">~6 067 €</td></tr>
-        <tr><td>Activités majeures (hélico Bora 20 min, Taha’a, sorties lagon…)</td><td class="num">~2 150 €</td><td class="num">~2 150 €</td><td class="num">~2 150 €</td></tr>
-        <tr><td>Repas hors petits-déjeuners / demi-pensions inclus</td><td class="num">~1 500 €</td><td class="num">~1 500 €</td><td class="num">~1 500 €</td></tr>
-        <tr><td>Transports locaux (taxi+ferry J1, voitures, transferts)</td><td class="num">~700 €</td><td class="num">~700 €</td><td class="num">~700 €</td></tr>
-        <tr><td><strong>Budget sur place*</strong></td><td class="num"><strong>~9 709 €</strong></td><td class="num"><strong>~10 364 €</strong></td><td class="num"><strong>~10 417 €</strong></td></tr>
-        <tr><td>Écart vs 10 800 €</td><td class="num">+1 091 €</td><td class="num">+436 €</td><td class="num">+383 €</td></tr>
+        <tr><td>Total réservations Booking (6/6 étapes · 20 nuits bruts)</td><td class="num">7 551,71 €</td><td class="num">7 551,71 €</td><td class="num">5 678,74 €</td></tr>
+        <tr><td>+ Navette bateau partagée <i>Pearl</i> 2027 (20 800 XPF A/R à deux)</td><td class="num">+174,30 €</td><td class="num">+174,30 €</td><td class="num">0,00 €</td></tr>
+        <tr><td>+ Taxe séjour 5★ <i>Pearl</i> 2027 (6 000 XPF si non incluse)</td><td class="num">+50,28 €</td><td class="num">+50,28 €</td><td class="num">incluse</td></tr>
+        <tr><td><b>Sous-total Hébergements + transferts/taxe Bora</b></td><td class="num"><b>7 776,29 €</b> <i>(7 726,01 € HTx)</i></td><td class="num"><b>7 776,29 €</b></td><td class="num"><b>5 678,74 €</b></td></tr>
+        <tr><td>Autres postes estimés (repas, excursions, voitures &amp; transferts)</td><td class="num">~3 650 €</td><td class="num">~4 350 €</td><td class="num">~3 650 €</td></tr>
+        <tr><td><strong>Total estimé sur place</strong></td><td class="num"><strong>~11 376 – 11 426 €</strong></td><td class="num"><strong>~12 126 €</strong></td><td class="num"><strong>~9 329 €</strong></td></tr>
+        <tr><td>Écart vs cible 10 800 €</td><td class="num">−576 à −626 €</td><td class="num">−1 326 €</td><td class="num">+1 471 €</td></tr>
       </tbody>
     </table>
   </div>
 
-  <h3 class="subsec-title" style="margin-top:20px">Matrice complète des 6 scénarios (Moorea + Bora-Bora)</h3>
-  <div class="tablewrap">
-    <table>
-      <thead><tr><th>Scénario (Moorea + Bora-Bora)</th><th class="num">Logement total</th><th class="num">Budget sur place*</th><th class="num">Écart vs 10 800 €</th></tr></thead>
-      <tbody>
-        <tr><td><b>Temanoha (580 €) + Maitai pilotis std (~2 505 €)</b></td><td class="num">~5 359 €</td><td class="num"><b>~9 709 €</b></td><td class="num" style="color:#1c6b40;font-weight:700">+1 091 €</td></tr>
-        <tr><td><b>Temanoha (580 €) + Maitai Premium (~3 011 €)</b></td><td class="num">~5 865 €</td><td class="num"><b>~10 215 €</b></td><td class="num" style="color:#1c6b40;font-weight:700">+585 €</td></tr>
-        <tr><td><b>Temanoha (580 €) + Pearl (−25 % estimé ~3 160 €)</b></td><td class="num">~6 014 €</td><td class="num"><b>~10 364 €</b></td><td class="num" style="color:#1c6b40;font-weight:700">+436 €</td></tr>
-        <tr><td><b>Fare Tiaia (1 288 €) + Maitai pilotis std (~2 505 €)</b></td><td class="num">~6 067 €</td><td class="num"><b>~10 417 €</b></td><td class="num" style="color:#1c6b40;font-weight:700">+383 €</td></tr>
-        <tr><td><b>Fare Tiaia (1 288 €) + Maitai Premium (~3 011 €)</b></td><td class="num">~6 573 €</td><td class="num"><b>~10 923 €</b></td><td class="num" style="color:#b4432c;font-weight:700">−123 €</td></tr>
-        <tr><td><b>Fare Tiaia (1 288 €) + Pearl (−25 % estimé ~3 160 €)</b></td><td class="num">~6 722 €</td><td class="num"><b>~11 072 €</b></td><td class="num" style="color:#b4432c;font-weight:700">−272 €</td></tr>
-      </tbody>
-    </table>
+  <div class="finance-cards-grid">
+    <div class="fincard cash-card">
+      <div class="eyebrow">Liquide obligatoire · Taux fixe 1 € = 119,331742 XPF</div>
+      <h3>💵 Espèces XPF à retirer</h3>
+      <div class="fincard-big">1 085,51 € ≈ 129 536 XPF</div>
+      <ul>
+        <li><b>Raiatea sur Mer (3n) :</b> <b>569,30 €</b> (~67 936 XPF) en espèces uniquement.</li>
+        <li><b>Rangiroa Reef Lodge (4n) :</b> <b>516,21 €</b> (~61 600 XPF) en espèces uniquement.</li>
+        <li><b>Appoint supplémentaire :</b> prévoir en plus vos espèces pour <b>Fakarava</b> (aucun DAB fiable) et les petites dépenses/excursions (DAB disponibles à Faa’a, Papeete, Moorea, Uturoa et Rangiroa aéroport/Avatoru).</li>
+      </ul>
+    </div>
+    <div class="fincard bank-card">
+      <div class="eyebrow">Banque &amp; Devises hors zone euro</div>
+      <h3>💳 LCL Visa Premier : activer CityExplorer</h3>
+      <div class="fincard-big">À activer avant l’acompte Pearl (~2 306,22 €)</div>
+      <ul>
+        <li><b>Acompte 1re nuit Pearl :</b> ~2 306,22 € (~275 205 XPF si débité en XPF) → activer <code>LCL CityExplorer</code> avant le paiement ET avant le départ.</li>
+        <li><b>Sans l’option (grille LCL 2027) :</b> <code>1,28 € + 3,05 %</code> par paiement et <code>3,20 € + 3,05 %</code> par retrait.</li>
+        <li><b>Plafond retrait 1 000 € / 3 jours :</b> prévoir <b>2 retraits en XPF</b> et <b>toujours refuser la conversion dynamique en EUR</b> sur le DAB/TPE.</li>
+      </ul>
+    </div>
   </div>
-  <p class="chk-hint" style="margin-top:10px">*À surveiller en sus : ~+322 € si Raiatea monte vers ~894 €, +350 € si hélico Tupai 30 min, petits-déjeuners de Fare Tiaia (~168 €) ou Maitai, repas non inclus sur Rangiroa/Takava/dîners motu, taxe Moorea 2027 (~40 €) et éventuel surcoût Fafapiti vs Takava. Fare Oaoa (~1 030 € estimés en 4n / 1 287 € en 5n) se situe entre Temanoha et Fare Tiaia.</p>
 </section>
 
 <section id="dossiers-iles">
-  <div class="eyebrow">Références à la demande (dépliables)</div>
-  <h2>Bonnes tables Moorea &amp; Priorité Plongée Tuamotu</h2>
+  <div class="eyebrow">Carnets pratiques par île (dépliables)</div>
+  <h2>Audit des ouvertures, Tables de Moorea &amp; Plongée</h2>
+
+  <details class="dossier-acc">
+    <summary>🗓️ Récapitulatif de l’audit des jours d’ouverture (sur vos dates B2)</summary>
+    <div class="dossier-body">
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Île &amp; journées pleines B2</th><th>Activités &amp; horaires vérifiés</th><th>Jour imposé / Vigilance</th></tr></thead>
+          <tbody>
+            <tr><td><b>Moorea</b><br><small>Sam. 22 · Dim. 23 · Lun. 24 mai</small></td><td><b>Coco Beach</b> (mer.–dim. 11h–14h, navettes 10h–13h) · <b>Coral Gardeners</b> (lun.–ven., code <code>TEMA10</code>) · <b>Danse Manava</b> (mer. &amp; sam. 18h30, 8 500 XPF) · <b>Captain Taina</b> (7j/7 9h30–15h, 17 000 XPF) · <b>Pareo Mana</b> (8h30–14h)</td><td><b>Coco Beach</b> = sam. 22 ou dim. 23 (fermé lun./mar.) · <b>Coral Gardeners</b> = lun. 24 uniquement · Baleines <b>hors saison</b></td></tr>
+            <tr><td><b>Raiatea &amp; Taha’a</b><br><small>Mer. 26 · Jeu. 27 mai</small></td><td><b>Vairua Perles</b> (lun.–ven. 9h–16h, sam. 9h–12h) · <b>Marae</b> (7j/7) · <b>Destination Lagon Taha’a</b> (8h15–16h30, 12 500 XPF) · <b>Vallée Vanille</b> (lun.–sam. 8h30–16h) · <b>Champon</b> (7j/7) · <b>Iaorana / Pari Pari</b> (lun.–sam.)</td><td>Mer. 26 &amp; jeu. 27 tombent en pleine semaine : <b>100 % ouvert</b></td></tr>
+            <tr><td><b>Bora-Bora</b><br><small>Sam. 29 mai</small></td><td><b>Tahiti Nui Helicopters</b> (7j/7 8h–12h / 13h–17h) · <b>Bloody Mary’s</b> (7j/7 17h30–21h30)</td><td>Aucune fermeture le samedi</td></tr>
+            <tr><td><b>Rangiroa</b><br><small>Lun. 31 · Mar. 1er · Mer. 2 juin</small></td><td><b>Gauguin’s Pearl</b> (lun.–ven. 9h30 &amp; 14h, 1 000 XPF) · <b>Vin de Tahiti</b> (lun.–sam. 16h, 17h, 18h) · <b>Le Triangle</b> (7j/7 8h30–16h45, 16 000 XPF) · <b>The Six Passengers</b> (7j/7 selon marée)</td><td>Dim. 30 en transit (perles &amp; vin fermés dim., ouverts lun.–mer.)</td></tr>
+            <tr><td><b>Fakarava</b><br><small>Ven. 4 · Sam. 5 · Dim. 6 · Lun. 7 juin</small></td><td><b>Ferme Havaiki</b> (lun.–ven. 9h, 3 700–4 000 XPF) · <b>O2 Fakarava / Kaina Plongée</b> (Te Moana ; Passe Sud ~3×/sem. dès 5 plongeurs)</td><td><b>Havaiki</b> = ven. 4 ou lun. 7 (fermée sam./dim.) · <b>No-Fly</b> : 0 plongée lun. 7 après-midi (0 tout lundi si VT535 10h05)</td></tr>
+            <tr><td><b>Tahiti</b><br><small>Arrivée mar. 8 · Pleine mer. 9 juin</small></td><td><b>Marché Papeete</b> (lun.–ven. 5h30–16h) · <b>Roulottes Vai’ete</b> (7j/7 18h–00h) · <b>Musée de Tahiti</b> (mer.–dim. 9h–17h, 1 000 XPF) · <b>Tetiaroa Poe Charter</b> (5h45–17h30, 193 €) ou <b>Day Pass Lagoon</b> (7j/7, 6 000 XPF)</td><td><b>Musée de Tahiti</b> = <b>mer. 9 juin uniquement</b> (mardi réservé groupes)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </details>
 
   <details class="dossier-acc">
     <summary>🍽️ Moorea : les 16 restaurants filtrables par jour d’ouverture (21–25 mai)</summary>
@@ -213,11 +240,11 @@
         <table id="moorea-resto-table">
           <thead><tr><th>Adresse</th><th>Secteur</th><th>Spécialité</th><th>Ouverture</th><th>Repère</th></tr></thead>
           <tbody>
-            <tr data-rtags="ven sam dim resa"><td><b>Coco Beach</b></td><td>Motu Tiahura</td><td>Grillades pieds dans l’eau</td><td>Mer–dim midi <i>(vérifier lun.)</i></td><td>1 800–3 200 XPF · <b>réserver des mois avant !</b></td></tr>
+            <tr data-rtags="ven sam dim resa"><td><b>Coco Beach</b></td><td>Motu Tiahura</td><td>Grillades pieds dans l’eau</td><td>Mer–dim 11h–14h <i>(fermé lun–mar)</i></td><td>1 800–3 200 XPF · navettes 10h–13h · <b>réserver tôt !</b></td></tr>
             <tr data-rtags="ven sam mar"><td><b>Snack Mahana</b></td><td>Papetoai</td><td>Mahi-mahi coco, thon</td><td>Mar–sam 11h–14h</td><td>~1 500 XPF · arriver tôt</td></tr>
-            <tr data-rtags="ven sam dim lun mar"><td><b>Pura Vida</b></td><td>Cook’s Bay</td><td>Poisson ultra-frais (LP)</td><td>Tous les jours 10h30–14h</td><td>€€ · ouvert dim &amp; lun</td></tr>
+            <tr data-rtags="ven sam dim lun mar"><td><b>Pura Vida</b></td><td>Cook’s Bay</td><td>Poisson ultra-frais (LP)</td><td>Tous les jours 10h30–14h</td><td>€€ · à 5 min de Temanoha, ouvert lun.</td></tr>
             <tr data-rtags="ven sam dim"><td><b>Taoahere Beach House</b></td><td>Tiahura</td><td>Poisson cru lagon</td><td>Mer–dim midi</td><td>Pieds dans l’eau</td></tr>
-            <tr data-rtags="ven sam dim lun mar"><td><b>Toatea Crêperie &amp; Bar</b></td><td>Sofitel (pilotis)</td><td>Crêpes au-dessus des requins</td><td>Dès 16h / soir</td><td>Proche Temae / Fare Tiaia</td></tr>
+            <tr data-rtags="ven sam dim lun mar"><td><b>Toatea Crêperie &amp; Bar</b></td><td>Sofitel (pilotis)</td><td>Crêpes au-dessus des requins</td><td>Dès 16h / soir</td><td>Proche Temae</td></tr>
             <tr data-rtags="ven sam dim lun mar"><td><b>À l’Heure du Sud</b></td><td>Petit Village</td><td>Poissons, sandwichs</td><td>Jeu–mar 11h–16h</td><td>€€ · ouvert lundi midi</td></tr>
             <tr data-rtags="ven sam mar resa"><td><b>Casa Vincenzo</b></td><td>PK 27 Haapiti</td><td>Pizzas feu de bois</td><td>Mar–sam soir</td><td>€€ · résa indispensable</td></tr>
             <tr data-rtags="ven sam dim lun"><td><b>Tiahura – Chez Irène</b></td><td>PK 26,5 Tiahura</td><td>Crabe de cocotier (kaveu)</td><td>Jeu–lun</td><td>€€ · ouvert lundi soir</td></tr>
@@ -234,43 +261,26 @@
       </div>
     </div>
   </details>
-
-  <details class="dossier-acc">
-    <summary>🤿 Priorité Plongée (Rangiroa &amp; Fakarava) &amp; Excursions Lagon</summary>
-    <div class="dossier-body">
-      <div class="tablewrap">
-        <table>
-          <thead><tr><th>Île</th><th>Spots clés (Niveau 1 OK)</th><th>Clubs &amp; règle retenue</th></tr></thead>
-          <tbody>
-            <tr><td><b>Société (Moorea, Raiatea, Bora)</b></td><td>Ta’ahiamanu, Temae, Tautau, Matira</td><td><b>Snorkeling largement suffisant</b> (garde tout le budget bouteille pour les Tuamotu !)</td></tr>
-            <tr><td><b>Rangiroa (J11 &amp; J13)</b></td><td><b>Passe de Tiputa</b> (dauphins, requins)</td><td><b>Topdive</b> (Pass Te Moana), Six Passengers · privilégier créneau 14h les jours cool</td></tr>
-            <tr><td><b>Fakarava Nord (J15 &amp; J18)</b></td><td><b>Passe de Garuae</b> (1,6 km de large)</td><td><b>O2 Fakarava, Topdive</b>, Kaina · double plongée J15 (~8h) + sieste l’après-midi</td></tr>
-            <tr><td><b>Fakarava Sud (J17)</b></td><td><b>Passe de Tumakohua</b> (mur de requins)</td><td>Sortie journée depuis le Nord (~8h30) combinée avec Tetamanu &amp; Sables roses</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </details>
 </section>
 
 <section id="pratique">
-  <div class="eyebrow">Repères logistiques &amp; valise</div>
-  <h2>Eau, Espèces, Bagages Air Tahiti &amp; Équipement clé</h2>
+  <div class="eyebrow">Conseils pratiques &amp; équipement</div>
+  <h2>Potabilité de l’eau par île, Bagages Air Tahiti &amp; Trousse</h2>
   <div class="prac">
     <div class="pcard">
-      <h3>Vols, Bagages, Eau &amp; Espèces XPF</h3>
+      <h3>Potabilité de l’eau &amp; Bagages</h3>
       <ul>
-        <li><b>Bagages Air Tahiti :</b> <b>23 kg en soute</b> + <b>5 kg en cabine</b> (sac souple vivement recommandé pour les transferts) + 5 kg plongeur sur justificatif.</li>
-        <li><b>Eau non potable :</b> Rangiroa, Taha’a et Fakarava (partielle à Raiatea) → gourdes filtrantes (<i>LifeStraw Go 2.0</i> ou <i>Katadyn BeFree</i>) + pastilles <i>Micropur Forte</i>.</li>
-        <li><b>Espèces XPF :</b> prévoir du liquide pour <i>Rangiroa Reef Lodge</i> (387 €), <i>Le Triangle</i>, <i>Raiatea Sur Mer / Manulani</i> et petites pensions (DAB présents à Rangiroa et <i>Socredo</i> à Patio sur Taha’a ; pas de DAB fiable à Fakarava).</li>
+        <li><b>Eau potable :</b> <b>Bora-Bora</b> (toute l’île) et <b>Papeete / communes urbaines de Tahiti</b>.</li>
+        <li><b>Eau partielle ou 0 % potable :</b> <b>Moorea &amp; Raiatea</b> (en partie seulement), <b>Rangiroa, Taha’a &amp; Fakarava</b> (0 % potable) → gourdes filtrantes (<i>LifeStraw Go 2.0</i> / <i>Katadyn BeFree</i>) + <i>Micropur Forte</i>.</li>
+        <li><b>Bagages Air Tahiti :</b> <b>23 kg en soute + 5 kg en cabine</b> (sac souple recommandé) + bonus plongée à faire confirmer sur le devis Pass Fenua.</li>
       </ul>
     </div>
     <div class="pcard">
-      <h3>Équipement clé &amp; Saisonnalité (fin mai – début juin)</h3>
+      <h3>Équipement mer, Santé &amp; Calendrier 2027</h3>
       <ul>
-        <li><b>Solaires &amp; anti-nonos :</b> gamme <b>La Rosée SPF 50+</b> (Lait, Fluide invisible &amp; Stick — éviter l’huile et ne pas appliquer juste avant de plonger) + <i>Cinq sur Cinq Tropic</i> ou <i>NaoNao Xtreme</i>.</li>
-        <li><b>Indispensables mer &amp; prises :</b> sac étanche 10–20 L, chaussures d’eau, lycra anti-UV, masque/tuba perso, pharmacie (pansements waterproof, antiseptique, mal de mer, gouttes auriculaires) et adaptateurs UK/IE → EU (types C/E) si départ d’Irlande.</li>
-        <li><b>Calendrier :</b> dim. 30 mai à Bora évite les fermetures dominicales des fermes perlières et du Vin de Tahiti ; pleine saison de la vanille (baleines encore hors saison à Moorea).</li>
+        <li><b>Solaires &amp; moustiques/nonos :</b> <b>La Rosée SPF 50+</b> (Lait, Fluide invisible &amp; Stick — pas d’huile ni d’application juste avant de plonger) + <i>Cinq sur Cinq Tropic</i> / <i>NaoNao Xtreme</i>.</li>
+        <li><b>Lagon &amp; pharmacie :</b> kit palmes/masque/tuba perso, chaussures d’eau (récifs <i>feo</i>), sac étanche 10–20 L, lycra anti-UV, pansements waterproof, antiseptique, mal de mer &amp; gouttes auriculaires.</li>
+        <li><b>Calendrier 2027 :</b> 0 jour férié du 21 mai au 10 juin (Pentecôte lun. 17 mai ; 29 juin non férié depuis 2025) · Pleine lune sam. 19 juin.</li>
       </ul>
     </div>
   </div>
@@ -278,7 +288,7 @@
 
 <section id="acheter">
   <div class="eyebrow">Avant de partir</div>
-  <h2>Check-list achats</h2>
+  <h2>Check-list achats avant départ</h2>
   <div class="chk-toolbar">
     <div class="map-switches">
       <button type="button" class="chip-btn on" data-chk-filter="buy:all">Tout afficher</button>
@@ -336,15 +346,15 @@
   </div>
 </section>
 <div class="pagenav">
-  <a href="programme.html"><b>Programme (J1–J21)</b><span>Planning visuel anti-rush avec accès par île et filtres temps forts</span></a>
-  <a href="hotels.html"><b>Hôtels & Cartes</b><span>Cartes par île et comparatif des hôtels encore à choisir</span></a>
-  <a href="index.html"><b>À réserver</b><span>Appels du mar. 22 déc. (19h30–21h30), devis Pearl et verrou Air Tahiti</span></a>
-  <a href="bagage.html"><b>Check-list bagage</b><span>Sac souple 23 kg, cabine 5 kg, La Rosée et équipement lagon</span></a>
+  <a href="programme.html"><b>Itinéraire B2 (J1–J21)</b><span>4-3-2-4-5-2, horaires vols VT et jours d’ouverture vérifiés</span></a>
+  <a href="hotels.html"><b>Hôtels & Options B</b><span>Cards Réservé vs Option B, cartes par île et échéances d’annulation</span></a>
+  <a href="index.html"><b>To-do Prochaines étapes</b><span>Maintenant, dès vols confirmés et plongée PADI en mars–avril 2027</span></a>
+  <a href="bagage.html"><b>Check-list bagage</b><span>Cabine 5 kg, soute souple 23 kg et équipement lagon</span></a>
 </div>
 </main>
 <footer>
   <div class="wrap">
-    Mis à jour le 21 décembre 2026 · Programme Société + Tuamotu (20 nuits : Moorea 4n, Raiatea/Taha’a 3n, Bora Bora 3n, Rangiroa 3n ✓, Fakarava 5n ✓, Tahiti 2n).
+    Maxime &amp; Elise · Lune de miel en Polynésie (21 mai – 10 juin 2027) · Option B2 validée (4-3-2-4-5-2 · 20 nuits · 6/6 réservés annulables).
   </div>
 </footer>
 <div id="toast-msg" class="toast-msg" role="status" aria-live="polite"></div>
